@@ -118,3 +118,108 @@ Viết câu trả lời từ giấy trắng rồi mở gợi ý để tự chấ
 </details>
 
 Đối chiếu với Chương 1, trang 7–53. [Slide Chương 1](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf) · [Lịch ôn tháng 12](lich-on-thi-thang-12-2026.md)
+
+## Đáp án các câu hỏi trong slide Chương 1
+
+Có **15 câu riêng** trên 9 trang. Hai câu đầu ở trang 17 lặp lại trang 14, nên dùng chung đáp án. Các câu bên dưới giữ đủ yêu cầu của đề và được diễn đạt gọn để luyện viết tự luận.
+
+### Trang 5 · Vì sao cần học Hệ điều hành?
+
+**1. Tại sao chúng ta cần học môn Hệ điều hành?**
+
+Hệ điều hành (HĐH) quyết định cách chương trình được chạy và dùng CPU, bộ nhớ, tệp, thiết bị cùng với các chương trình khác. Hiểu các cơ chế này giúp người lập trình dùng đúng dịch vụ hệ thống và giải thích những vấn đề như chương trình chạy chậm vì chờ vào/ra, bị từ chối khi mở tệp hoặc bị lỗi do truy cập bộ nhớ sai. Đây cũng là nền tảng để học lập trình hệ thống và lập trình đồng thời.
+
+### Trang 14 và 17 · Thành phần và vai trò
+
+**2. Trình bày các thành phần của hệ thống máy tính và vai trò của HĐH.**
+
+Hệ thống máy tính gồm **phần cứng**, **hệ điều hành**, **chương trình ứng dụng và tiện ích**, và **người dùng**. Phần cứng cung cấp tài nguyên như CPU, RAM, đĩa và thiết bị vào/ra. Ứng dụng và tiện ích giúp người dùng làm công việc cụ thể. HĐH nằm giữa các chương trình và phần cứng, cung cấp giao diện để sử dụng tài nguyên, đồng thời phân phối và bảo vệ tài nguyên đó. Ví dụ, khi người dùng lưu tài liệu, ứng dụng yêu cầu HĐH ghi tệp. HĐH kiểm tra quyền và điều phối thao tác ghi.
+
+**3. Hệ điều hành là gì? Phân tích hai chức năng cơ bản.**
+
+HĐH là phần mềm hệ thống làm trung gian giữa người dùng, chương trình và phần cứng, giúp máy tính hoạt động thuận tiện và hiệu quả. Hai chức năng cơ bản gồm:
+
+- **Quản lý tài nguyên.** Theo dõi CPU, bộ nhớ, bộ lưu trữ và thiết bị vào/ra, cấp phát chúng cho chương trình và ngăn truy cập trái phép. Ví dụ, HĐH phân bổ thời gian CPU và vùng nhớ cho các tiến trình.
+- **Quản lý việc thực hiện chương trình.** Chuẩn bị môi trường chạy, tạo và điều phối tiến trình, rồi thu hồi tài nguyên khi tiến trình kết thúc. Ví dụ, khi mở trình duyệt, HĐH chuẩn bị không gian địa chỉ và đưa tiến trình vào diện được lập lịch.
+
+### Trang 17 · Khởi động hệ điều hành
+
+**4. Trình bày quá trình tải và chạy HĐH khi mới khởi động.**
+
+Máy vừa bật sẽ chạy **firmware BIOS hoặc UEFI** để khởi tạo phần cứng và chọn nguồn khởi động. Thông thường firmware chuyển quyền điều khiển cho **trình nạp khởi động**. Trình nạp đưa nhân HĐH và dữ liệu khởi động cần thiết vào RAM, rồi chuyển quyền điều khiển cho nhân. Nhân thiết lập quản lý bộ nhớ, trình điều khiển và các cơ chế lập lịch, sau đó khởi chạy tiến trình hệ thống đầu tiên. Tiến trình này khởi động các dịch vụ và chuẩn bị màn hình đăng nhập hoặc giao diện làm việc.
+
+### Trang 21 · Dịch vụ hệ điều hành
+
+**5. Dịch vụ của HĐH là gì? Trình bày các dịch vụ điển hình.**
+
+Dịch vụ HĐH là chức năng HĐH cung cấp cho người dùng và chương trình để sử dụng máy tính và thực thi chương trình. Slide liệt kê **8 dịch vụ**:
+
+1. **Tải và chạy chương trình.** Nạp phần mã cần thiết, thực thi và thu hồi tài nguyên khi kết thúc.
+2. **Giao diện với người dùng.** Nhận lệnh qua dòng lệnh hoặc giao diện đồ họa.
+3. **Thực hiện thao tác vào/ra dữ liệu.** Điều phối việc đọc, ghi và trao đổi dữ liệu với thiết bị.
+4. **Làm việc với hệ thống file.** Tạo, đọc, ghi, sao chép, xóa tệp và quản lý thư mục.
+5. **Phát hiện và xử lý lỗi.** Phát hiện lỗi phần cứng hoặc phần mềm, xử lý hoặc báo lỗi.
+6. **Truyền thông.** Cho các tiến trình trao đổi dữ liệu qua thông điệp hoặc bộ nhớ dùng chung.
+7. **Cấp phát tài nguyên.** Phân chia CPU, bộ nhớ và thiết bị cho các công việc.
+8. **An ninh và bảo mật.** Kiểm soát quyền truy cập để bảo vệ thông tin và tài nguyên.
+
+### Trang 26 · Giao diện lập trình và xử lý theo mẻ
+
+**6. Trình bày giao diện lập trình của HĐH.**
+
+HĐH cung cấp giao diện để chương trình yêu cầu dịch vụ qua **lời gọi hệ thống**. Chương trình thường dùng một hàm thư viện, hàm này thực hiện lời gọi hệ thống tương ứng khi cần. Nhân tiếp nhận và kiểm tra yêu cầu, thực hiện thao tác rồi trả kết quả hoặc mã lỗi. Ví dụ, khi ứng dụng yêu cầu mở tệp, nhân kiểm tra đường dẫn và quyền truy cập trước khi cung cấp thông tin cần thiết để chương trình dùng tệp.
+
+**7. Xử lý theo mẻ là gì, có ưu điểm gì và hệ thống có cần HĐH không?**
+
+Công việc có yêu cầu tương tự được gom thành mẻ và chạy lần lượt. Khi một công việc kết thúc, **trình giám sát (monitor)** tự nạp và khởi chạy công việc kế tiếp. Cách này giảm thao tác thủ công, giảm thời gian máy chờ giữa hai công việc và tăng khả năng tận dụng máy. Trong mô hình tự động của slide, hệ thống cần trình giám sát, một dạng HĐH sơ khai.
+
+### Trang 30 · Đa chương trình
+
+**8. Đa chương trình là gì, vì sao dùng và phần cứng cần hỗ trợ gì?**
+
+Hệ thống giữ nhiều chương trình trong bộ nhớ. Khi một tiến trình chờ vào/ra, HĐH có thể cấp CPU cho tiến trình khác đang sẵn sàng. Nhờ vậy CPU ít bị bỏ trống và hệ thống có thể hoàn thành nhiều công việc hơn trong cùng thời gian. Phần cứng cần bộ nhớ đủ cho nhiều chương trình và cơ chế hỗ trợ vào/ra như **ngắt** và **DMA**. Ngắt cho thiết bị báo sự kiện cho CPU. DMA cho phép truyền khối dữ liệu giữa thiết bị và bộ nhớ với ít can thiệp của CPU.
+
+**9. Cho ví dụ cho thấy đa chương trình sử dụng CPU hiệu quả hơn đơn chương trình.**
+
+Giả sử A cần 2 ms CPU, chờ thiết bị 6 ms, rồi dùng thêm 2 ms CPU. B cần 6 ms CPU và có thể chạy ngay. Bỏ qua chi phí chuyển đổi.
+
+- **Đơn chương trình.** Chạy hết A rồi mới chạy B. Tổng thời gian là 16 ms, CPU bận 10 ms. Mức sử dụng CPU là **10/16 = 62,5%**.
+- **Đa chương trình.** CPU chạy A từ 0–2 ms, chạy B từ 2–8 ms khi A chờ thiết bị, rồi quay lại A từ 8–10 ms. CPU bận 10 trên tổng số 10 ms, đạt **100%** trong ví dụ này.
+
+### Trang 32 · Chia sẻ thời gian
+
+**10. Trình bày HĐH chia sẻ thời gian.**
+
+HĐH phân CPU cho các tiến trình sẵn sàng trong những khoảng ngắn gọi là **lượng tử thời gian**. Khi tiến trình dùng hết lượt, HĐH có thể tạm dừng nó và chuyển CPU cho tiến trình khác. Việc chuyển đổi nhanh giúp nhiều người dùng hoặc chương trình tương tác với hệ thống và nhận phản hồi trong thời gian ngắn.
+
+### Trang 39 · Thành phần của HĐH
+
+**11. Trình bày các thành phần của HĐH.**
+
+- **Quản lý tiến trình.** Tạo, kết thúc, tạm dừng, khôi phục và lập lịch tiến trình. Cung cấp đồng bộ, liên lạc và cơ chế xử lý bế tắc.
+- **Quản lý bộ nhớ.** Theo dõi vùng nhớ trống và đã cấp, cấp phát và thu hồi, ánh xạ địa chỉ ảo sang địa chỉ vật lý.
+- **Quản lý vào/ra.** Điều phối việc trao đổi dữ liệu với thiết bị qua trình điều khiển.
+- **Quản lý tệp và thư mục.** Tạo, xóa, đọc, ghi và ánh xạ dữ liệu tệp vào bộ nhớ ngoài.
+- **Hỗ trợ mạng và xử lý phân tán.** Quản lý thiết bị mạng, hỗ trợ giao thức, truyền thông và cân bằng tải khi hệ thống cung cấp chức năng này.
+- **Giao diện với người dùng.** Nhận và xử lý chỉ thị, chẳng hạn qua trình thông dịch lệnh Bash.
+- **Chương trình tiện ích và ứng dụng đi kèm.** Hỗ trợ thao tác với hệ thống, chẳng hạn công cụ kiểm tra đĩa.
+
+### Trang 42 · Nhân và hai chế độ thực thi
+
+**12. Nhân HĐH là gì? Thế nào là chế độ nhân và chế độ người dùng?**
+
+**Nhân** là phần cốt lõi của HĐH, thường được giữ trong bộ nhớ để quản lý tài nguyên và thực hiện chức năng thiết yếu. **Chế độ nhân** cho phép thực hiện các lệnh đặc quyền và điều khiển phần cứng. **Chế độ người dùng** giới hạn quyền của chương trình ứng dụng. Khi cần thao tác đặc quyền, ứng dụng thường yêu cầu qua lời gọi hệ thống để nhân kiểm tra và thực hiện. Việc tách chế độ giúp bảo vệ hệ thống khỏi thao tác sai hoặc trái phép của ứng dụng.
+
+### Trang 47 · So sánh cấu trúc HĐH
+
+**13. Trình bày và so sánh cấu trúc nguyên khối với cấu trúc phân lớp.**
+
+**Nguyên khối** tổ chức nhiều dịch vụ HĐH trong cùng không gian nhân. Các thành phần có thể gọi nhau trực tiếp nên chi phí giao tiếp thường thấp. Tuy nhiên, sự phụ thuộc giữa các thành phần có thể làm việc sửa đổi và tìm lỗi khó hơn, và lỗi trong một thành phần có thể ảnh hưởng toàn hệ thống. **Phân lớp** chia HĐH theo tầng. Trong mô hình của slide, một tầng sử dụng dịch vụ của tầng ngay bên dưới. Ranh giới rõ giúp kiểm thử và sửa lỗi, nhưng khó phân chia chức năng hợp lý và đi qua nhiều tầng có thể tăng chi phí.
+
+**14. Trình bày cấu trúc vi nhân và so sánh với nguyên khối, phân lớp.**
+
+**Vi nhân** giữ các cơ chế thiết yếu trong nhân và có thể đưa những dịch vụ như quản lý tệp hoặc mạng ra tiến trình riêng ở không gian người dùng. Ứng dụng và dịch vụ trao đổi yêu cầu qua cơ chế liên lạc do nhân hỗ trợ. So với nguyên khối, cách này thuận lợi cho việc cô lập lỗi và thay đổi dịch vụ, đổi lại có thể tốn thêm chi phí truyền thông điệp và chuyển chế độ. So với phân lớp, vi nhân tập trung vào ranh giới giữa nhân và dịch vụ. Phân lớp tập trung vào thứ tự phụ thuộc giữa các tầng. Cả hai chia nhỏ hệ thống, nhưng chi phí của vi nhân thường nằm ở giao tiếp giữa tiến trình, còn phân lớp có thể tốn chi phí qua nhiều tầng.
+
+**15. Trình bày cấu trúc phân lớp và so sánh với nguyên khối, vi nhân.**
+
+**Phân lớp** xếp chức năng theo các tầng, với phần gần phần cứng nằm dưới và giao diện cấp cao nằm trên. Mỗi tầng dựa vào dịch vụ của tầng kề bên dưới trong mô hình slide. Cách chia đó giúp dễ hiểu và kiểm tra từng tầng, nhưng thiết kế ranh giới khó và có thể làm đường gọi dài hơn. **Nguyên khối** cho phép nhiều thành phần gọi trực tiếp trong không gian nhân, thường nhanh hơn nhưng có ít khả năng cô lập lỗi giữa các thành phần. **Vi nhân** có thể cô lập nhiều dịch vụ thành tiến trình riêng, linh hoạt hơn khi thay hoặc khởi động lại dịch vụ, đổi lại có chi phí trao đổi thông điệp.
