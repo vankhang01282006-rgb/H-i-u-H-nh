@@ -8,32 +8,19 @@ Ngày thường, có thể chia thành **07:00–11:00**, **12:00–16:00** và 
 
 | Ngày | Phân bổ giờ và nội dung | Ca thi |
 |---|---|---|
-| 06/12 | **Hệ điều hành 5 giờ.** Học theo checklist bên dưới rồi làm thêm bài phân trang.<br>**Python 3 giờ.** Nhập xuất, biến, điều kiện.<br>**CSDL 2 giờ.** Bảng, khóa chính, SELECT và WHERE.<br>**Anh 2 giờ.** Xem dạng đề, làm thử một phần tự luận. |  |
-| 07/12 | **Hệ điều hành 5 giờ.** Làm hai bài đổi địa chỉ, học file và thư mục.<br>**Python 3 giờ.** Vòng lặp và bài đếm.<br>**Mạng 2 giờ.** IPv4 và subnet mask.<br>**OOP 2 giờ.** Tạo lớp, đối tượng, constructor. |  |
-| 08/12 | **Hệ điều hành 5 giờ.** So sánh ba cách cấp phát file, tự trình bày bằng ví dụ.<br>**Python 3 giờ.** Chuỗi và list.<br>**CSDL 2 giờ.** SELECT, ORDER BY và lọc dữ liệu.<br>**Anh 2 giờ.** Làm một dạng tự luận rồi viết lại phần sai. |  |
-| 09/12 | **Hệ điều hành 5 giờ.** Tiến trình và lập lịch CPU theo đề cương, làm lại bài phân trang.<br>**Python 3 giờ.** Hàm và dict.<br>**Mạng 2 giờ.** Chia subnet và gán IP.<br>**OOP 2 giờ.** Đóng gói và phương thức. |  |
+| 06/12 | **Hệ điều hành 5 giờ.** Chương 1 · Giới thiệu chung. Học theo [tài liệu buổi 1](he-dieu-hanh-buoi-1.md), rồi làm câu tự luận.<br>**Python 3 giờ.** Nhập xuất, biến, điều kiện.<br>**CSDL 2 giờ.** Bảng, khóa chính, SELECT và WHERE.<br>**Anh 2 giờ.** Xem dạng đề, làm thử một phần tự luận. |  |
+| 07/12 | **Hệ điều hành 5 giờ.** Chương 2 · Hệ thống file. Học file, cách truy cập, thao tác, thư mục và các cách cấp phát.<br>**Python 3 giờ.** Vòng lặp và bài đếm.<br>**Mạng 2 giờ.** IPv4 và subnet mask.<br>**OOP 2 giờ.** Tạo lớp, đối tượng, constructor. |  |
+| 08/12 | **Hệ điều hành 5 giờ.** Chương 3 · Quản lý bộ nhớ. Học địa chỉ logic, địa chỉ vật lý và phân trang. Tự giải hai bài đổi địa chỉ.<br>**Python 3 giờ.** Chuỗi và list.<br>**CSDL 2 giờ.** SELECT, ORDER BY và lọc dữ liệu.<br>**Anh 2 giờ.** Làm một dạng tự luận rồi viết lại phần sai. |  |
+| 09/12 | **Hệ điều hành 5 giờ.** Chương 4 · Quản lý tiến trình. Học trạng thái tiến trình và luyện một dạng lập lịch CPU theo đề cương.<br>**Python 3 giờ.** Hàm và dict.<br>**Mạng 2 giờ.** Chia subnet và gán IP.<br>**OOP 2 giờ.** Đóng gói và phương thức. |  |
 | 10/12 | **Hệ điều hành 6 giờ.** Làm đề tự luận bấm giờ, chấm và giải lại câu sai.<br>**Python 2 giờ.** Bài tổng hợp ngắn.<br>**CSDL 2 giờ.** JOIN hai bảng.<br>**Anh 2 giờ.** Làm một phần đề bấm giờ và chữa. |  |
 | 11/12 | **Hệ điều hành 6 giờ.** Làm lại phần mất điểm và chốt một tờ tổng hợp.<br>**Python 2 giờ.** Làm lại bài yếu.<br>**Mạng 2 giờ.** Kiểm tra kết nối sau khi gán IP.<br>**OOP 2 giờ.** Viết một lớp từ file trống. |  |
 | 12/12 | **Hệ điều hành 2 giờ.** Xem tờ tổng hợp và giải lại một câu quen.<br>**Python 4 giờ.** Bài tổng hợp và chữa lỗi.<br>**CSDL 3 giờ.** Luyện JOIN và GROUP BY.<br>**Anh 3 giờ.** Làm một phần đề và viết lại câu sai. | **13:30 Hệ điều hành · 801-A2.** **15:30 Lịch sử Đảng · 503-A3.** Chừa thời gian sang A3. |
 
 [Slide Hệ thống file](1058153484-Slide-2-He-Thong-File%20%281%29.pdf)
 
-## 6/12 · Hai giờ đầu của ca Hệ điều hành
+## 6/12 · Chương 1 trong 5 giờ
 
-
-- [ ] **25 phút — Chương 1, trang 9–13.** Đọc khái niệm hệ điều hành, quản lý tài nguyên và quản lý việc chạy chương trình. Viết 3–5 dòng giải thích hệ điều hành làm gì khi mở một ứng dụng. [Slide Chương 1](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=9)
-- [ ] **20 phút — Chương 1, trang 15–20.** Tự kể ba dịch vụ của hệ điều hành và nêu một ví dụ cho mỗi dịch vụ. [Slide dịch vụ hệ điều hành](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=15)
-- [ ] **55 phút — Chương 3, trang 30–38.** Học trang, khung trang, bảng trang và cách đổi địa chỉ logic sang địa chỉ vật lý. Xem một ví dụ rồi che lời giải và tự làm lại. [Slide Quản lý bộ nhớ](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=30)
-- [ ] **20 phút — Tự kiểm tra trên giấy.** Nêu vai trò của hệ điều hành. Với kích thước trang 1.024 byte, địa chỉ logic 2.500 và trang 2 nằm ở khung 5, tìm số trang, độ lệch và địa chỉ vật lý. Giả sử trang và khung đánh số từ 0.
-
-<details>
-<summary>Đáp án bài phân trang</summary>
-
-Số trang là **2** và độ lệch là **452 byte**, vì 2.500 chia 1.024 được 2 dư 452. Địa chỉ vật lý là **5.572**, tính bằng 5 × 1.024 + 452.
-
-</details>
-
-Trong **3 giờ Hệ điều hành còn lại**, dành 1 giờ làm thêm hai bài đổi địa chỉ, 1 giờ chữa và làm lại từ giấy trắng, rồi 1 giờ tập viết câu tự luận và ghi lỗi. Tiếp tục với Python, CSDL và Tiếng Anh theo dòng 6/12.
+Học lần lượt vai trò, dịch vụ, lời gọi hệ thống, quá trình phát triển, cấu trúc và câu tự luận. [Mở tài liệu buổi 1](he-dieu-hanh-buoi-1.md)
 
 ## 13–21/12 · Python và Mạng máy tính
 
