@@ -19,22 +19,24 @@ HĐH theo dõi tài nguyên đang dùng và tài nguyên còn trống. Ví dụ,
 
 **Câu tự luận:** Trình bày khái niệm HĐH và phân tích hai chức năng cơ bản. Tự viết theo thứ tự **định nghĩa → giải thích từng chức năng → ví dụ**.
 
-## 35 phút · Các dịch vụ của hệ điều hành
+## 35 phút · 8 dịch vụ của hệ điều hành (trang 15–21)
 
-| Dịch vụ | Ví dụ |
-|---|---|
-| Tải và chạy chương trình | Mở trình duyệt. |
-| Giao diện người dùng | Bấm biểu tượng hoặc nhập lệnh để chạy ứng dụng. |
-| Làm việc với hệ thống file | Tạo, mở, đọc, ghi hoặc xóa tệp. |
-| Thao tác vào/ra | Gửi tài liệu tới máy in. |
-| Cấp phát tài nguyên | Cấp thời gian CPU và RAM cho ứng dụng. |
-| Bảo vệ và kiểm soát truy cập | Kiểm tra quyền khi người dùng mở một tệp. |
+Dịch vụ của HĐH là những chức năng HĐH cung cấp cho người dùng và chương trình để sử dụng máy tính và thực thi chương trình. Tập dịch vụ có thể khác nhau giữa các HĐH.
 
-Khi chạy chương trình, HĐH chuẩn bị không gian nhớ, nạp các phần cần thiết, cho tiến trình chạy và thu hồi tài nguyên khi kết thúc. **CLI** cho phép gõ lệnh (ví dụ `cmd.exe` hoặc Bash), còn **GUI** dùng cửa sổ, menu và thiết bị trỏ. Khi có yêu cầu đọc đĩa hoặc in, HĐH xử lý việc giao tiếp với thiết bị qua trình điều khiển.
+| STT | Dịch vụ | Giải thích và ví dụ | Trang |
+|---:|---|---|---:|
+| 1 | **Tải và chạy chương trình** | Nạp phần chương trình cần thiết từ đĩa vào bộ nhớ, tổ chức cho chương trình thực thi và thu hồi tài nguyên khi kết thúc. Ví dụ, mở và đóng trình duyệt. | 16 |
+| 2 | **Giao diện với người dùng** | Cho người dùng giao tiếp với hệ thống qua dòng lệnh (CLI) hoặc giao diện đồ họa (GUI). Ví dụ, gõ lệnh trong `cmd.exe` hoặc mở ứng dụng bằng biểu tượng. | 18 |
+| 3 | **Thực hiện các thao tác vào/ra dữ liệu** | Xử lý yêu cầu trao đổi dữ liệu với đĩa và thiết bị ngoại vi. Ví dụ, gửi tài liệu đến máy in qua trình điều khiển. | 18 |
+| 4 | **Làm việc với hệ thống file** | Tạo, đọc, ghi, chép, xóa tệp, quản lý thư mục, quyền truy cập và hỗ trợ sao lưu. Ví dụ, lưu tài liệu vào một thư mục. | 19 |
+| 5 | **Phát hiện và xử lý lỗi** | Phát hiện lỗi phần cứng hoặc phần mềm và xử lý hay báo lỗi để hệ thống hoạt động ổn định. Ví dụ, báo máy in hết giấy. | 19 |
+| 6 | **Truyền thông** | Cho phép các tiến trình trao đổi dữ liệu bằng thông điệp hoặc qua bộ nhớ dùng chung. Ví dụ, hai tiến trình gửi dữ liệu cho nhau qua hàng đợi thông điệp. | 19 |
+| 7 | **Cấp phát tài nguyên** | Phân phối CPU, bộ nhớ và thiết bị giữa các chương trình đang chạy một cách hợp lý. Ví dụ, phân chia thời gian CPU cho nhiều tiến trình. | 20 |
+| 8 | **An ninh và bảo mật** | Kiểm soát quyền truy cập để bảo vệ thông tin và tài nguyên. Ví dụ, chặn tiến trình đọc vùng nhớ của tiến trình khác khi thiếu quyền. | 20 |
 
-Hai dịch vụ khác ở trang 19 là **phát hiện và xử lý lỗi** (ví dụ báo máy in hết giấy) và **truyền thông** (tiến trình trao đổi thông điệp hoặc dùng vùng nhớ chung). Quản lý tệp còn gồm thư mục, quyền truy cập và hỗ trợ sao lưu. Cấp phát tài nguyên cần cân đối giữa các chương trình. Bảo vệ và an ninh kiểm soát truy cập giữa người dùng, tiến trình và hệ thống.
+**Câu tự luận ở trang 21.** Dịch vụ của hệ điều hành là gì? Trình bày các dịch vụ điển hình mà hệ điều hành cung cấp.
 
-Che bảng rồi kể **ba dịch vụ, mỗi dịch vụ kèm một ví dụ**.
+**Cách luyện.** Che bảng, viết một câu định nghĩa rồi đánh số **1–8**. Nêu mỗi dịch vụ và giải thích bằng một câu. Đối chiếu đủ 8 ý, đặc biệt là phát hiện và xử lý lỗi, truyền thông, cấp phát tài nguyên, an ninh và bảo mật.
 
 ## 30 phút · Giao diện lập trình và lời gọi hệ thống
 
@@ -96,7 +98,7 @@ Viết câu trả lời từ giấy trắng rồi mở gợi ý để tự chấ
 4. So sánh nguyên khối, phân lớp và vi nhân. Với mỗi cấu trúc, nêu một đặc điểm và một đánh đổi.
 
 5. Kể các thành phần của hệ thống máy tính, sau đó phân biệt chúng với các thành phần bên trong HĐH.
-6. Nêu hai dịch vụ liên quan đến tệp và an ninh, hai dịch vụ liên quan đến lỗi và truyền thông. Cho ví dụ cho từng dịch vụ.
+6. Định nghĩa dịch vụ hệ điều hành và trình bày đủ 8 dịch vụ theo câu hỏi trang 21.
 7. Monitor có vai trò gì trong hệ thống theo mẻ? Ngắt và DMA giúp đa chương trình như thế nào?
 8. Nêu một đặc điểm giúp nhận ra từng hệ điều hành UNIX, MINIX, Linux, MS-DOS và Windows NT.
 
@@ -109,7 +111,7 @@ Viết câu trả lời từ giấy trắng rồi mở gợi ý để tự chấ
 4. Phân biệt dịch vụ trong nhân, dịch vụ tách theo lớp và dịch vụ tách ra không gian người dùng. Nêu đúng đánh đổi về cách tổ chức, chi phí giao tiếp hoặc cô lập lỗi.
 
 5. Hệ thống máy tính có phần cứng, phần mềm, người dùng và HĐH điều phối. Các thành phần bên trong HĐH gồm quản lý tiến trình, bộ nhớ, tệp, vào/ra, mạng, giao diện và tiện ích.
-6. Ví dụ tạo tệp, kiểm tra quyền đọc tệp, báo thiết bị hết giấy và trao đổi thông điệp giữa hai tiến trình.
+6. Tự chấm theo bảng 8 dịch vụ. Kiểm tra mỗi mục có tên và một câu giải thích chức năng.
 7. Monitor nạp công việc tiếp theo. Thiết bị dùng ngắt để báo CPU và DMA để truyền khối dữ liệu, cho CPU thêm thời gian chạy chương trình khác.
 8. Đối chiếu bảng trang 48–52, chẳng hạn UNIX có shell và hệ thống tệp phân cấp, MINIX dùng vi nhân, Linux có nhân nguyên khối hỗ trợ mô-đun, MS-DOS dùng dòng lệnh, Windows NT hỗ trợ đa nhiệm và bảo mật.
 
