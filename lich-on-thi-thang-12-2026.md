@@ -1,8 +1,25 @@
-# Lịch ôn thi tháng 12/2026
+# Lịch ôn thi tháng 12/2026 · 12 tiếng mỗi ngày
 
-Mục tiêu **8 điểm**. Lịch dành cho người bắt đầu từ đầu, dự kiến 2 giờ mỗi ngày cho Hệ điều hành và khoảng 2–3 giờ mỗi ngày sau ca thi 12/12. Mỗi dạng học theo thứ tự xem bài mẫu, tự làm, chữa lỗi. Dùng đề cương và đề cũ của lớp để chốt phạm vi. Lịch sử Đảng tự ôn.
+Mục tiêu **8 điểm**, bắt đầu từ đầu. Từ **6–28/12**, mỗi ngày có **12 giờ ôn**, ngoài giờ ăn, nghỉ, di chuyển và thi. Ngày **29/12** ôn 2 giờ trước ca thi cuối lúc 10:00 rồi kết thúc lịch. Lịch sử Đảng tự ôn, giờ thi có trong bảng.
 
-## 6/12 · Buổi đầu Hệ điều hành
+Ngày thường, có thể chia thành **07:00–11:00**, **12:00–16:00** và **17:00–21:00**. Tạm dừng giữa các lượt học và dịch giờ kết thúc theo thời gian nghỉ thực tế. Ngày thi, chia phần ôn quanh giờ có mặt, ca thi và di chuyển. Nếu hết giờ trước khi xong, chuyển phần chưa làm sang ca ôn tiếp theo của môn đó để giữ giờ ngủ.
+
+## 6–12/12 · Ưu tiên Hệ điều hành
+
+| Ngày | Phân bổ giờ và nội dung | Ca thi |
+|---|---|---|
+| 06/12 | **Hệ điều hành 5 giờ.** Học theo checklist bên dưới rồi làm thêm bài phân trang.<br>**Python 3 giờ.** Nhập xuất, biến, điều kiện.<br>**CSDL 2 giờ.** Bảng, khóa chính, SELECT và WHERE.<br>**Anh 2 giờ.** Xem dạng đề, làm thử một phần tự luận. |  |
+| 07/12 | **Hệ điều hành 5 giờ.** Làm hai bài đổi địa chỉ, học file và thư mục.<br>**Python 3 giờ.** Vòng lặp và bài đếm.<br>**Mạng 2 giờ.** IPv4 và subnet mask.<br>**OOP 2 giờ.** Tạo lớp, đối tượng, constructor. |  |
+| 08/12 | **Hệ điều hành 5 giờ.** So sánh ba cách cấp phát file, tự trình bày bằng ví dụ.<br>**Python 3 giờ.** Chuỗi và list.<br>**CSDL 2 giờ.** SELECT, ORDER BY và lọc dữ liệu.<br>**Anh 2 giờ.** Làm một dạng tự luận rồi viết lại phần sai. |  |
+| 09/12 | **Hệ điều hành 5 giờ.** Tiến trình và lập lịch CPU theo đề cương, làm lại bài phân trang.<br>**Python 3 giờ.** Hàm và dict.<br>**Mạng 2 giờ.** Chia subnet và gán IP.<br>**OOP 2 giờ.** Đóng gói và phương thức. |  |
+| 10/12 | **Hệ điều hành 6 giờ.** Làm đề tự luận bấm giờ, chấm và giải lại câu sai.<br>**Python 2 giờ.** Bài tổng hợp ngắn.<br>**CSDL 2 giờ.** JOIN hai bảng.<br>**Anh 2 giờ.** Làm một phần đề bấm giờ và chữa. |  |
+| 11/12 | **Hệ điều hành 6 giờ.** Làm lại phần mất điểm và chốt một tờ tổng hợp.<br>**Python 2 giờ.** Làm lại bài yếu.<br>**Mạng 2 giờ.** Kiểm tra kết nối sau khi gán IP.<br>**OOP 2 giờ.** Viết một lớp từ file trống. |  |
+| 12/12 | **Hệ điều hành 2 giờ.** Xem tờ tổng hợp và giải lại một câu quen.<br>**Python 4 giờ.** Bài tổng hợp và chữa lỗi.<br>**CSDL 3 giờ.** Luyện JOIN và GROUP BY.<br>**Anh 3 giờ.** Làm một phần đề và viết lại câu sai. | **13:30 Hệ điều hành · 801-A2.** **15:30 Lịch sử Đảng · 503-A3.** Chừa thời gian sang A3. |
+
+[Slide Hệ thống file](1058153484-Slide-2-He-Thong-File%20%281%29.pdf)
+
+## 6/12 · Hai giờ đầu của ca Hệ điều hành
+
 
 - [ ] **25 phút — Chương 1, trang 9–13.** Đọc khái niệm hệ điều hành, quản lý tài nguyên và quản lý việc chạy chương trình. Viết 3–5 dòng giải thích hệ điều hành làm gì khi mở một ứng dụng. [Slide Chương 1](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=9)
 - [ ] **20 phút — Chương 1, trang 15–20.** Tự kể ba dịch vụ của hệ điều hành và nêu một ví dụ cho mỗi dịch vụ. [Slide dịch vụ hệ điều hành](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=15)
@@ -16,39 +33,33 @@ Số trang là **2** và độ lệch là **452 byte**, vì 2.500 chia 1.024 đ�
 
 </details>
 
-## 7–12/12 · Hệ điều hành
+Trong **3 giờ Hệ điều hành còn lại**, dành 1 giờ làm thêm hai bài đổi địa chỉ, 1 giờ chữa và làm lại từ giấy trắng, rồi 1 giờ tập viết câu tự luận và ghi lỗi. Tiếp tục với Python, CSDL và Tiếng Anh theo dòng 6/12.
 
-| Ngày | Việc cần làm |
-|---|---|
-| 7/12 | Làm hai bài đổi địa chỉ phân trang với số liệu khác. Xem mục Hệ thống file và tự nêu ví dụ về file, thư mục, thao tác đọc ghi. |
-| 8/12 | Học cấp phát không gian cho file. So sánh cấp phát liên tục, liên kết và theo chỉ mục bằng ví dụ trong slide. |
-| 9/12 | Học tiến trình và một dạng lập lịch CPU nếu có trong phạm vi thi. Dùng slide hoặc bài tập lớp cho phần này. Làm lại một bài phân trang từ giấy trắng. |
-| 10/12 | Làm đề tự luận bấm giờ. Nếu chưa có đề cũ, ghép hai bài tập và hai câu lý thuyết từ đề cương. Chữa theo từng bước. |
-| 11/12 | Giải lại hai câu mất nhiều điểm nhất. Tóm tắt công thức, các bước giải và lỗi hay gặp trên một trang. |
-| 12/12 | Xem tờ tổng hợp 20–30 phút. **Thi Hệ điều hành 13:30, phòng 801-A2.** |
+## 13–21/12 · Python và Mạng máy tính
 
-[Slide Hệ thống file](1058153484-Slide-2-He-Thong-File%20%281%29.pdf)
+| Ngày | Phân bổ giờ và nội dung | Ca thi |
+|---|---|---|
+| 13/12 | **Python 6 giờ.** Ôn nhập xuất, điều kiện và vòng lặp, làm bài từ file trống.<br>**Mạng 2 giờ.** Chia subnet.<br>**CSDL 2 giờ.** JOIN và GROUP BY.<br>**Anh 2 giờ.** Ôn từ vựng theo bài và làm câu tự luận. |  |
+| 14/12 | **Python 6 giờ.** Luyện hàm, chuỗi, list và dict.<br>**Mạng 2 giờ.** Gán IP và kiểm tra kết nối.<br>**OOP 2 giờ.** Lớp và constructor.<br>**Anh 2 giờ.** Chữa bài tự luận. |  |
+| 15/12 | **Python 6 giờ.** Làm bài tổng hợp và thử đầu vào biên.<br>**Mạng 2 giờ.** Luyện dạng thực hành trong đề cương.<br>**CSDL 2 giờ.** GROUP BY và HAVING.<br>**OOP 2 giờ.** Đóng gói và kiểm tra dữ liệu. |  |
+| 16/12 | **Python 6 giờ.** Làm đề thực hành bấm giờ, chạy thử và chữa.<br>**Mạng 3 giờ.** Làm bài cấu hình trên phần mềm lớp dùng.<br>**CSDL 2 giờ.** Truy vấn con theo đề cương.<br>**Anh 1 giờ.** Viết lại đoạn sai nhiều. |  |
+| 17/12 | **Python 5 giờ.** Làm lại dạng yếu và kiểm tra cách nhập xuất.<br>**Mạng 3 giờ.** Làm đề ngắn rồi kiểm tra từng cấu hình.<br>**CSDL 2 giờ.** Làm bài SQL tổng hợp.<br>**Anh 2 giờ.** Luyện tự luận bấm giờ. |  |
+| 18/12 | **Python 2 giờ.** Chạy lại bài quen và xem lỗi hay gặp.<br>**Mạng 4 giờ.** Làm đề thực hành và chữa.<br>**CSDL 3 giờ.** Luyện truy vấn trên máy.<br>**Anh 3 giờ.** Làm một đề theo dạng lớp học và chữa. | **17:30 Python · 603B-A3.** |
+| 19/12 | **Mạng 6 giờ.** Luyện subnet, gán IP, kiểm tra kết nối và sửa cấu hình sai.<br>**CSDL 3 giờ.** Luyện JOIN, nhóm dữ liệu và truy vấn con.<br>**Anh 2 giờ.** Làm phần tự luận.<br>**OOP 1 giờ.** Ôn lớp và đối tượng. |  |
+| 20/12 | **Mạng 6 giờ.** Làm trọn đề thực hành bấm giờ, rồi dựng lại phần sai.<br>**CSDL 3 giờ.** Làm bài tổng hợp.<br>**Anh 2 giờ.** Chữa đề.<br>**OOP 1 giờ.** Luyện kế thừa cơ bản. |  |
+| 21/12 | **Mạng 2 giờ.** Làm lại một cấu hình từng sai.<br>**CSDL 5 giờ.** Làm đề SQL và chữa truy vấn sai.<br>**Anh 3 giờ.** Luyện bài tự luận.<br>**OOP 2 giờ.** Luyện kế thừa. | **15:30 Mạng máy tính · 507-A3.** |
 
-## 13–29/12 · Các môn còn lại
+## 22–29/12 · Cơ sở dữ liệu, Tiếng Anh và Lập trình hướng đối tượng
 
-| Ngày | Việc cần làm |
-|---|---|
-| 13/12 | **Python.** Luyện nhập xuất, điều kiện và vòng lặp bằng các bài ngắn chạy trên máy. |
-| 14/12 | **Python.** Luyện hàm, chuỗi, list và dict theo bài tập lớp. |
-| 15/12 | **Python.** Làm một bài tổng hợp từ file trống, thử thêm đầu vào dễ sai. |
-| 16/12 | **Python.** Làm một đề thực hành bấm giờ, chạy thử và chữa. |
-| 17/12 | **Python.** Làm lại dạng sai nhất. Dành thêm 30 phút xem dạng bài tự luận Tiếng Anh. |
-| 18/12 | Chạy lại một bài quen tay. **Thi Python 17:30, phòng 603B-A3.** |
-| 19/12 | **Mạng máy tính.** Luyện dạng thực hành trong đề cương, như chia subnet, gán IP và kiểm tra kết nối. Ôn Anh thêm 30 phút. |
-| 20/12 | **Mạng máy tính.** Làm một đề trên phần mềm lớp dùng và tự kiểm tra cấu hình. Ôn Anh thêm 30 phút. |
-| 21/12 | Làm lại một bài Mạng từng sai. **Thi Mạng máy tính 15:30, phòng 507-A3.** |
-| 22/12 | **Cơ sở dữ liệu.** Luyện truy vấn trên máy, ưu tiên JOIN, GROUP BY, HAVING và truy vấn con nếu có trong đề cương. Dành thêm 45 phút làm bài Anh. |
-| 23/12 | **Cơ sở dữ liệu.** Làm đề SQL bấm giờ và kiểm tra kết quả từng truy vấn. Dành 45–60 phút làm bài tự luận Anh. |
-| 24/12 | **Thi Cơ sở dữ liệu 13:30, phòng 507-A3.** Tối làm một đề Anh bấm giờ và chữa lỗi. |
-| 25/12 | Viết lại phần Anh mất nhiều điểm nhất. **Thi Tiếng Anh 16:30, phòng 801-A2.** |
-| 26/12 | **Lập trình hướng đối tượng.** Luyện thiết kế lớp, thuộc tính, phương thức và constructor bằng ngôn ngữ dùng khi thi. |
-| 27/12 | **Lập trình hướng đối tượng.** Làm bài tổng hợp về kế thừa, đa hình và các phần trong đề cương. |
-| 28/12 | **Lập trình hướng đối tượng.** Làm đề thực hành bấm giờ, chạy các trường hợp dễ sai rồi sửa lỗi. |
-| 29/12 | Xem lại lỗi biên dịch và lỗi logic đã ghi. **Thi Lập trình hướng đối tượng 10:00, phòng 501-A3.** |
+| Ngày | Phân bổ giờ và nội dung | Ca thi |
+|---|---|---|
+| 22/12 | **CSDL 6 giờ.** Luyện JOIN, GROUP BY, HAVING và truy vấn con theo đề cương.<br>**Anh 4 giờ.** Làm từng dạng tự luận và chữa lỗi.<br>**OOP 2 giờ.** Luyện đa hình. |  |
+| 23/12 | **CSDL 6 giờ.** Làm đề SQL bấm giờ và đối chiếu từng kết quả.<br>**Anh 4 giờ.** Làm đề bấm giờ rồi viết lại phần yếu.<br>**OOP 2 giờ.** Làm bài có nhiều lớp. |  |
+| 24/12 | **CSDL 2 giờ.** Chạy lại các truy vấn hay sai.<br>**Anh 7 giờ.** Làm đề, chữa, viết lại câu yếu và ôn từ vựng theo bài.<br>**OOP 3 giờ.** Làm bài tổng hợp trên máy. | **13:30 Cơ sở dữ liệu · 507-A3.** |
+| 25/12 | **Anh 4 giờ.** Làm phần ngắn bấm giờ và xem lại lỗi diễn đạt.<br>**OOP 8 giờ.** Thiết kế lớp, viết chương trình và chạy thử dữ liệu mẫu. | **16:30 Tiếng Anh · 801-A2.** |
+| 26/12 | **OOP 12 giờ.** 4 giờ thiết kế lớp và constructor, 4 giờ viết bài theo mẫu lớp, 4 giờ tự làm và sửa lỗi. |  |
+| 27/12 | **OOP 12 giờ.** 4 giờ kế thừa và đa hình, 4 giờ bài tổng hợp, 4 giờ làm lại phần sai và thử thêm dữ liệu. |  |
+| 28/12 | **OOP 12 giờ.** 4 giờ làm đề theo thời lượng thi rồi chấm, 4 giờ làm lại phần yếu, 4 giờ làm đề thứ hai hoặc luyện dạng còn mất điểm. |  |
+| 29/12 | **OOP 2 giờ.** Xem lỗi biên dịch, lỗi logic và chạy lại một bài quen trước ca thi cuối. | **10:00 Lập trình hướng đối tượng · 501-A3.** |
 
-Với mỗi môn, dùng một đề thử bấm giờ để đo tiến độ. Nếu có thang điểm, nhắm **8,5/10 ở đề thử** để chừa sai số. Với môn phòng máy, chạy chương trình hoặc truy vấn và kiểm tra kết quả trước khi tự chấm. Dùng buổi kế tiếp để làm lại phần mất nhiều điểm nhất.
+Dùng đề cương và bài tập của lớp để chốt phạm vi. Với mỗi môn, làm ít nhất một đề thử theo đúng thời lượng thi. Nếu có thang điểm, nhắm **8,5/10 ở đề thử**. Với môn phòng máy, chạy và kiểm tra kết quả trước khi tự chấm.
