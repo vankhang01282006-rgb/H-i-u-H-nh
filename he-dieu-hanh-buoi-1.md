@@ -1,21 +1,21 @@
-# Hệ điều hành buổi 1 · 6/12/2026
+# Hệ điều hành buổi 1 · Chương 1: Giới thiệu chung
 
-Sau buổi này, bạn cần tự viết được câu trả lời về hai chức năng của hệ điều hành và tự đổi được một địa chỉ logic sang địa chỉ vật lý. Tài liệu dưới đây có đủ lý thuyết và bài tập để học ngay trên GitHub.
+**06/12/2026 · 5 giờ học.** Mục tiêu là tự giải thích được vai trò của hệ điều hành, phân biệt các cách tổ chức thực thi chương trình và so sánh ba cấu trúc hệ điều hành.
 
-## 25 phút · Hệ điều hành là gì?
+## 40 phút · Hệ điều hành là gì?
 
 **Hệ điều hành (HĐH)** là phần mềm hệ thống làm trung gian giữa người dùng, chương trình ứng dụng và phần cứng. Hai chức năng cơ bản là **quản lý tài nguyên** và **quản lý việc thực hiện chương trình**.
 
 | Chức năng | Hiểu đơn giản | Ví dụ khi mở trình duyệt |
 |---|---|---|
-| Quản lý tài nguyên | Theo dõi, cấp phát và bảo vệ CPU, RAM, ổ đĩa và thiết bị vào/ra. | HĐH cấp bộ nhớ cho trình duyệt và kiểm soát quyền truy cập vùng nhớ của các chương trình khác. |
+| Quản lý tài nguyên | Theo dõi, cấp phát và bảo vệ CPU, RAM, ổ đĩa và thiết bị vào/ra. | HĐH cấp bộ nhớ cho trình duyệt và ngăn tiến trình truy cập trái phép vùng nhớ của tiến trình khác. |
 | Quản lý việc thực hiện chương trình | Tạo môi trường để chương trình chạy, điều phối việc thực thi và thu hồi tài nguyên khi kết thúc. | HĐH tạo tiến trình, chuẩn bị không gian địa chỉ và lập lịch để tiến trình được chạy trên CPU. |
 
 **Chương trình** là tập lệnh có thể lưu trên đĩa. **Tiến trình** là một thể hiện đang thực thi của chương trình và có trạng thái cùng tài nguyên đi kèm.
 
 **Câu tự luận:** Trình bày khái niệm HĐH và phân tích hai chức năng cơ bản. Tự viết theo thứ tự **định nghĩa → giải thích từng chức năng → ví dụ**.
 
-## 20 phút · Các dịch vụ của hệ điều hành
+## 35 phút · Các dịch vụ của hệ điều hành
 
 | Dịch vụ | Ví dụ |
 |---|---|
@@ -28,61 +28,48 @@ Sau buổi này, bạn cần tự viết được câu trả lời về hai ch�
 
 Che bảng rồi kể **ba dịch vụ, mỗi dịch vụ kèm một ví dụ**.
 
-## 55 phút · Phân trang bộ nhớ
+## 30 phút · Giao diện lập trình và lời gọi hệ thống
 
-- **Trang (page)** là một khối trong không gian địa chỉ logic của tiến trình.
-- **Khung trang (frame)** là một khối trong bộ nhớ vật lý. Kích thước khung bằng kích thước trang.
-- **Bảng trang** cho biết mỗi trang đang nằm ở khung nào. Các trang liên tiếp có thể nằm ở những khung rải rác trong RAM.
-- **Độ lệch** là vị trí của byte tính từ đầu trang hoặc đầu khung. Nó giữ nguyên khi đổi địa chỉ.
+Ứng dụng yêu cầu dịch vụ của hệ điều hành thông qua **lời gọi hệ thống (system call)**, thường qua hàm thư viện. Ví dụ, khi ứng dụng cần đọc tệp, nó gọi hàm đọc. Lời gọi hệ thống tương ứng chuyển yêu cầu vào nhân. Nhân kiểm tra quyền, thực hiện thao tác và trả kết quả hoặc mã lỗi.
 
-### Cách giải bài đổi địa chỉ
+Tự viết luồng **ứng dụng → hàm thư viện → lời gọi hệ thống → nhân → kết quả**. Nêu thêm một ví dụ với mở tệp hoặc tạo tiến trình.
 
-Gọi `A` là địa chỉ logic và `S` là kích thước trang tính theo byte. Bài này dùng số trang và số khung bắt đầu từ 0.
+## 60 phút · Xử lý theo mẻ, đa chương trình và chia sẻ thời gian
 
-1. Chia `A` cho `S`. **Thương nguyên** là số trang `p`, **số dư** là độ lệch `d`.
-2. Tra bảng trang tại `p` để lấy số khung `f`.
-3. Tính **địa chỉ vật lý** bằng `f × S + d`.
+| Cách tổ chức | Cơ chế | Mục tiêu |
+|---|---|---|
+| Xử lý theo mẻ | Gom công việc thành mẻ. Trình giám sát tự nạp công việc kế tiếp khi công việc trước kết thúc. | Giảm thời gian chuyển công việc thủ công. |
+| Đa chương trình | Giữ nhiều chương trình trong bộ nhớ. Khi một chương trình chờ vào/ra, CPU có thể chạy chương trình khác. | Giảm thời gian CPU rảnh. |
+| Chia sẻ thời gian | CPU luân phiên cấp các lát thời gian ngắn cho công việc và chuyển đổi nhanh giữa chúng. | Cho người dùng tương tác và nhận phản hồi nhanh. |
 
-Nếu đề cho kích thước trang là `2^n` byte, **n bit thấp** của địa chỉ là độ lệch. Các bit còn lại biểu diễn số trang trong địa chỉ logic hoặc số khung trong địa chỉ vật lý.
+**Ví dụ.** A chờ đĩa 8 ms và B đã sẵn sàng. Đa chương trình cho phép CPU chạy B trong lúc A chờ đĩa. Với chia sẻ thời gian, HĐH còn có thể chuyển từ A sang B khi hết lát thời gian của A dù A vẫn có thể chạy.
 
-**Ví dụ.** Trang có kích thước 1.024 byte. Địa chỉ logic là 1.502. Bảng trang cho biết trang 1 nằm ở khung 3.
+## 85 phút · Thành phần, nhân và cấu trúc
 
-- `1502 = 1 × 1024 + 478` nên số trang là **1** và độ lệch là **478**.
-- Tra bảng, trang **1** nằm ở khung **3**.
-- Địa chỉ vật lý là `3 × 1024 + 478 = 3550`.
+- **Thành phần.** Quản lý tiến trình, bộ nhớ, hệ thống tệp, thiết bị vào/ra, lưu trữ, bảo vệ và hỗ trợ mạng. Với mỗi mục, tự nêu một việc cụ thể mà HĐH thực hiện.
+- **Nhân (kernel).** Phần cốt lõi của HĐH. Ở chế độ người dùng, ứng dụng có quyền hạn chế. Ở chế độ nhân, hệ thống có thể thực hiện lệnh đặc quyền. Lời gọi hệ thống là một cách để ứng dụng yêu cầu nhân thực hiện thao tác được kiểm soát.
+- **Nguyên khối.** Nhiều dịch vụ chạy trong không gian nhân. Gọi giữa các thành phần thường trực tiếp, nhưng lỗi trong một thành phần có thể ảnh hưởng toàn hệ thống.
+- **Phân lớp.** Chia HĐH thành các lớp, lớp trên dùng dịch vụ của lớp dưới. Ranh giới rõ giúp dễ kiểm tra, nhưng chia lớp hợp lý có thể khó.
+- **Vi nhân.** Giữ các chức năng thiết yếu trong nhân và đưa nhiều dịch vụ ra không gian người dùng. Điều này giúp cô lập dịch vụ, đồng thời có thể phát sinh chi phí trao đổi thông điệp.
+- **Ví dụ trong slide.** UNIX, MINIX, Linux, MS-DOS và Windows NT. Liên hệ MINIX với vi nhân và Linux với nhân nguyên khối có hỗ trợ mô-đun.
 
-**Ý lý thuyết dễ gặp.** Phân trang tránh phân mảnh ngoài khi cấp phát theo khung, nhưng có thể có phân mảnh trong. Ví dụ, tiến trình dùng 2.500 byte cần 3 trang kích thước 1.024 byte. Trang cuối dùng 452 byte, còn thừa **572 byte**. Trang nhỏ có thể giảm phần thừa, đồng thời làm tăng số mục trong bảng trang.
+## 50 phút · Tự kiểm tra
 
-## 20 phút · Tự kiểm tra
+Viết câu trả lời từ giấy trắng rồi mở gợi ý để tự chấm.
 
-1. HĐH làm gì khi bạn mở một ứng dụng? Viết 3–5 dòng và nêu cả hai chức năng.
-2. Với trang 1.024 byte, địa chỉ logic 2.500 và bảng trang ghi trang 2 nằm ở khung 5, tìm số trang, độ lệch và địa chỉ vật lý.
+1. Định nghĩa HĐH, nêu hai chức năng và cho ví dụ khi mở trình duyệt.
+2. Mô tả quá trình ứng dụng đọc tệp thông qua lời gọi hệ thống. Vì sao cần phân biệt chế độ người dùng và chế độ nhân?
+3. So sánh xử lý theo mẻ, đa chương trình và chia sẻ thời gian. Giải thích CPU có thể làm gì khi tiến trình đang chờ I/O.
+4. So sánh nguyên khối, phân lớp và vi nhân. Với mỗi cấu trúc, nêu một đặc điểm và một đánh đổi.
 
 <details>
-<summary>Đáp án tự kiểm tra</summary>
+<summary>Gợi ý tự chấm</summary>
 
-1. HĐH tạo tiến trình và sắp lịch để tiến trình được chạy. Nó cấp phát và bảo vệ tài nguyên như RAM, CPU và thiết bị vào/ra, đồng thời thu hồi tài nguyên khi tiến trình kết thúc.
-2. `2500 = 2 × 1024 + 452`. Số trang **2**, độ lệch **452**, số khung **5**. Địa chỉ vật lý `5 × 1024 + 452 = 5572`.
+1. Có đủ vai trò trung gian, quản lý tài nguyên và quản lý thực thi. Ví dụ nêu được việc tạo tiến trình, cấp RAM hoặc lập lịch CPU.
+2. Nêu được ứng dụng gọi hàm, nhân nhận yêu cầu, kiểm tra quyền và trả kết quả. Hai chế độ giúp giới hạn quyền của ứng dụng với tài nguyên hệ thống.
+3. Phân biệt tự động chạy công việc theo mẻ, chuyển CPU khi một chương trình chờ I/O và luân phiên theo lát thời gian để giảm thời gian phản hồi.
+4. Phân biệt dịch vụ trong nhân, dịch vụ tách theo lớp và dịch vụ tách ra không gian người dùng. Nêu đúng đánh đổi về cách tổ chức, chi phí giao tiếp hoặc cô lập lỗi.
 
 </details>
 
-## 3 giờ còn lại · Luyện để thi tự luận
-
-| Thời lượng | Việc cần làm |
-|---|---|
-| 1 giờ | Tự giải hai bài dưới đây. Mỗi bài viết riêng bước chia, tra bảng trang và tính địa chỉ vật lý. |
-| 1 giờ | So đáp án, tìm bước sai rồi giải lại từ đầu. Thử đổi địa chỉ logic thành đúng bội số của kích thước trang để kiểm tra trường hợp độ lệch bằng 0. |
-| 1 giờ | Viết lại câu tự luận về hai chức năng của HĐH và câu so sánh trang với khung. Tự chấm theo định nghĩa, ý giải thích và ví dụ. Ghi lại những lỗi cần xem vào buổi sau. |
-
-- **Bài A.** Trang 512 byte, địa chỉ logic 1.380, trang 2 nằm ở khung 7. Tìm địa chỉ vật lý.
-- **Bài B.** Trang 2.048 byte, địa chỉ logic 4.096, trang 2 nằm ở khung 4. Tìm địa chỉ vật lý.
-
-<details>
-<summary>Đáp án bài A và B</summary>
-
-- **A.** Trang 2, độ lệch 356. Địa chỉ vật lý `7 × 512 + 356 = 3940`.
-- **B.** Trang 2, độ lệch 0. Địa chỉ vật lý `4 × 2048 + 0 = 8192`.
-
-</details>
-
-Nguồn đối chiếu gồm Chương 1 trang 9–20 và Chương 3 trang 30–38. [Slide Chương 1](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf) · [Slide Chương 3](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf) · [Lịch ôn tháng 12](lich-on-thi-thang-12-2026.md)
+Đối chiếu với Chương 1, trang 7–53. [Slide Chương 1](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf) · [Lịch ôn tháng 12](lich-on-thi-thang-12-2026.md)
