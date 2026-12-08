@@ -40,18 +40,70 @@ Về thiết kế, hệ thống có thể cung cấp lệnh đọc/ghi nhận đ
 
 ## IV. Thư mục · Trang 17–35
 
-**Trang 21. Thư mục là gì? Có các thao tác nào?** Thư mục là cấu trúc quản lý tên và khoản mục của file hoặc thư mục con. Khoản mục có thể chứa thuộc tính và vị trí hoặc trỏ đến cấu trúc như inode. Các thao tác trên slide gồm tìm khoản mục khi mở, tìm theo tên, thêm khoản mục khi tạo, bỏ khoản mục khi xóa, duyệt/liệt kê và đổi tên. Đổi tên thường cập nhật thông tin thư mục. Dữ liệu file vẫn nằm ở các khối đã cấp.
+### 1. Khái niệm và hai cách lưu thuộc tính · Trang 17–18
 
-**Trang 28, câu 1. Trình bày thư mục một mức và hai mức.** Một mức dùng chung một thư mục, đơn giản nhưng dễ trùng tên và khó phân nhóm. Hai mức có thư mục chính quản lý thư mục riêng cho từng người dùng, cho phép hai người dùng đặt cùng tên file. Chia sẻ giữa người dùng và phân nhóm sâu vẫn hạn chế trong mô hình hai mức cơ bản.
+Một đĩa vật lý có thể được chia thành nhiều **đĩa logic** để quản lý. Ví dụ, một ổ cứng PC có thể chứa các volume `C:`, `D:` và `E:`. Mỗi hệ thống file dùng thư mục để tổ chức và tìm các file trên volume.
 
-**Trang 28, câu 2. So sánh dạng cây và đồ thị không chu trình. Phân biệt hai loại đường dẫn.** Dạng cây có gốc và các thư mục con, mỗi nút bên dưới gốc có một cha trong cấu trúc cây. Đồ thị không chu trình cho phép nhiều đường dẫn trỏ tới cùng đối tượng để chia sẻ mà không tạo vòng. Cần quản lý liên kết và lần xóa cuối để tránh tham chiếu lỗi. Slide cũng nêu cách dùng bản sao và vấn đề đồng bộ các bản sao. Đường dẫn tuyệt đối bắt đầu từ gốc, ví dụ `/home/an/notes.txt`. Đường dẫn tương đối bắt đầu từ thư mục hiện hành, ví dụ `notes.txt` khi đang ở `/home/an`. Trong mô hình DOS mỗi ổ có gốc riêng, còn Linux có một cây tên thống nhất. Thuộc tính loại khoản mục cho biết nó là file hay thư mục con.
+Có thể hình dung **thư mục** là bảng các **khoản mục**. Mỗi khoản mục liên kết một tên với một file hoặc thư mục con. Khoản mục có thể chứa kích thước, kiểu, vị trí và thuộc tính khác, hoặc trỏ đến nơi lưu thông tin đó.
 
-**Trang 35. Trình bày cấu trúc dữ liệu tổ chức bên trong thư mục.**
+| Cách tổ chức trên slide | Khoản mục thư mục chứa gì? | Hệ quả |
+|---|---|---|
+| Lưu toàn bộ thuộc tính trong khoản mục | Tên, kiểu, kích thước, vị trí và các thuộc tính khác. Phần lưu nội dung file chứa dữ liệu. | Tra được thuộc tính ngay từ khoản mục, nhưng khoản mục và thư mục lớn hơn. |
+| Lưu thông tin tối thiểu trong khoản mục | Tên và thông tin đủ để tìm đối tượng. Phần thuộc tính còn lại được lưu bên ngoài thư mục. | Khoản mục gọn hơn. Có thể phải đọc thêm vị trí được tham chiếu để lấy đủ thuộc tính. |
 
-- **Danh sách khoản mục.** Đơn giản, nhưng tìm tên và kiểm tra trùng thường phải duyệt tuyến tính.
-- **Cây tìm kiếm.** Tổ chức theo thứ tự khóa để giảm số khoản mục phải kiểm tra. Chi phí phụ thuộc cách cân bằng và triển khai.
-- **Bảng băm.** Băm tên để tìm vị trí nhanh, cần xử lý va chạm và quản lý kích thước bảng.
-- **DOS so với Linux Ext2.** DOS FAT có khoản mục 32 byte và ROOT riêng trên FAT12/16. Ext2 dùng khoản mục có độ dài thay đổi, lưu tên và số inode. Thuộc tính chính và tham chiếu khối nằm ở inode.
+Sơ đồ trang 18 minh họa cách thứ hai bằng việc đặt thuộc tính cùng dữ liệu. Ví dụ Ext2 ở trang 34 dùng một cách triển khai khác của cùng ý tưởng tách thông tin: khoản mục chứa tên và số inode, còn inode chứa thuộc tính và tham chiếu tới các khối dữ liệu.
+
+### 2. Sáu thao tác với thư mục · Trang 19–21
+
+| Thao tác | HĐH làm gì? |
+|---|---|
+| **Mở file** | Tra tên trong thư mục để lấy khoản mục. Đọc thuộc tính và vị trí dữ liệu, theo con trỏ đến cấu trúc metadata nếu cần, rồi chuẩn bị thông tin trong bảng file đang mở. |
+| **Tìm kiếm file** | Tra tên trong thư mục và trả về khoản mục tương ứng nếu có. |
+| **Tạo file** | Kiểm tra tên chưa tồn tại trong thư mục đích, tạo khoản mục và gắn thuộc tính ban đầu. |
+| **Xóa file** | Bỏ khoản mục tương ứng khỏi thư mục. Hệ thống thu hồi dữ liệu khi không còn liên kết hoặc tiến trình giữ file, tùy cơ chế hệ thống file. |
+| **Duyệt thư mục** | Liệt kê file, thư mục con và các thông tin có thể lấy từ khoản mục. |
+| **Đổi tên file** | Cập nhật tên trong thư mục. Với đổi tên trong cùng thư mục, các khối dữ liệu thường giữ nguyên vị trí. |
+
+**Đáp án trang 21. Trình bày khái niệm thư mục và các thao tác với thư mục.** Thư mục là cấu trúc gồm các khoản mục liên kết tên với thông tin của file hoặc thư mục con. Khoản mục có thể chứa thuộc tính trực tiếp hoặc tham chiếu đến nơi lưu thuộc tính. Sáu thao tác là mở file, tìm kiếm, tạo, xóa, duyệt và đổi tên. Khi mở file, HĐH tra khoản mục, lấy thuộc tính và vị trí dữ liệu rồi chuẩn bị trạng thái cho các lần đọc/ghi sau.
+
+### 3. Bốn cấu trúc hệ thống thư mục · Trang 22–26
+
+| Cấu trúc | Cách tổ chức và tra cứu | Ưu điểm và hạn chế |
+|---|---|---|
+| **Một mức** | Một thư mục duy nhất chứa toàn bộ file. Mọi tên nằm trong cùng phạm vi. | Đơn giản. Tên phải duy nhất và việc tìm, phân nhóm khó dần khi số file tăng. |
+| **Hai mức** | Thư mục chính dẫn đến **UFD (User File Directory)** của mỗi người dùng. Khi truy cập file riêng, hệ thống tìm trong UFD tương ứng. | Hai người dùng có thể đặt cùng tên. Cô lập file theo người dùng. Chia sẻ khó hơn và nếu chép file vào từng UFD thì tốn dung lượng. |
+| **Dạng cây** | Có thư mục gốc. Thư mục con có thể chứa file và thư mục cấp dưới. Đây là cấu trúc phân cấp, mỗi nút ngoài gốc có một cha trong mô hình cây. | Tổ chức được nhiều cấp, tên chỉ cần duy nhất trong cùng thư mục. Mô hình cây thuần có một vị trí cho mỗi đối tượng. |
+| **Đồ thị không chu trình** | Một file hoặc thư mục có thể được tham chiếu từ nhiều nhánh bằng liên kết. Đường đi không quay lại được nút đã qua. | Chia sẻ cùng đối tượng mà không cần nhân bản dữ liệu. Cần xử lý liên kết, xóa đối tượng và tránh duyệt hoặc sao lưu trùng. |
+
+**Ví dụ.** Với một mức, An và Bình phải chọn hai tên khác nhau nếu cùng muốn dùng `BAOCAO.TXT`. Với hai mức, mỗi người có thể để tên đó trong UFD của mình. Với dạng cây, An có thể có thêm các cấp như `/an/hoc/BAOCAO.TXT`. Với đồ thị không chu trình, hai nhánh `/an/doan` và `/binh/doan` có thể cùng tham chiếu một file chung. Khi hai tên trỏ cùng file, cập nhật qua một tên sẽ thấy qua tên còn lại.
+
+**Chi tiết trang 25–26.** Khoản mục có thể dùng trường loại để phân biệt file với thư mục con. Trong mô hình của slide, bit 1 chỉ thư mục con, bit 0 chỉ file. Khi thao tác, người dùng có một **thư mục hiện hành**. DOS/FAT trình bày mỗi ổ logic như một cây có ROOT riêng. Linux có một cây tên thống nhất từ `/`, với các volume được gắn vào cây. Slide cũng nêu cách chép file vào nhiều thư mục để cung cấp bản sao. Cách này cần đồng bộ giữa các bản và có thể gây sao lưu hoặc thống kê trùng.
+
+### 4. Đường dẫn · Trang 27–28
+
+- **Đường dẫn tuyệt đối** đi từ gốc qua các thư mục trung gian tới đối tượng. Ví dụ trong DOS/Windows là `C:\bc\bin\bc.exe`.
+- **Đường dẫn tương đối** được giải từ thư mục hiện hành. Dấu `.` chỉ thư mục hiện hành và `..` chỉ thư mục cha. Nếu đang ở `C:\bc`, đường dẫn `bin\bc.exe` hoặc `.\bin\bc.exe` dẫn đến `C:\bc\bin\bc.exe`. Nếu đang ở `C:\bc\src`, dùng `..\bin\bc.exe` tới cùng file.
+
+**Đáp án trang 28, câu 1.** Thư mục một mức dùng một bảng tên cho toàn hệ thống, dễ triển khai nhưng khó đặt tên và tìm file khi số lượng tăng. Thư mục hai mức chia một UFD cho mỗi người dùng. HĐH tìm file trong UFD của người đó, nên người dùng khác có thể đặt trùng tên. Sự cô lập làm việc chia sẻ khó hơn và sao chép file chung vào nhiều UFD gây lãng phí.
+
+**Đáp án trang 28, câu 2.** Dạng cây tổ chức từ gốc thành nhiều cấp, mỗi nút ngoài gốc có một cha. Đồ thị không chu trình cho phép nhiều nhánh cùng tham chiếu một đối tượng. Ưu điểm là chia sẻ cùng dữ liệu qua nhiều đường dẫn. Đường dẫn tuyệt đối tính từ gốc. Đường dẫn tương đối tính từ thư mục hiện hành và có thể dùng `.` hoặc `..`.
+
+### 5. Tổ chức bên trong của một thư mục · Trang 31–35
+
+Bốn cấu trúc ở phần 3 mô tả cách **các thư mục liên hệ với nhau**. Ba cấu trúc dưới đây mô tả cách **một thư mục lưu và tìm khoản mục**.
+
+| Cấu trúc dữ liệu | Tra cứu và cập nhật | Đánh đổi |
+|---|---|---|
+| **Danh sách khoản mục** | Duyệt lần lượt để tìm tên khi mở hoặc xóa. Khi thêm, kiểm tra trùng rồi chèn vào cuối danh sách hoặc dùng ô trống. | Dễ tổ chức, nhưng tìm tuyến tính chậm khi nhiều mục. Có thể giữ thông tin thư mục đang dùng trong bộ nhớ để giảm đọc đĩa. |
+| **Cây tìm kiếm** | Sắp xếp khoản mục theo khóa tên để bỏ qua các nhánh không liên quan. Slide mô tả cây nhị phân và lấy NTFS làm ví dụ về tổ chức chỉ mục dạng cây. | Tìm nhanh hơn khi cây được tổ chức tốt. Việc thêm hoặc xóa phải duy trì cấu trúc. |
+| **Bảng băm** | Dùng hàm băm trên tên để chọn vị trí tra. Nếu nhiều tên vào cùng vị trí, áp dụng cơ chế xử lý va chạm. | Tìm nhanh khi phân bố tốt. Trong mô hình bảng cố định của slide, vị trí băm phụ thuộc kích thước bảng. |
+
+**Hai ví dụ triển khai.**
+
+- **DOS FAT12/16 (trang 33).** Mỗi đĩa logic có cây bắt đầu từ ROOT. ROOT nằm trong vùng riêng sau vùng dự phòng và các bảng FAT. ROOT và thư mục con chứa các khoản mục 32 byte. Các thư mục con có thể chứa file hoặc thư mục cấp dưới.
+- **Linux Ext2 (trang 34).** Khoản mục chứa tên và số inode. Độ dài khoản mục thay đổi theo tên, và trường độ dài cho hệ thống biết vị trí khoản mục kế tiếp. Inode giữ các thuộc tính như kích thước, quyền và thông tin định vị các khối dữ liệu.
+
+**Đáp án trang 35.** Có ba cách chính. Danh sách duyệt từng khoản mục để tìm tên. Cây tìm kiếm dựa vào thứ tự khóa để chọn nhánh. Bảng băm tính vị trí tra từ tên và xử lý va chạm nếu có. Danh sách dễ cài nhưng chậm ở thư mục lớn. Cây hỗ trợ tìm có thứ tự. Bảng băm thường tra nhanh theo tên nhưng phụ thuộc kích thước bảng và cách xử lý va chạm.
 
 ## V. Cấp phát không gian cho file · Trang 36–56
 
