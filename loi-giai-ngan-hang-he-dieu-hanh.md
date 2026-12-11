@@ -378,7 +378,7 @@ Sau 0–4, P1 còn 20 và quay về cuối hàng. P2 và P3 lần lượt hoàn 
 
 </details>
 
-#### 1.12 · FCFS
+#### 1.12 · FCFS: Điều độ đến trước phục vụ trước
 
 **Yêu cầu của đề.** Trình bày FCFS và cho ví dụ tính thời gian chờ trung bình.
 
