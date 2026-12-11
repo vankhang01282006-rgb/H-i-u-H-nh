@@ -17,7 +17,7 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
 **Bài làm tự luận.**
 
 Câu 1.1 (Chương 1). Giao diện lập trình của hệ điều hành
-Để chương trình dùng được các dịch vụ của HĐH, HĐH cung cấp giao diện lập trình,
+**Để chương trình dùng được các dịch vụ của HĐH, HĐH cung cấp giao diện lập trình,
 gồm các lời gọi hệ thống (system call).
 Lời gọi hệ thống là các lệnh đặc biệt mà chương trình ứng dụng gọi khi cần HĐH làm
 một việc: tạo hoặc xóa file, cấp phát bộ nhớ, tạo tiến trình, vào/ra... Khi gọi, CPU
