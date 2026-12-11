@@ -1,6 +1,6 @@
 # Lời giải ngân hàng câu hỏi thi Hệ điều hành
 
-Tài liệu gồm **69 câu**, giữ số câu và thứ tự chương của ngân hàng. Mỗi câu mở đầu bằng các ý trích từ slide tương ứng. Phần trình bày tự luận, ví dụ, phép tính và mã giải theo dữ kiện đề nằm bên dưới. Phần trích giữ cách diễn đạt của slide, có chuẩn hóa ký tự tiếng Việt và ghép dòng từ PDF. Các sơ đồ, biểu đồ và bảng gốc xem ở trang được ghi.
+Bài giải trình bày đủ **69 câu** theo thứ tự ngân hàng. Mỗi câu có yêu cầu đề, bài làm và phần trích slide để đối chiếu. Câu 1.1–1.12 được viết lại theo PDF đáp án mẫu do người học cung cấp. Các câu còn lại dựa trên câu hỏi trong ngân hàng và các slide tương ứng.
 
 Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 là Hệ thống file**. Thứ tự của hai chương này trong bộ slide khác thứ tự trong ngân hàng.
 
@@ -14,6 +14,17 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
 
 **Yêu cầu của đề.** Trình bày giao diện lập trình của hệ điều hành.
 
+**Bài làm tự luận.**
+
+**Khái niệm.** HĐH cung cấp giao diện lập trình để chương trình ứng dụng yêu cầu dịch vụ, chẳng hạn tạo file, cấp bộ nhớ, tạo tiến trình hoặc thực hiện vào/ra. Giao diện này gồm các **lời gọi hệ thống** (system call).
+
+**Cách hoạt động.** Chương trình thường gọi một hàm thư viện. Khi cần dịch vụ của nhân, hàm chuẩn bị tham số và thực hiện lời gọi hệ thống tương ứng. CPU chuyển sang chế độ nhân, HĐH kiểm tra yêu cầu rồi thực hiện thao tác. Kết quả hoặc mã lỗi được trả về cho chương trình khi CPU quay lại chế độ người dùng.
+
+**Ví dụ.** Trong C, `printf("Greetings")` định dạng và đưa chuỗi vào luồng xuất chuẩn. Khi luồng được đẩy ra, thư viện có thể gọi `write()` để nhân thực hiện ghi. Nếu xuất chuẩn nối với terminal, dòng chữ xuất hiện trên terminal. Việc ghi có thể diễn ra muộn hơn lời gọi printf do bộ đệm.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 22](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=22)
 
 - **Trang 22**
@@ -22,15 +33,22 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
   - Lời gọi hệ thống: các lệnh đặc biệt mà CTUD gọi khi cần yêu cầu HDH thực hiện một việc gì đó
   - Lời gọi hệ thống được thực hiện qua những thư viện hàm gọi là thư viện hệ thống. Các hàm này sẽ giúp người lập trình gọi lời gọi hệ thống tương ứng của hệ điều hành.
 
-**Bài làm tự luận.**
-
-Chương trình yêu cầu dịch vụ của HĐH qua lời gọi hệ thống. Hàm thư viện thường chuẩn bị tham số và thực hiện lời gọi tương ứng. Nhân kiểm tra yêu cầu, thực hiện thao tác và trả kết quả hoặc mã lỗi. Ví dụ, mở tệp, đọc tệp và tạo tiến trình.
-
-Ví dụ, khi gọi hàm đọc tệp, chương trình truyền định danh tệp, địa chỉ bộ đệm và số byte cần đọc. Nhân kiểm tra định danh và quyền rồi trả số byte đọc được. Giao diện này cho phép chương trình dùng thiết bị và tệp qua dịch vụ thống nhất.
+</details>
 
 #### 1.2 · Xử lý theo mẻ
 
 **Yêu cầu của đề.** Trình bày xử lý theo mẻ và ưu điểm. Hệ thống xử lý theo mẻ có cần HĐH không?
+
+**Bài làm tự luận.**
+
+**Kỹ thuật.** Gom các chương trình có yêu cầu tương tự thành một mẻ. Trong hệ thống cổ điển, cả mẻ được ghi lên băng từ và nạp vào máy để thực hiện lần lượt. Một chương trình giám sát (monitor) thường trực trong bộ nhớ. Khi một công việc hoàn thành, monitor tự động nạp và khởi động công việc kế tiếp.
+
+**Ưu điểm.** Giảm thời gian đổi việc thủ công, giảm khoảng máy chờ giữa hai công việc và tăng khả năng tận dụng máy. Ví dụ, người vận hành nộp cả loạt bài tính một lần, thay vì phải nạp lại từng bài sau khi bài trước kết thúc.
+
+**Hệ thống có cần HĐH không?** Có trong mô hình xử lý theo mẻ tự động. Monitor là dạng HĐH sơ khai vì nó đảm nhiệm việc nạp, khởi động và quản lý thực thi thay cho người vận hành.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 25](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=25)
 
@@ -41,15 +59,22 @@ Ví dụ, khi gọi hàm đọc tệp, chương trình truyền định danh t�
   - Trình giám sát là dạng đơn giản nhất của HDH
   - Ưu điểm: tăng và tận dụng hết công suất máy, giảm thời gian chờ đợi càng nhiều càng tốt.
 
-**Bài làm tự luận.**
-
-Gom các công việc thành mẻ và chạy lần lượt. Khi một công việc kết thúc, trình giám sát tự nạp việc kế tiếp, giảm thời gian chuyển thủ công và tăng mức sử dụng máy. Hệ thống xử lý theo mẻ tự động cần phần mềm giám sát, một dạng HĐH sơ khai.
-
-Ví dụ, gom một loạt bài tính có cùng yêu cầu thiết bị thành một mẻ. Người vận hành nộp cả mẻ một lần. Sau mỗi bài, monitor nhận lại quyền điều khiển và chạy bài tiếp, nên máy bớt chờ thao tác của người vận hành.
+</details>
 
 #### 1.3 · Đa chương trình
 
 **Yêu cầu của đề.** Định nghĩa đa chương trình, giải thích lý do sử dụng và nêu yêu cầu phần cứng.
+
+**Bài làm tự luận.**
+
+**Khái niệm.** Đa chương trình giữ nhiều chương trình trong bộ nhớ cùng lúc. Nếu chương trình đang chạy phải chờ vào/ra, HĐH chuyển CPU cho một chương trình khác đã sẵn sàng.
+
+**Lý do sử dụng.** CPU thường nhanh hơn thiết bị vào/ra. Nếu chỉ có một chương trình trong bộ nhớ, CPU dễ rỗi trong lúc thiết bị xử lý. Đa chương trình dùng khoảng chờ đó để thực hiện công việc khác. Ví dụ, A chờ đĩa, CPU chạy B. Khi đĩa báo hoàn tất, A trở về hàng sẵn sàng.
+
+**Phần cứng cần có.** RAM đủ cho nhiều chương trình, cơ chế bảo vệ để chương trình không xâm phạm vùng nhớ của nhau, và hỗ trợ I/O bằng **ngắt** và **DMA**. Ngắt báo sự kiện cho CPU. DMA chuyển khối dữ liệu giữa thiết bị và RAM với ít can thiệp CPU. HĐH đa chương trình phức tạp hơn vì phải điều phối các chương trình và tài nguyên đồng thời.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 27–29](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=27)
 
@@ -66,15 +91,25 @@ Ví dụ, gom một loạt bài tính có cùng yêu cầu thiết bị thành m
   - Mặc dù đa chương trình cho phép sử dụng hiệu quả CPU và các tài nguyên khác của hệ thống song kỹ thuật này không cho người dùng tương tác với hệ thống.
   - Các máy tính thế hệ sau cho phép máy tính và người dùng làm việc trực tiếp thông quan màn hình và bàn phím.
 
-**Bài làm tự luận.**
-
-Giữ nhiều chương trình trong bộ nhớ. Khi một tiến trình chờ I/O, CPU chạy tiến trình sẵn sàng khác để giảm thời gian rỗi. Phần cứng cần đủ RAM, cơ chế bảo vệ hoặc ánh xạ bộ nhớ, và hỗ trợ I/O bất đồng bộ như ngắt và DMA. Ngắt báo sự kiện cho CPU, DMA chuyển khối dữ liệu với ít can thiệp của CPU.
-
-Chẳng hạn khi A phát yêu cầu đọc đĩa, hệ thống cho B chạy. Khi đĩa báo hoàn tất bằng ngắt, A có thể trở về hàng đợi sẵn sàng. Trên một lõi, tại một thời điểm CPU vẫn chỉ chạy một luồng.
+</details>
 
 #### 1.4 · Các thành phần của hệ thống máy tính
 
 **Yêu cầu của đề.** Trình bày các thành phần của hệ thống máy tính và vai trò của HĐH.
+
+**Bài làm tự luận.**
+
+**Các thành phần từ dưới lên.**
+
+1. **Phần cứng** cung cấp CPU, bộ nhớ và thiết bị vào/ra cho việc tính toán và xử lý dữ liệu.
+2. **Hệ điều hành** điều phối và bảo vệ tài nguyên phần cứng, cung cấp dịch vụ cho phần mềm.
+3. **Chương trình ứng dụng, chương trình hệ thống và tiện ích** dùng các dịch vụ đó để thực hiện công việc.
+4. **Người dùng** làm việc với hệ thống qua ứng dụng hoặc giao diện HĐH.
+
+**Vai trò của HĐH.** Làm trung gian giúp sử dụng máy thuận tiện và hiệu quả bằng cách quản lý tài nguyên và quản lý thực thi. Ví dụ khi lưu bài, ứng dụng yêu cầu ghi, HĐH kiểm tra quyền, tổ chức vùng lưu trữ và điều khiển I/O.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 9–10](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=9)
 
@@ -86,15 +121,22 @@ Chẳng hạn khi A phát yêu cầu đọc đĩa, hệ thống cho B chạy. Kh
   - Được định nghĩa thông qua mục đích, vai trò, và chức năng trong hệ thống máy tính
   - Quản lý việc thực hiện các chương trình
 
-**Bài làm tự luận.**
-
-Phần cứng cung cấp CPU, RAM, đĩa và thiết bị. HĐH quản lý, phân phối và bảo vệ tài nguyên, cung cấp dịch vụ cho chương trình. Chương trình ứng dụng và tiện ích giải quyết công việc. Người dùng tương tác qua chương trình hoặc giao diện HĐH.
-
-Ví dụ khi lưu bài, người dùng thao tác trong trình soạn thảo. Ứng dụng gửi yêu cầu ghi cho HĐH. HĐH kiểm tra quyền, cấp vùng lưu trữ và điều khiển thiết bị để thực hiện yêu cầu.
+</details>
 
 #### 1.5 · Chia sẻ thời gian
 
 **Yêu cầu của đề.** Trình bày HĐH chia sẻ thời gian.
+
+**Bài làm tự luận.**
+
+**Khái niệm.** Chia sẻ thời gian phát triển từ đa chương trình để nhiều người dùng có thể tương tác trực tiếp với hệ thống.
+
+**Cơ chế.** CPU luân phiên cấp cho các công việc những khoảng ngắn gọi là lượng tử thời gian. Khi hết lượt, ngắt đồng hồ cho phép HĐH thu hồi CPU và chuyển sang công việc khác. Vì chuyển đổi nhanh, người dùng có cảm giác công việc của mình được phục vụ liên tục.
+
+**Tác dụng.** Giảm thời gian từ lúc nhập lệnh đến khi thấy hệ thống phản hồi. Ví dụ, ba phiên A, B, C có thể nhận CPU luân phiên, rồi quay lại A nếu A chưa xong.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 31](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=31)
 
@@ -105,17 +147,27 @@ Ví dụ khi lưu bài, người dùng thao tác trong trình soạn thảo. Ứ
   - =&gt; Tất cả người dùng đều có cảm giác máy tính chỉ thực hiện chương trình của mình
   - =&gt; CPU được chia sẻ giữa những người dùng khác nhau tương tác trực tiếp với hệ thống
 
-**Bài làm tự luận.**
-
-HĐH luân phiên cấp CPU cho các tiến trình sẵn sàng theo những lượng tử thời gian ngắn. Ngắt đồng hồ cho phép thu hồi CPU khi hết lượt. Việc luân phiên nhanh giúp nhiều người hoặc công việc tương tác và nhận phản hồi trong thời gian ngắn.
-
-Nếu A, B và C đều sẵn sàng, hệ thống có thể cho A chạy một lượng tử, rồi đến B, C, sau đó quay lại A nếu A chưa xong. Mục tiêu là bảo đảm thời gian phản hồi phù hợp cho công việc tương tác.
+</details>
 
 ### Chương 2
 
 #### 1.6 · Tiến trình và chương trình
 
 **Yêu cầu của đề.** Định nghĩa tiến trình, phân biệt với chương trình và kể tên ít nhất bốn thao tác quản lý.
+
+**Bài làm tự luận.**
+
+**Khái niệm.** Tiến trình là một chương trình đang trong quá trình thực hiện. Có tiến trình người dùng và tiến trình hệ thống.
+
+| Chương trình | Tiến trình |
+|---|---|
+| Thực thể tĩnh, gồm lệnh và dữ liệu, có thể lưu thành các byte trên đĩa. | Thực thể động, có PID, trạng thái và ngữ cảnh thực thi. |
+| Có thể được dùng để khởi chạy nhiều lần. | Mỗi lần chạy có thể tạo một tiến trình riêng, được cấp RAM, thời gian CPU và tài nguyên khác. |
+
+**Các thao tác quản lý.** Tạo mới, kết thúc, chuyển đổi giữa các tiến trình, điều độ, tạm đình chỉ và khôi phục, đồng bộ hóa và liên lạc, xử lý bế tắc. Đề chỉ yêu cầu nêu tên ít nhất bốn thao tác.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 4, 10
 
@@ -128,15 +180,25 @@ Nếu A, B và C đều sẵn sàng, hệ thống có thể cho A chạy một l
   - Tạo không gian nhớ cho tiến trình và PCB
   - Liên kết PCB của tiến trình vào các danh sách quản lý
 
-**Bài làm tự luận.**
-
-Chương trình là tập lệnh và dữ liệu tĩnh. Tiến trình là một thể hiện đang thực thi, có PID, trạng thái, bộ đếm lệnh, thanh ghi, bộ nhớ và tài nguyên. Một chương trình có thể sinh nhiều tiến trình. Bốn thao tác quản lý được nêu là tạo mới, kết thúc, chuyển đổi và điều độ tiến trình.
-
-Ví dụ, mở hai thể hiện của cùng một trình soạn thảo có thể tạo hai tiến trình với PID và ngữ cảnh khác nhau. Mã chương trình có thể giống nhau, trong khi mỗi tiến trình đang ở một vị trí thực thi và có trạng thái riêng.
+</details>
 
 #### 1.7 · Tạo và kết thúc tiến trình
 
 **Yêu cầu của đề.** Trình bày thao tác tạo mới và các trường hợp tiến trình có thể kết thúc.
+
+**Bài làm tự luận.**
+
+**Các bước tạo tiến trình mới.**
+
+1. Cấp PID và tạo mục quản lý trong bảng tiến trình.
+2. Chuẩn bị không gian địa chỉ và vùng lưu PCB.
+3. Khởi tạo PCB, gồm trạng thái, thanh ghi, thông tin điều độ và tài nguyên ban đầu.
+4. Liên kết PCB vào danh sách quản lý thích hợp. Khi được tiếp nhận, đưa vào hàng sẵn sàng.
+
+**Các trường hợp kết thúc.** Tiến trình có thể tự kết thúc bình thường qua `exit()`, tự báo lỗi hoặc bị chấm dứt vì lỗi nghiêm trọng, không được cấp đủ bộ nhớ, vượt giới hạn thời gian, bị cha kết thúc theo cơ chế hệ thống, hoặc bị HĐH/quản trị viên chấm dứt. HĐH thu hồi tài nguyên và có thể chuyển trạng thái thoát cho tiến trình cha.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 10–11
 
@@ -151,15 +213,21 @@ Ví dụ, mở hai thể hiện của cùng một trình soạn thảo có thể
   - Thực hiện lâu hơn thời gian giới hạn
   - Do quản trị hệ thống hoặc hệ điều hành kết thúc
 
-**Bài làm tự luận.**
-
-Cấp PID và PCB, thiết lập không gian địa chỉ, tài nguyên và ngữ cảnh ban đầu, rồi đưa tiến trình vào hàng đợi sẵn sàng sau khi được tiếp nhận. Tiến trình có thể kết thúc bình thường, tự báo lỗi, gặp lỗi nghiêm trọng, hoặc bị tiến trình khác/HĐH kết thúc theo quyền.
-
-Khi kết thúc, HĐH ghi nhận mã thoát, đóng hoặc giải phóng các tài nguyên được giữ và thu hồi phần thông tin quản lý khi quy trình kết thúc đã hoàn tất. Trong mô hình có tiến trình cha, cha có thể nhận trạng thái kết thúc của con.
+</details>
 
 #### 1.8 · Thread
 
 **Yêu cầu của đề.** Định nghĩa luồng thực thi, luồng mức người dùng và luồng mức nhân.
+
+**Bài làm tự luận.**
+
+**Dòng (luồng) thực hiện** là chuỗi lệnh của tiến trình được cấp CPU để thực hiện. Tiến trình là đơn vị sở hữu tài nguyên. Mỗi luồng có PC, thanh ghi, stack riêng, cùng chia sẻ mã, dữ liệu và file mở của tiến trình.
+
+- **Luồng mức người dùng** do thư viện quản lý. Trong mô hình nhiều–một, nhân nhìn thấy một thực thể lập lịch cho cả nhóm và thư viện tự chuyển giữa các luồng người dùng.
+- **Luồng mức nhân** do HĐH tạo và quản lý. Nhân có thể lập lịch và cấp CPU trực tiếp cho từng luồng. Tạo, xóa hoặc đổi tham số thường dùng dịch vụ hệ thống.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 15–17, 23, 26
 
@@ -184,15 +252,26 @@ Khi kết thúc, HĐH ghi nhận mã thoát, đóng hoặc giải phóng các t�
   - HĐH cung cấp giao diện lập trình: gồm các lời gọi hệ thống mà trình ứng dụng có thể yêu cầu tạo/ xóa luồng và thay đổi tham số liên quan quản lý dòng
   - Tăng tính đáp ứng và khả năng thực hiện đồng thời của các luồng trong cùng tiến trình
 
-**Bài làm tự luận.**
-
-Thread là luồng thực thi trong tiến trình, có PC, thanh ghi và stack riêng, dùng chung tài nguyên của tiến trình. Luồng mức người dùng do thư viện quản lý. Luồng mức nhân được nhân nhận biết và lập lịch trực tiếp.
-
-Ví dụ, một luồng của trình soạn thảo nhận thao tác bàn phím, luồng khác lưu tệp. Hai luồng đọc được dữ liệu chung của tiến trình, nhưng mỗi luồng có stack và vị trí thực thi riêng.
+</details>
 
 #### 1.9 · Round Robin
 
 **Yêu cầu của đề.** Trình bày RR và cho ví dụ tính thời gian chờ trung bình.
+
+**Bài làm tự luận.**
+
+**Cơ chế.** Round Robin là điều độ FIFO có phân phối lại, thường dùng trong hệ chia sẻ thời gian. Khi CPU rảnh, lấy tiến trình đầu hàng và đặt đồng hồ theo lượng tử q. Nếu tiến trình kết thúc hoặc chờ I/O trước khi hết q, CPU được cấp lại. Nếu hết q mà chưa xong, ngắt đồng hồ đưa tiến trình về cuối hàng sẵn sàng. q quá lớn khiến RR gần FCFS, q quá nhỏ làm tăng chuyển ngữ cảnh.
+
+**Ví dụ.** P1, P2, P3 cùng đến lúc 0 theo thứ tự đó, burst lần lượt 24, 3, 3 và q = 4.
+
+```text
+0 ─ P1 ─ 4 ─ P2 ─ 7 ─ P3 ─ 10 ─ P1 ─ 14 ─ P1 ─ 18 ─ P1 ─ 22 ─ P1 ─ 26 ─ P1 ─ 30
+```
+
+Sau 0–4, P1 còn 20 và quay về cuối hàng. P2 và P3 lần lượt hoàn thành ở 7 và 10. P1 chạy hết phần còn lại tới 30. Dùng W = C − A − B, ta có W₁ = 30 − 0 − 24 = 6, W₂ = 7 − 0 − 3 = 4, W₃ = 10 − 0 − 3 = 7. Chờ trung bình là **17/3 ≈ 5,67**. Câu 1.12 dùng cùng dữ liệu để so sánh.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 38–39
 
@@ -210,15 +289,25 @@ Ví dụ, một luồng của trình soạn thảo nhận thao tác bàn phím, 
   - Thời gian chờ đợi trung bình vẫn dài
   - Lựa chọn độ dài lượng tử thời gian?
 
-**Bài làm tự luận.**
-
-Tiến trình sẵn sàng xếp FIFO, chạy tối đa một lượng tử q rồi vào cuối hàng nếu chưa xong. Ví dụ, A và B đến lúc 0, CPU burst lần lượt 3 và 2, q = 2. Lịch A 0–2, B 2–4, A 4–5. Chờ A = 5 − 3 = 2, B = 4 − 2 = 2, trung bình **2**.
-
-Giải thích thứ tự: A chạy 2 đơn vị, còn 1 nên quay về cuối hàng. B chạy 2 đơn vị và hoàn thành, sau đó A chạy nốt. A đợi từ 2 đến 4, B đợi từ 0 đến 2. Vậy thời gian chờ trung bình là (2 + 2)/2 = **2 đơn vị thời gian**.
+</details>
 
 #### 1.10 · PCB
 
 **Yêu cầu của đề.** Nêu các thông tin lưu trong PCB.
+
+**Bài làm tự luận.**
+
+**PCB** (Process Control Block) là khối thông tin HĐH dùng để quản lý một tiến trình. Các nhóm thông tin chính gồm:
+
+1. **PID và trạng thái** để nhận diện, theo dõi tiến trình.
+2. **Ngữ cảnh CPU** gồm PC, con trỏ stack, thanh ghi trạng thái và thanh ghi đa năng. Khi tiến trình được chạy trở lại, HĐH khôi phục các giá trị này để tiếp tục đúng chỗ.
+3. **Thông tin điều độ** như mức ưu tiên và liên kết hàng đợi.
+4. **Thông tin quản lý bộ nhớ** như thông tin vùng địa chỉ hoặc bảng trang.
+5. **Tài nguyên I/O** như file đang mở và thiết bị đang dùng.
+6. **Thông tin thống kê** như thời gian CPU đã dùng, hạn mức và thông tin kế toán.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 7–8
 
@@ -237,15 +326,24 @@ Giải thích thứ tự: A chạy 2 đơn vị, còn 1 nên quay về cuối h�
   - Danh sách các tài nguyên khác: các file đang mở, thiết bị vào ra mà tiến trình sử dụng
   - Thông tin thống kê phục vụ quản lý: thời gian sử dụng CPU, giới hạn thời gian
 
-**Bài làm tự luận.**
-
-Chứa PID, trạng thái, PC và thanh ghi, thông tin điều độ và mức ưu tiên, thông tin quản lý bộ nhớ, thống kê sử dụng CPU, cùng thông tin I/O như file đang mở và thiết bị đang dùng.
-
-PC và thanh ghi cho phép tiếp tục đúng chỗ sau chuyển ngữ cảnh. Thông tin điều độ giúp hệ thống đưa tiến trình vào hàng phù hợp. Thông tin bộ nhớ và I/O cho biết tiến trình đang dùng không gian địa chỉ và tài nguyên nào.
+</details>
 
 #### 1.11 · Tiêu chí điều độ
 
 **Yêu cầu của đề.** Trình bày tiêu chí đánh giá thuật toán điều độ tiến trình.
+
+**Bài làm tự luận.**
+
+1. **Thông lượng** là số tiến trình hoàn thành trong một đơn vị thời gian. Càng cao càng tốt.
+2. **Mức sử dụng CPU** là tỷ lệ thời gian CPU bận. Mục tiêu là giảm thời gian chạy không tải.
+3. **Thời gian vòng đời (quay vòng)** tính từ lúc tiến trình đến đến lúc hoàn thành, bằng C − A.
+4. **Thời gian chờ** là tổng thời gian nằm ở hàng sẵn sàng chờ CPU. Trong bài mỗi tiến trình có một burst, W = C − A − B.
+5. **Thời gian đáp ứng** là khoảng thời gian từ khi có yêu cầu đến khi nhận phản hồi đầu tiên. Trong bài điều độ CPU đơn giản thường tính bằng thời điểm chạy lần đầu trừ lúc đến.
+6. **Tính dự đoán được** yêu cầu vòng đời, chờ và đáp ứng tương đối ổn định khi tải thay đổi.
+7. **Tính công bằng** yêu cầu các tiến trình cùng mức ưu tiên được đối xử theo quy tắc nhất quán.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 34–35
 
@@ -260,17 +358,26 @@ PC và thanh ghi cho phép tiếp tục đúng chỗ sau chuyển ngữ cảnh. 
   - Tính dự đoán được: Vòng đời, thời gian chờ đợi, thời gian đáp ứng phải ổn định, không phụ thuộc vào tải của hệ thống
   - Tính công bằng: Các tiến trình cùng độ ưu tiên phải được đối xử như nhau
 
-**Bài làm tự luận.**
-
-Tăng mức sử dụng CPU và thông lượng. Giảm thời gian hoàn thành kể từ lúc đến (turnaround), tổng thời gian chờ ở hàng sẵn sàng, và thời gian phản hồi từ lúc đến đến lần đầu được phục vụ. Xét thêm tính công bằng, tránh đói và đáp ứng hạn chót khi phù hợp.
-
-Với một tiến trình đến lúc A, chạy lần đầu lúc S và kết thúc lúc C, phản hồi = S − A, turnaround = C − A. Thông lượng là số tiến trình hoàn tất trên một đơn vị thời gian. Mức sử dụng CPU là tỷ lệ thời gian CPU bận.
-
-Slide còn đánh giá **tính dự đoán được** qua độ ổn định của vòng đời, thời gian chờ và thời gian đáp ứng, và **tính công bằng** giữa các tiến trình cùng độ ưu tiên.
+</details>
 
 #### 1.12 · FCFS
 
 **Yêu cầu của đề.** Trình bày FCFS và cho ví dụ tính thời gian chờ trung bình.
+
+**Bài làm tự luận.**
+
+**Cơ chế.** FCFS cấp CPU cho tiến trình yêu cầu trước. HĐH xếp tiến trình sẵn sàng vào hàng FIFO. Tiến trình mới vào cuối hàng. Tiến trình đang chạy giữ CPU đến hết burst hoặc khi bị chặn. Thuật toán đơn giản, nhưng một burst dài đứng đầu có thể làm hàng loạt tiến trình ngắn chờ lâu.
+
+**Ví dụ.** P1, P2, P3 cùng đến lúc 0, burst lần lượt 24, 3, 3 và xếp đúng thứ tự này.
+
+```text
+0 ───────── P1 ───────── 24 ─ P2 ─ 27 ─ P3 ─ 30
+```
+
+P1 chạy ngay nên chờ 0. P2 chờ P1 nên chờ 24. P3 chờ cả P1 và P2 nên chờ 27. Trung bình là **(0 + 24 + 27)/3 = 17**. Nếu thứ tự đến tại mốc 0 là P2, P3, P1, các thời gian chờ theo thứ tự mới là 0, 3, 6, trung bình **3**. Ví dụ cho thấy FCFS nhạy với thứ tự vào hàng.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 36–37
 
@@ -283,17 +390,26 @@ Slide còn đánh giá **tính dự đoán được** qua độ ổn định c�
   - =&gt; Ảnh hưởng lớn tới hiệu suất chung của toàn hệ thống
   - Thường là thuật toán điều độ không phân phối lại, sau khi tiến trình được cấp CPU, tiến trình đó sẽ sử dụng CPU đến khi kết thúc hoặc phải dừng lại để chờ kết quả vào ra.
 
-**Bài làm tự luận.**
-
-Tiến trình đến trước chạy trước, giữ CPU đến khi xong burst hoặc bị chặn. Ví dụ A, B, C đến cùng lúc theo thứ tự đó, burst 4, 2, 1. Lịch A 0–4, B 4–6, C 6–7. Chờ 0, 4, 6. Trung bình **10/3**.
-
-A lấy CPU ngay nên chờ 0. B đợi A chạy 4 đơn vị. C đợi cả A và B, tức 4 + 2 = 6. Vậy trung bình là (0 + 4 + 6)/3 = **10/3 đơn vị thời gian**. Một tiến trình dài ở đầu hàng có thể làm nhiều tiến trình ngắn chờ.
+</details>
 
 ### Chương 3
 
 #### 1.13 · Địa chỉ logic và vật lý
 
 **Yêu cầu của đề.** Định nghĩa địa chỉ logic và địa chỉ vật lý.
+
+**Bài làm tự luận.**
+
+Địa chỉ logic là địa chỉ tương đối mà chương trình ứng dụng làm việc với. Mỗi lệnh và dữ liệu được gán một địa chỉ tính từ một vị trí nào đó, không phụ thuộc tiến trình nằm đâu trong bộ nhớ.
+Địa chỉ vật lý là địa chỉ thật, chính xác trong bộ nhớ máy tính, dùng để các mạch nhớ truy cập chương trình và dữ liệu. Địa chỉ này do HĐH quản lý, chương trình ứng dụng không quan tâm.
+Địa chỉ logic được chuyển thành địa chỉ vật lý nhờ khối ánh xạ địa chỉ MMU(Memory Mapping Unit), do phần cứng thực hiện và hoàn toàn trong suốt với chương trình.
+
+Ví dụ, hai tiến trình đều có thể tạo địa chỉ logic 100, nhưng bảng ánh xạ của chúng có thể đưa hai địa chỉ ấy tới hai vị trí khác nhau trong RAM. HĐH thiết lập ánh xạ và MMU áp dụng nó.
+
+**Vai trò của ánh xạ.** Bộ nạp và HĐH có thể chọn nơi đặt tiến trình sau khi chương trình đã được biên dịch. Nhờ ánh xạ lúc thực thi, lệnh vẫn dùng địa chỉ logic cũ khi nơi đặt trong RAM thay đổi. Phần cứng cũng có thể từ chối địa chỉ không thuộc tiến trình.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 6–7](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=6)
 
@@ -307,17 +423,22 @@ A lấy CPU ngay nên chờ 0. B đợi A chạy 4 đơn vị. C đợi cả A v
   - Các mạch nhớ sử dụng để truy nhập tới chương trình và dữ liệu
   - Địa chỉ logic được chuyển thành địa chỉ vật lý nhờ khối ánh xạ địa chỉ. (MMU=Memory Mapping Unit)
 
-**Bài làm tự luận.**
-
-Địa chỉ logic là địa chỉ tương đối mà chương trình ứng dụng làm việc với. Mỗi lệnh và dữ liệu được gán một địa chỉ tính từ một vị trí nào đó, không phụ thuộc tiến trình nằm đâu trong bộ nhớ.
-Địa chỉ vật lý là địa chỉ thật, chính xác trong bộ nhớ máy tính, dùng để các mạch nhớ truy cập chương trình và dữ liệu. Địa chỉ này do HĐH quản lý, chương trình ứng dụng không quan tâm.
-Địa chỉ logic được chuyển thành địa chỉ vật lý nhờ khối ánh xạ địa chỉ MMU(Memory Mapping Unit), do phần cứng thực hiện và hoàn toàn trong suốt với chương trình.
-
-Ví dụ, hai tiến trình đều có thể tạo địa chỉ logic 100, nhưng bảng ánh xạ của chúng có thể đưa hai địa chỉ ấy tới hai vị trí khác nhau trong RAM. HĐH thiết lập ánh xạ và MMU áp dụng nó.
+</details>
 
 #### 1.14 · Phân chương cố định
 
 **Yêu cầu của đề.** Trình bày phân chương cố định.
+
+**Bài làm tự luận.**
+
+Chia RAM thành các phân chương có kích thước cố định, có thể bằng hoặc khác nhau. Mỗi phân chương chứa tối đa một tiến trình tại một thời điểm. Dễ quản lý, nhưng số tiến trình đồng trú bị giới hạn và phần còn dư trong phân chương gây phân mảnh trong.
+
+Ví dụ, tiến trình cần 70 KB được cấp phân chương 100 KB thì 30 KB dư nằm trong phần đã cấp. Tiến trình lớn hơn mọi phân chương không thể được nạp dù tổng chỗ trống có thể đủ.
+
+**Cách chọn phân chương.** Với các chương bằng nhau, tiến trình có thể vào bất kỳ chương trống nào đủ lớn. Với kích thước khác nhau, có thể dùng hàng riêng theo cỡ hoặc một hàng chung và chọn chương trống phù hợp. Nếu dùng hàng riêng, một chương lớn có thể rỗi trong khi hàng của chương nhỏ đang ùn.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 17–19](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=17)
 
@@ -333,15 +454,22 @@ Ví dụ, hai tiến trình đều có thể tạo địa chỉ logic 100, nhưn
   - Mỗi khi có một chương trống, tiến trình nằm gần đầu hàng đợi nhất và có kích thước phù hợp với chương nhất sẽ được tải và thực hiện
   - Khi 1 chương được giải phóng: chọn tiến trình gần đầu hàng đợi nhất và có kích thước phù hợp nhất
 
-**Bài làm tự luận.**
-
-Chia RAM thành các phân chương có kích thước cố định, có thể bằng hoặc khác nhau. Mỗi phân chương chứa tối đa một tiến trình tại một thời điểm. Dễ quản lý, nhưng số tiến trình đồng trú bị giới hạn và phần còn dư trong phân chương gây phân mảnh trong.
-
-Ví dụ, tiến trình cần 70 KB được cấp phân chương 100 KB thì 30 KB dư nằm trong phần đã cấp. Tiến trình lớn hơn mọi phân chương không thể được nạp dù tổng chỗ trống có thể đủ.
+</details>
 
 #### 1.15 · Ánh xạ khi phân chương
 
 **Yêu cầu của đề.** Trình bày ánh xạ địa chỉ khi phân chương.
+
+**Bài làm tự luận.**
+
+Thanh ghi base chứa địa chỉ đầu vùng cấp phát, limit là kích thước vùng hợp lệ. Với offset d, nếu `0 ≤ d < limit`, địa chỉ vật lý = `base + d`. Nếu vượt giới hạn, phần cứng báo lỗi. Ví dụ base 8.000, limit 600, d = 250 cho địa chỉ 8.250.
+
+Trong ví dụ, 250 nhỏ hơn limit 600 nên hợp lệ và MMU cộng 8.000 + 250. Nếu d = 600, truy cập đã vượt byte cuối của vùng vì các độ lệch hợp lệ chỉ từ 0 đến 599.
+
+**Các bước.** Khi nạp tiến trình, HĐH ghi vị trí bắt đầu vào thanh ghi cơ sở và độ dài cho phép vào thanh ghi giới hạn. Với từng truy cập, phần cứng kiểm tra độ lệch trước khi cộng địa chỉ cơ sở. Khi chuyển tiến trình, phải nạp lại hai giá trị của tiến trình mới. Nếu di chuyển tiến trình mà độ dài giữ nguyên, đổi base và giữ limit.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 26–27](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=26)
 
@@ -357,15 +485,22 @@ Ví dụ, tiến trình cần 70 KB được cấp phân chương 100 KB thì 30
   - Nhỏ hơn: được đưa tới bộ cộng với thanh ghi cơ sở để thành địa chỉ vật lý
   - Nếu chương bị di chuyển thì nội dung của thanh ghi cơ sở bị thay đổi chứa địa chỉ vị trí mới
 
-**Bài làm tự luận.**
-
-Thanh ghi base chứa địa chỉ đầu vùng cấp phát, limit là kích thước vùng hợp lệ. Với offset d, nếu `0 ≤ d < limit`, địa chỉ vật lý = `base + d`. Nếu vượt giới hạn, phần cứng báo lỗi. Ví dụ base 8.000, limit 600, d = 250 cho địa chỉ 8.250.
-
-Trong ví dụ, 250 nhỏ hơn limit 600 nên hợp lệ và MMU cộng 8.000 + 250. Nếu d = 600, truy cập đã vượt byte cuối của vùng vì các độ lệch hợp lệ chỉ từ 0 đến 599.
+</details>
 
 #### 1.16 · Phân đoạn
 
 **Yêu cầu của đề.** Trình bày khái niệm phân đoạn và ưu, nhược điểm.
+
+**Bài làm tự luận.**
+
+Chia chương trình thành các đoạn logic có độ dài thay đổi, như mã, dữ liệu và stack. Dễ bảo vệ, chia sẻ và tổ chức theo từng đoạn. Nhược điểm là phân mảnh ngoài, khó cấp phát và có thể phải dồn vùng trống nếu hỗ trợ di chuyển.
+
+Mỗi đoạn được mô tả bằng địa chỉ đầu và độ dài. Hai tiến trình có thể dùng chung một đoạn mã chỉ đọc và giữ các đoạn dữ liệu riêng. Các lỗ trống rải rác có thể làm một yêu cầu đoạn lớn không tìm được vùng liên tục.
+
+**Thông tin mỗi đoạn.** Mỗi đoạn có base, độ dài và có thể có quyền đọc/ghi/thực thi. Đoạn mã có thể đọc và thực thi nhưng không ghi; đoạn dữ liệu có thể ghi. Đoạn và chương là hai đơn vị khác nhau: chương là vùng cấp cho cả tiến trình trong kỹ thuật phân chương, còn đoạn phản ánh phần logic của tiến trình.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 42–43](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=42)
 
@@ -382,15 +517,22 @@ Trong ví dụ, 250 nhỏ hơn limit 600 nên hợp lệ và MMU cộng 8.000 + 
   - Dễ chia sẻ các đoạn giữa các tiến trình khác nhau
   - Kích thước mỗi đoạn có thể thay đổi mà không ảnh hưởng tới các đoạn khác
 
-**Bài làm tự luận.**
-
-Chia chương trình thành các đoạn logic có độ dài thay đổi, như mã, dữ liệu và stack. Dễ bảo vệ, chia sẻ và tổ chức theo từng đoạn. Nhược điểm là phân mảnh ngoài, khó cấp phát và có thể phải dồn vùng trống nếu hỗ trợ di chuyển.
-
-Mỗi đoạn được mô tả bằng địa chỉ đầu và độ dài. Hai tiến trình có thể dùng chung một đoạn mã chỉ đọc và giữ các đoạn dữ liệu riêng. Các lỗ trống rải rác có thể làm một yêu cầu đoạn lớn không tìm được vùng liên tục.
+</details>
 
 #### 1.17 · Ánh xạ khi phân đoạn
 
 **Yêu cầu của đề.** Trình bày ánh xạ địa chỉ khi phân đoạn.
+
+**Bài làm tự luận.**
+
+Địa chỉ logic `(s,d)` có số đoạn và độ lệch. Kiểm tra s hợp lệ, quyền truy cập và `0 ≤ d < limit[s]`, rồi tính `base[s] + d`. Ví dụ đoạn 2 có base 5.000 và limit 300. Địa chỉ (2,100) cho 5.100, (2,300) lỗi.
+
+MMU dùng s để chọn đúng mục bảng đoạn. Với (2,100), kiểm tra 100 < 300 rồi cộng 5.000 + 100. Với (2,300), phép kiểm tra giới hạn không đạt nên không sinh địa chỉ vật lý cho lần truy cập.
+
+**Mô hình tra cứu.** CPU tạo cặp (s,d). Số s tra bảng đoạn để lấy base và limit; d được so với limit trước khi cộng. Với bảng có ba phần tử, s = 3 đã sai ngay từ bước tra bảng nếu đánh số từ 0, dù d nhỏ.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 44–45](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=44)
 
@@ -405,17 +547,24 @@ Mỗi đoạn được mô tả bằng địa chỉ đầu và độ dài. Hai t
   - So sánh độ dịch o với chiều dài đoạn, nếu lớn hơn =&gt; địa chỉ sai
   - Địa chỉ vật lý mong muốn là tổng của địa chỉ vật lý bắt đầu đoạn và địa chỉ lệch
 
-**Bài làm tự luận.**
-
-Địa chỉ logic `(s,d)` có số đoạn và độ lệch. Kiểm tra s hợp lệ, quyền truy cập và `0 ≤ d < limit[s]`, rồi tính `base[s] + d`. Ví dụ đoạn 2 có base 5.000 và limit 300. Địa chỉ (2,100) cho 5.100, (2,300) lỗi.
-
-MMU dùng s để chọn đúng mục bảng đoạn. Với (2,100), kiểm tra 100 < 300 rồi cộng 5.000 + 100. Với (2,300), phép kiểm tra giới hạn không đạt nên không sinh địa chỉ vật lý cho lần truy cập.
+</details>
 
 ### Chương 4
 
 #### 1.18 · Lợi ích của file và quy tắc tên
 
 **Yêu cầu của đề.** Nêu lợi ích của khái niệm file và quy định cần chú ý khi đặt tên.
+
+**Bài làm tự luận.**
+
+File cho phép gom dữ liệu có liên quan dưới một tên, lưu lâu dài, tổ chức, truy cập, bảo vệ hoặc chia sẻ mà ứng dụng không phải biết vị trí vật lý. Khi đặt tên, xét độ dài, ký tự cấm, dấu cách, phần mở rộng, phân biệt hoa thường và tên dành riêng theo hệ thống.
+
+Ví dụ, DOS cổ dùng tên 8.3. Hệ thống phân biệt hoa thường có thể coi BaoCao và baocao là hai tên riêng. Phải tuân thủ quy định của hệ thống đang sử dụng và phạm vi tên của thư mục.
+
+**Ví dụ đặt tên.** Trong cùng thư mục, tên phải phân biệt được theo quy tắc hệ thống. Trong hai thư mục khác nhau, tên giống nhau vẫn có thể hợp lệ vì đường dẫn phân biệt được chúng. Khi đưa file qua nhiều hệ thống, phải xét cả quy tắc của nơi nhận, như ký tự dành riêng hoặc cách so sánh hoa thường.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 4–5](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=4)
 
@@ -427,15 +576,22 @@ MMU dùng s để chọn đúng mục bảng đoạn. Với (2,100), kiểm tra 
   - Cho phép xác định file
   - Là thông tin người dùng thường sử dụng nhất khi làm việc với file
 
-**Bài làm tự luận.**
-
-File cho phép gom dữ liệu có liên quan dưới một tên, lưu lâu dài, tổ chức, truy cập, bảo vệ hoặc chia sẻ mà ứng dụng không phải biết vị trí vật lý. Khi đặt tên, xét độ dài, ký tự cấm, dấu cách, phần mở rộng, phân biệt hoa thường và tên dành riêng theo hệ thống.
-
-Ví dụ, DOS cổ dùng tên 8.3. Hệ thống phân biệt hoa thường có thể coi BaoCao và baocao là hai tên riêng. Phải tuân thủ quy định của hệ thống đang sử dụng và phạm vi tên của thư mục.
+</details>
 
 #### 1.19 · Thư mục và vị trí khoản mục
 
 **Yêu cầu của đề.** Định nghĩa thư mục. Các khoản mục có nhất thiết phải lưu gần nhau không?
+
+**Bài làm tự luận.**
+
+Thư mục chứa các khoản mục ánh xạ tên tới thông tin của file/thư mục con hoặc tới nơi lưu thông tin, chẳng hạn inode. Các khoản mục không bắt buộc nằm gần nhau trên đĩa. Vị trí tùy cách lưu các khối của thư mục. Thuộc tính của một file cũng có thể lưu ngoài khoản mục.
+
+Khi tra tên, HĐH đọc cấu trúc thư mục rồi theo thông tin của khoản mục đến dữ liệu hoặc metadata. Ví dụ, khoản mục Ext2 lưu tên và số inode, còn inode lưu thuộc tính và tham chiếu đến các khối dữ liệu.
+
+**Phân biệt hai loại gần nhau.** Khoản mục có thể được bố trí liên tiếp ở mức logic để đọc như một bảng, trong khi các khối chứa bảng được cấp rải rác trên đĩa. Ví dụ ROOT FAT12/16 có vùng cố định và các mục 32 byte, còn tổ chức đó không phải yêu cầu chung cho mọi thư mục.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 17–18, 34](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=17)
 
@@ -451,15 +607,22 @@ Ví dụ, DOS cổ dùng tên 8.3. Hệ thống phân biệt hoa thường có t
   - Khoản mục chứa tên file và địa chỉ I-node
   - Thông tin còn lại về các thuộc tính file và vị trí các khối dữ liệu được lưu trên I-node chứ không phải thư mục
 
-**Bài làm tự luận.**
-
-Thư mục chứa các khoản mục ánh xạ tên tới thông tin của file/thư mục con hoặc tới nơi lưu thông tin, chẳng hạn inode. Các khoản mục không bắt buộc nằm gần nhau trên đĩa. Vị trí tùy cách lưu các khối của thư mục. Thuộc tính của một file cũng có thể lưu ngoài khoản mục.
-
-Khi tra tên, HĐH đọc cấu trúc thư mục rồi theo thông tin của khoản mục đến dữ liệu hoặc metadata. Ví dụ, khoản mục Ext2 lưu tên và số inode, còn inode lưu thuộc tính và tham chiếu đến các khối dữ liệu.
+</details>
 
 #### 1.20 · HĐH có cần biết mọi cấu trúc file không?
 
 **Yêu cầu của đề.** HĐH có cần biết và hỗ trợ cấu trúc file không? Giải thích.
+
+**Bài làm tự luận.**
+
+HĐH có thể cung cấp file thường như dãy byte để ứng dụng tự diễn giải, chẳng hạn định dạng ảnh hay CSDL. Hỗ trợ riêng một định dạng có thể giúp khai thác và kiểm soát thuận tiện, nhưng làm HĐH lớn và kém linh hoạt hơn.
+
+Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH thực hiện mở, đọc byte và kiểm tra quyền. Một số loại đặc biệt như định dạng thực thi cần cơ chế hỗ trợ riêng khi HĐH nạp chương trình.
+
+**Đánh đổi.** Nếu HĐH hiểu bản ghi, ứng dụng có thể gọi thao tác theo bản ghi ngay và HĐH kiểm tra được cấu trúc. Nếu bổ sung cơ chế riêng cho mỗi định dạng, khi xuất hiện định dạng mới phải mở rộng HĐH. Cung cấp dãy byte và để thư viện giải mã giúp cùng một hệ thống phục vụ các định dạng khác nhau.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 6, 8](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=6)
 
@@ -478,11 +641,7 @@ Khi tra tên, HĐH đọc cấu trúc thư mục rồi theo thông tin của kho
   - Các chương trình ứng dụng khác nhau sẽ tự tạo ra và quản lý cấu trúc file riêng mình.
   - Ví dụ: chương trình đồ họa lưu file dưới dạng mã nhị phân đã được giải nén, chương trình hệ thống quản lý dữ liệu sẽ tạo ra file bao gồm các bản ghi.
 
-**Bài làm tự luận.**
-
-HĐH có thể cung cấp file thường như dãy byte để ứng dụng tự diễn giải, chẳng hạn định dạng ảnh hay CSDL. Hỗ trợ riêng một định dạng có thể giúp khai thác và kiểm soát thuận tiện, nhưng làm HĐH lớn và kém linh hoạt hơn.
-
-Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH thực hiện mở, đọc byte và kiểm tra quyền. Một số loại đặc biệt như định dạng thực thi cần cơ chế hỗ trợ riêng khi HĐH nạp chương trình.
+</details>
 
 ## Loại 2 điểm
 
@@ -491,6 +650,17 @@ Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH th�
 #### 2.1 · Các thành phần cơ bản của HĐH
 
 **Yêu cầu của đề.** Nêu ngắn gọn các thành phần cơ bản của HĐH.
+
+**Bài làm tự luận.**
+
+Quản lý tiến trình (tạo, lập lịch, kết thúc), bộ nhớ (cấp, thu hồi, ánh xạ), file và thư mục (lưu, tìm, bảo vệ), I/O và lưu trữ (điều khiển thiết bị), hỗ trợ mạng (giao thức và truyền thông), bảo vệ và giao diện người dùng (kiểm soát truy cập, CLI/GUI và tiện ích).
+
+Khi người dùng mở một chương trình, các thành phần phối hợp: hệ thống file tìm mã, bộ nhớ cấp không gian, quản lý tiến trình tạo và lập lịch, còn trình điều khiển phụ trách yêu cầu I/O. Bảo vệ kiểm soát việc chương trình truy cập tài nguyên.
+
+**Ví dụ phối hợp.** Khi người dùng mở trình duyệt, hệ thống file định vị mã thực thi, quản lý bộ nhớ chuẩn bị không gian địa chỉ, quản lý tiến trình khởi tạo và lập lịch, còn bộ phận bảo vệ kiểm tra tài nguyên mà tiến trình có quyền truy cập.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 34–38](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
 
@@ -513,15 +683,22 @@ Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH th�
   - Quản lý thiết bị mạng
   - Hỗ trợ các giao thức truyền thông
 
-**Bài làm tự luận.**
-
-Quản lý tiến trình (tạo, lập lịch, kết thúc), bộ nhớ (cấp, thu hồi, ánh xạ), file và thư mục (lưu, tìm, bảo vệ), I/O và lưu trữ (điều khiển thiết bị), hỗ trợ mạng (giao thức và truyền thông), bảo vệ và giao diện người dùng (kiểm soát truy cập, CLI/GUI và tiện ích).
-
-Khi người dùng mở một chương trình, các thành phần phối hợp: hệ thống file tìm mã, bộ nhớ cấp không gian, quản lý tiến trình tạo và lập lịch, còn trình điều khiển phụ trách yêu cầu I/O. Bảo vệ kiểm soát việc chương trình truy cập tài nguyên.
+</details>
 
 #### 2.2 · Nhân và chế độ thực thi
 
 **Yêu cầu của đề.** Trình bày nhân, chế độ nhân và chế độ người dùng.
+
+**Bài làm tự luận.**
+
+Nhân là phần cốt lõi, quản lý tài nguyên và thực hiện dịch vụ thiết yếu. Chế độ nhân cho phép lệnh đặc quyền và điều khiển phần cứng. Chế độ người dùng giới hạn quyền ứng dụng. Lời gọi hệ thống, ngắt hoặc ngoại lệ chuyển quyền điều khiển đến trình xử lý trong nhân theo cơ chế của CPU, sau đó có thể trả về chế độ người dùng.
+
+Ví dụ, ứng dụng gọi đọc tệp ở chế độ người dùng. CPU chuyển đến thủ tục hệ thống ở chế độ nhân để kiểm tra và thực hiện yêu cầu rồi trả kết quả. Việc giới hạn quyền ứng dụng giúp ngăn nó tự điều khiển thiết bị hoặc can thiệp vùng nhớ được bảo vệ.
+
+**Ý nghĩa bảo vệ.** Khi ứng dụng chạy ở chế độ người dùng, một lệnh bị hạn chế có thể gây ngoại lệ thay vì tự thay đổi cấu hình máy. Khi gọi hệ thống hợp lệ, CPU chỉ chuyển vào điểm vào đã quy định của nhân. Ứng dụng nhận kết quả sau khi quyền thực thi trở lại chế độ người dùng.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 40–41](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=40)
 
@@ -536,15 +713,22 @@ Khi người dùng mở một chương trình, các thành phần phối hợp: 
   - Chế độ người dùng: chương trình thực hiện trong chế độ người dùng bị hạn chế rất nhiều quyền truy cập và sử dụng phần cứng.
   - Việc phân biệt chế độ nhân và chế độ người dùng nhằm mục đích ngăn không cho CTUD vô tình hoặc cố ý thực hiện những thao tác làm ảnh hưởng tới hệ thống.
 
-**Bài làm tự luận.**
-
-Nhân là phần cốt lõi, quản lý tài nguyên và thực hiện dịch vụ thiết yếu. Chế độ nhân cho phép lệnh đặc quyền và điều khiển phần cứng. Chế độ người dùng giới hạn quyền ứng dụng. Lời gọi hệ thống, ngắt hoặc ngoại lệ chuyển quyền điều khiển đến trình xử lý trong nhân theo cơ chế của CPU, sau đó có thể trả về chế độ người dùng.
-
-Ví dụ, ứng dụng gọi đọc tệp ở chế độ người dùng. CPU chuyển đến thủ tục hệ thống ở chế độ nhân để kiểm tra và thực hiện yêu cầu rồi trả kết quả. Việc giới hạn quyền ứng dụng giúp ngăn nó tự điều khiển thiết bị hoặc can thiệp vùng nhớ được bảo vệ.
+</details>
 
 #### 2.3 · Nguyên khối và phân lớp
 
 **Yêu cầu của đề.** Trình bày nguyên khối và phân lớp, so sánh ưu và nhược điểm.
+
+**Bài làm tự luận.**
+
+Nguyên khối đặt nhiều dịch vụ trong một không gian nhân, gọi trực tiếp nhanh nhưng các phần phụ thuộc nhau và lỗi có thể lan rộng. Phân lớp chia chức năng thành tầng, tầng trên dùng dịch vụ tầng kề bên dưới trong mô hình slide. Ranh giới rõ giúp kiểm thử, bảo trì, song khó chia tầng hợp lý và có thể tăng chi phí khi lời gọi đi qua nhiều tầng.
+
+So sánh theo cùng tiêu chí, nguyên khối thường có đường gọi ngắn hơn, còn phân lớp thuận lợi hơn khi xác định tầng gây lỗi. Một dịch vụ phân lớp có thể cần đi qua vài tầng trước khi đến trình điều khiển, nên chi phí thực tế phụ thuộc thiết kế.
+
+**Ví dụ đường gọi.** Với nguyên khối, thành phần file gọi trực tiếp hàm lưu trữ trong nhân. Với phân lớp, lời gọi đi qua giao diện tầng file rồi tầng lưu trữ và thiết bị. Lớp giúp thay triển khai dưới một giao diện ổn định, nhưng lỗi thiết kế ranh giới có thể buộc đổi nhiều tầng.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
@@ -561,15 +745,22 @@ Ví dụ, ứng dụng gọi đọc tệp ở chế độ người dùng. CPU ch
   - Ưu điểm: chia nhỏ chức năng, dễ sử dụng, dễ sửa lỗi
   - Nhược điểm: khó thiết kế (xác định số lớp, phân chia thành phần các chức năng của mỗi lớp), tốc độ chậm hơn cấu trúc nguyên khối
 
-**Bài làm tự luận.**
-
-Nguyên khối đặt nhiều dịch vụ trong một không gian nhân, gọi trực tiếp nhanh nhưng các phần phụ thuộc nhau và lỗi có thể lan rộng. Phân lớp chia chức năng thành tầng, tầng trên dùng dịch vụ tầng kề bên dưới trong mô hình slide. Ranh giới rõ giúp kiểm thử, bảo trì, song khó chia tầng hợp lý và có thể tăng chi phí khi lời gọi đi qua nhiều tầng.
-
-So sánh theo cùng tiêu chí, nguyên khối thường có đường gọi ngắn hơn, còn phân lớp thuận lợi hơn khi xác định tầng gây lỗi. Một dịch vụ phân lớp có thể cần đi qua vài tầng trước khi đến trình điều khiển, nên chi phí thực tế phụ thuộc thiết kế.
+</details>
 
 #### 2.4 · Vi nhân so với nguyên khối và phân lớp
 
 **Yêu cầu của đề.** Trình bày vi nhân và so sánh với nguyên khối, phân lớp.
+
+**Bài làm tự luận.**
+
+Vi nhân giữ cơ chế thiết yếu như lập lịch, IPC và phần quản lý địa chỉ cơ bản. Dịch vụ như file có thể chạy thành tiến trình riêng. So với nguyên khối, vi nhân dễ cô lập lỗi và thay dịch vụ hơn, đổi lại tốn IPC và chuyển chế độ. Phân lớp tổ chức phụ thuộc theo tầng, có lợi cho kiểm thử, nhưng bản thân việc chia tầng không bảo đảm các dịch vụ nằm trong không gian địa chỉ riêng.
+
+Ví dụ, yêu cầu đọc tệp có thể được chuyển tới tiến trình dịch vụ file rồi nhận kết quả qua IPC. Nếu dịch vụ lỗi, hệ thống có thể cô lập hoặc khởi động lại dịch vụ tùy thiết kế. Đổi lại, đường gọi có thể dài hơn lời gọi nội bộ trong nhân nguyên khối.
+
+**So sánh theo tiêu chí.** Về hiệu năng, lời gọi trực tiếp của nguyên khối thường ít chi phí hơn giao tiếp vi nhân. Về cách ly, dịch vụ người dùng của vi nhân có thể lỗi trong không gian riêng. Về tổ chức, phân lớp kiểm soát hướng phụ thuộc giữa tầng, nên một thiết kế vi nhân vẫn có thể tổ chức dịch vụ theo lớp.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45–46](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
@@ -586,15 +777,22 @@ So sánh theo cùng tiêu chí, nguyên khối thường có đường gọi ng�
   - Nhân có kích thước nhỏ, chỉ chứa các chức năng quan trọng nhất
   - Các chức năng còn lại được đặt vào các modul riêng: chạy trong chế độ đặc quyền hoặc người dùng. Khi có yêu cầu từ ứng dụng, nhân sẽ chuyển cho module tương ứng để xử lý và nhận lại kết quả, nhân chủ yếu đóng vai trò trung gian liên lạc.
 
-**Bài làm tự luận.**
-
-Vi nhân giữ cơ chế thiết yếu như lập lịch, IPC và phần quản lý địa chỉ cơ bản. Dịch vụ như file có thể chạy thành tiến trình riêng. So với nguyên khối, vi nhân dễ cô lập lỗi và thay dịch vụ hơn, đổi lại tốn IPC và chuyển chế độ. Phân lớp tổ chức phụ thuộc theo tầng, có lợi cho kiểm thử, nhưng bản thân việc chia tầng không bảo đảm các dịch vụ nằm trong không gian địa chỉ riêng.
-
-Ví dụ, yêu cầu đọc tệp có thể được chuyển tới tiến trình dịch vụ file rồi nhận kết quả qua IPC. Nếu dịch vụ lỗi, hệ thống có thể cô lập hoặc khởi động lại dịch vụ tùy thiết kế. Đổi lại, đường gọi có thể dài hơn lời gọi nội bộ trong nhân nguyên khối.
+</details>
 
 #### 2.5 · Đa chương trình và hiệu suất CPU
 
 **Yêu cầu của đề.** Trình bày đa chương trình, cho ví dụ tính hiệu suất CPU so với đơn chương trình.
+
+**Bài làm tự luận.**
+
+A cần CPU 2, chờ I/O 6, rồi cần CPU 2. B cần CPU 6. Nếu chạy hết A rồi chạy B, CPU bận 10/16 = **62,5%**. Nếu cho B chạy 2–8 trong lúc A chờ, CPU chạy A 0–2, B 2–8, A 8–10, bận 10/10 = **100%** trong ví dụ, bỏ qua chi phí chuyển đổi.
+
+Tổng CPU hữu ích không đổi: A cần 4 và B cần 6. Khác biệt nằm ở việc khoảng chờ I/O 6 đơn vị được tận dụng để chạy B. Bởi vậy thời gian xong cả hai giảm từ 16 xuống 10 đơn vị trong ví dụ.
+
+**Diễn giải biểu đồ.** Đơn chương trình: 0–2 A, 2–8 CPU rỗi, 8–10 A, 10–16 B. Đa chương trình: 0–2 A, 2–8 B, 8–10 A. Tổng việc CPU làm vẫn bằng 10; tử số giữ nguyên, còn mẫu số giảm vì chồng được công việc của B với thời gian A chờ I/O.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 27–29](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=27)
 
@@ -611,15 +809,22 @@ Ví dụ, yêu cầu đọc tệp có thể được chuyển tới tiến trìn
   - Mặc dù đa chương trình cho phép sử dụng hiệu quả CPU và các tài nguyên khác của hệ thống song kỹ thuật này không cho người dùng tương tác với hệ thống.
   - Các máy tính thế hệ sau cho phép máy tính và người dùng làm việc trực tiếp thông quan màn hình và bàn phím.
 
-**Bài làm tự luận.**
-
-A cần CPU 2, chờ I/O 6, rồi cần CPU 2. B cần CPU 6. Nếu chạy hết A rồi chạy B, CPU bận 10/16 = **62,5%**. Nếu cho B chạy 2–8 trong lúc A chờ, CPU chạy A 0–2, B 2–8, A 8–10, bận 10/10 = **100%** trong ví dụ, bỏ qua chi phí chuyển đổi.
-
-Tổng CPU hữu ích không đổi: A cần 4 và B cần 6. Khác biệt nằm ở việc khoảng chờ I/O 6 đơn vị được tận dụng để chạy B. Bởi vậy thời gian xong cả hai giảm từ 16 xuống 10 đơn vị trong ví dụ.
+</details>
 
 #### 2.6 · Phân lớp so với nguyên khối và vi nhân
 
 **Yêu cầu của đề.** Trình bày phân lớp và so sánh ưu, nhược điểm với nguyên khối và vi nhân.
+
+**Bài làm tự luận.**
+
+Tầng trên xây trên dịch vụ tầng dưới nên dễ xác định trách nhiệm và thay đổi có kiểm soát. Khó xác định ranh giới và có thêm chi phí qua tầng. Nguyên khối ưu tiên lời gọi trực tiếp, nhưng ít cách ly lỗi nội bộ. Vi nhân định ranh giới theo đặc quyền và không gian tiến trình, tăng cách ly nhưng thêm IPC. Tổ chức phân lớp có thể kết hợp với một trong hai kiến trúc nhân.
+
+Chẳng hạn trong phân lớp, lớp file gọi dịch vụ lưu trữ ở tầng dưới. Nếu lớp dưới thay đổi triển khai nhưng giữ giao diện, lớp trên dễ được giữ lại. Vi nhân có thể đặt dịch vụ file ở tiến trình riêng, nên ưu điểm của nó còn nằm ở khả năng cách ly lỗi.
+
+**Kết luận.** Phân lớp có lợi khi cần kiểm tra giao diện và bảo trì từng tầng. Nguyên khối thường thuận lợi cho giao tiếp nhanh trong nhân. Vi nhân thuận lợi khi cần tách dịch vụ và cô lập sự cố. So sánh cần xét cả giá phải trả là đường gọi dài, phụ thuộc nội bộ hoặc IPC tương ứng.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45–46](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
@@ -636,17 +841,32 @@ Tổng CPU hữu ích không đổi: A cần 4 và B cần 6. Khác biệt nằm
   - Nhân có kích thước nhỏ, chỉ chứa các chức năng quan trọng nhất
   - Các chức năng còn lại được đặt vào các modul riêng: chạy trong chế độ đặc quyền hoặc người dùng. Khi có yêu cầu từ ứng dụng, nhân sẽ chuyển cho module tương ứng để xử lý và nhận lại kết quả, nhân chủ yếu đóng vai trò trung gian liên lạc.
 
-**Bài làm tự luận.**
-
-Tầng trên xây trên dịch vụ tầng dưới nên dễ xác định trách nhiệm và thay đổi có kiểm soát. Khó xác định ranh giới và có thêm chi phí qua tầng. Nguyên khối ưu tiên lời gọi trực tiếp, nhưng ít cách ly lỗi nội bộ. Vi nhân định ranh giới theo đặc quyền và không gian tiến trình, tăng cách ly nhưng thêm IPC. Tổ chức phân lớp có thể kết hợp với một trong hai kiến trúc nhân.
-
-Chẳng hạn trong phân lớp, lớp file gọi dịch vụ lưu trữ ở tầng dưới. Nếu lớp dưới thay đổi triển khai nhưng giữ giao diện, lớp trên dễ được giữ lại. Vi nhân có thể đặt dịch vụ file ở tiến trình riêng, nên ưu điểm của nó còn nằm ở khả năng cách ly lỗi.
+</details>
 
 ### Chương 2
 
 #### 2.7 · Năm trạng thái tiến trình
 
 **Yêu cầu của đề.** Nêu năm trạng thái, vẽ sơ đồ và giải thích các chuyển trạng thái.
+
+**Bài làm tự luận.**
+
+```text
+Mới ──► Sẵn sàng ──► Đang chạy ──► Kết thúc
+         ▲           │      │
+         ├───────────┘      │
+         │                  ▼
+         └──────────────── Chờ
+```
+
+Mới → Sẵn sàng khi được tiếp nhận. Sẵn sàng → Chạy khi được cấp CPU. Chạy → Sẵn sàng khi hết lượng tử hoặc bị thu hồi CPU. Chạy → Chờ khi đợi I/O hoặc sự kiện. Chờ → Sẵn sàng khi sự kiện xảy ra. Chạy → Kết thúc khi thoát hoặc bị chấm dứt.
+
+Sẵn sàng và chờ đều chưa chạy, nhưng tiến trình sẵn sàng chỉ đợi CPU còn tiến trình chờ phải đợi sự kiện. Khi I/O xong, tiến trình trở về sẵn sàng để được bộ điều độ chọn, thay vì được cấp CPU ngay một cách bắt buộc.
+
+**Ví dụ đi đủ năm trạng thái.** Tiến trình vừa tạo ở Mới, được nhận thì Sẵn sàng, được cấp CPU thì Đang chạy. Khi gọi đọc đĩa và chưa có dữ liệu, nó chuyển Chờ. Khi đĩa báo xong, nó trở lại Sẵn sàng. Được cấp CPU lần nữa, nó chạy đến hết rồi Kết thúc.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 5–6
 
@@ -665,23 +885,22 @@ Chẳng hạn trong phân lớp, lớp file gọi dịch vụ lưu trữ ở t�
   - Chạy -&gt; chờ đợi: Khi tiến trình đó chỉ chạy khi có 1 sự kiện nào đó xảy ra, chuyển sang tt chờ được phân phối Cpu để chạy tiếp.
   - Chạy -&gt; end: khi TT đã thực hiện xong.
 
-**Bài làm tự luận.**
-
-```text
-Mới ──► Sẵn sàng ──► Đang chạy ──► Kết thúc
-         ▲           │      │
-         ├───────────┘      │
-         │                  ▼
-         └──────────────── Chờ
-```
-
-Mới → Sẵn sàng khi được tiếp nhận. Sẵn sàng → Chạy khi được cấp CPU. Chạy → Sẵn sàng khi hết lượng tử hoặc bị thu hồi CPU. Chạy → Chờ khi đợi I/O hoặc sự kiện. Chờ → Sẵn sàng khi sự kiện xảy ra. Chạy → Kết thúc khi thoát hoặc bị chấm dứt.
-
-Sẵn sàng và chờ đều chưa chạy, nhưng tiến trình sẵn sàng chỉ đợi CPU còn tiến trình chờ phải đợi sự kiện. Khi I/O xong, tiến trình trở về sẵn sàng để được bộ điều độ chọn, thay vì được cấp CPU ngay một cách bắt buộc.
+</details>
 
 #### 2.8 · Điều độ tiến trình và luồng
 
 **Yêu cầu của đề.** Định nghĩa điều độ tiến trình, phân biệt với điều độ luồng, trình bày có và không có phân phối lại.
+
+**Bài làm tự luận.**
+
+Điều độ chọn thực thể sẵn sàng để chạy. Hệ thống đa luồng thường lập lịch luồng mức nhân. Thư viện có thể điều độ luồng người dùng trong phạm vi tiến trình, tùy mô hình ánh xạ. Điều độ có phân phối lại cho phép thu hồi CPU khi hết lượng tử hoặc có thực thể phù hợp hơn. Không phân phối lại để thực thể chạy đến khi xong, bị chặn hoặc tự nhường.
+
+Ví dụ, FCFS là không phân phối lại. Round Robin dùng ngắt đồng hồ để thu hồi CPU khi hết lượng tử. Khi một tiến trình có nhiều luồng nhân, các luồng có thể được chọn riêng và chạy trên các lõi khác nhau.
+
+**Điểm phân biệt.** Với hai luồng của cùng một tiến trình, có thể có một luồng chờ I/O và một luồng sẵn sàng. Bộ điều độ luồng có thể chọn luồng sẵn sàng đó mà vẫn dùng cùng không gian địa chỉ. Điều độ không phân phối lại vẫn có thể đổi thực thể khi nó tự nhường hoặc bị chặn.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 29–33
 
@@ -706,15 +925,22 @@ Sẵn sàng và chờ đều chưa chạy, nhưng tiến trình sẵn sàng ch�
   - HDH chủ động hơn, không phụ thuộc vào hoạt động của tiến trình
   - Đảm bảo chia sẻ thời gian thực sự
 
-**Bài làm tự luận.**
-
-Điều độ chọn thực thể sẵn sàng để chạy. Hệ thống đa luồng thường lập lịch luồng mức nhân. Thư viện có thể điều độ luồng người dùng trong phạm vi tiến trình, tùy mô hình ánh xạ. Điều độ có phân phối lại cho phép thu hồi CPU khi hết lượng tử hoặc có thực thể phù hợp hơn. Không phân phối lại để thực thể chạy đến khi xong, bị chặn hoặc tự nhường.
-
-Ví dụ, FCFS là không phân phối lại. Round Robin dùng ngắt đồng hồ để thu hồi CPU khi hết lượng tử. Khi một tiến trình có nhiều luồng nhân, các luồng có thể được chọn riêng và chạy trên các lõi khác nhau.
+</details>
 
 #### 2.9 · Triết gia ăn cơm dùng semaphore, tránh bế tắc
 
 **Yêu cầu của đề.** Dùng semaphore trình bày một giải pháp tránh bế tắc cho triết gia.
+
+**Bài làm tự luận.**
+
+Mỗi đũa có semaphore nhị phân 1. Thêm semaphore `room = N−1`. Mỗi người `wait(room); wait(left); wait(right); ăn; signal(right); signal(left); signal(room)`. Với N người và N đũa, tối đa N−1 người tranh đũa nên không thể có vòng chờ đủ N người. Công bằng còn phụ thuộc thứ tự đánh thức và điều độ.
+
+Với 5 triết gia, room = 4 bảo đảm luôn có ít nhất một người chưa cầm đũa. Trong tình huống mỗi người được phép đều đang giữ đũa trái, có ít nhất một người trong nhóm lấy được đũa phải. Người đó ăn, trả đũa rồi cho người khác tiếp tục.
+
+**Thứ tự thao tác.** Phải lấy quyền vào bàn trước khi lấy bất kỳ đũa nào. Trả cả hai đũa trước khi trả quyền vào bàn. Nếu để người đứng ngoài bàn giữ một đũa thì giới hạn N−1 không còn bảo đảm phá vòng chờ như đã lập luận.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 97–98
 
@@ -724,15 +950,22 @@ Ví dụ, FCFS là không phân phối lại. Round Robin dùng ngắt đồng h
   - Sử dụng thêm một cờ hiệu table có giá trị khởi tạo bằng 4
   - Triết gia phải gọi thao tác wait(table) trước khi ngồi vào bàn và lấy đũa
 
-**Bài làm tự luận.**
-
-Mỗi đũa có semaphore nhị phân 1. Thêm semaphore `room = N−1`. Mỗi người `wait(room); wait(left); wait(right); ăn; signal(right); signal(left); signal(room)`. Với N người và N đũa, tối đa N−1 người tranh đũa nên không thể có vòng chờ đủ N người. Công bằng còn phụ thuộc thứ tự đánh thức và điều độ.
-
-Với 5 triết gia, room = 4 bảo đảm luôn có ít nhất một người chưa cầm đũa. Trong tình huống mỗi người được phép đều đang giữ đũa trái, có ít nhất một người trong nhóm lấy được đũa phải. Người đó ăn, trả đũa rồi cho người khác tiếp tục.
+</details>
 
 #### 2.10 · Chuyển ngữ cảnh
 
 **Yêu cầu của đề.** Trình bày thao tác và quá trình chuyển đổi giữa các tiến trình.
+
+**Bài làm tự luận.**
+
+Khi có ngắt, lời gọi hệ thống, chờ I/O hoặc thu hồi CPU, nhân lưu PC, SP, thanh ghi và trạng thái của tiến trình hiện tại, cập nhật PCB và hàng đợi. Bộ điều độ chọn tiến trình mới. Nhân chuyển không gian địa chỉ khi cần, khôi phục ngữ cảnh rồi tiếp tục chạy. Thời gian này là chi phí điều độ.
+
+Ví dụ khi A hết lượng tử, nhân lưu thanh ghi và PC của A, đưa A về hàng sẵn sàng rồi lấy ngữ cảnh B. Khi A được chọn lại, nó tiếp tục từ vị trí đã lưu. Nếu B thuộc không gian địa chỉ khác, nhân còn phải đổi ánh xạ tương ứng.
+
+**Hai trường hợp.** Nếu ngắt kết thúc và quay về A, chỉ cần bảo toàn phần ngữ cảnh có thể bị trình xử lý ngắt thay đổi. Nếu chuyển từ A sang B, phải đổi trạng thái A, cập nhật PCB và hàng đợi, chọn B, khôi phục thanh ghi/trạng thái CPU và đổi thông tin bộ nhớ nếu cần.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 12–14
 
@@ -748,15 +981,22 @@ Với 5 triết gia, room = 4 bảo đảm luôn có ít nhất một người c
   - Thay đổi trạng thái tiến trình
   - Cập nhật thông tin thống kê trong PCB
 
-**Bài làm tự luận.**
-
-Khi có ngắt, lời gọi hệ thống, chờ I/O hoặc thu hồi CPU, nhân lưu PC, SP, thanh ghi và trạng thái của tiến trình hiện tại, cập nhật PCB và hàng đợi. Bộ điều độ chọn tiến trình mới. Nhân chuyển không gian địa chỉ khi cần, khôi phục ngữ cảnh rồi tiếp tục chạy. Thời gian này là chi phí điều độ.
-
-Ví dụ khi A hết lượng tử, nhân lưu thanh ghi và PC của A, đưa A về hàng sẵn sàng rồi lấy ngữ cảnh B. Khi A được chọn lại, nó tiếp tục từ vị trí đã lưu. Nếu B thuộc không gian địa chỉ khác, nhân còn phải đổi ánh xạ tương ứng.
+</details>
 
 #### 2.11 · Luồng mức người dùng và nhân
 
 **Yêu cầu của đề.** Trình bày luồng mức nhân và mức người dùng, phân tích ưu và nhược điểm của từng loại.
+
+**Bài làm tự luận.**
+
+Luồng người dùng do thư viện tạo và điều độ, thường rẻ để chuyển và dễ tùy biến. Trong mô hình nhiều-một, một lời gọi chặn có thể chặn toàn bộ tiến trình và các luồng không chạy song song trên nhiều lõi. Luồng nhân do HĐH lập lịch, có thể chạy song song và một luồng chặn không nhất thiết chặn luồng khác, nhưng quản lý và chuyển đổi tốn tài nguyên hơn.
+
+Ví dụ, khi một luồng đọc đĩa bị chặn, mô hình nhiều-một có thể khiến các luồng khác trong cùng tiến trình không chạy được. Nếu chúng ánh xạ vào các luồng nhân riêng, nhân vẫn có thể chọn luồng sẵn sàng khác.
+
+**Ưu, nhược theo từng loại.** Luồng người dùng có thể điều độ nhanh mà ít vào nhân, nhưng thư viện phải xử lý việc chặn và lựa chọn luồng. Luồng nhân có thể dùng nhiều lõi và được điều độ độc lập, nhưng mỗi luồng cần tài nguyên nhân và việc quản lý thường có thêm chi phí.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 23–27
 
@@ -781,15 +1021,22 @@ Ví dụ khi A hết lượng tử, nhân lưu thanh ghi và PC của A, đưa A
   - Luồng mức người dùng được tạo ra trong chế độ người dùng nhờ thư viện cuả trình ứng dụng
   - Luồng mức người dùng được ánh xạ lên số lượng tương ứng hoặc ít hơn các luồng mức nhân
 
-**Bài làm tự luận.**
-
-Luồng người dùng do thư viện tạo và điều độ, thường rẻ để chuyển và dễ tùy biến. Trong mô hình nhiều-một, một lời gọi chặn có thể chặn toàn bộ tiến trình và các luồng không chạy song song trên nhiều lõi. Luồng nhân do HĐH lập lịch, có thể chạy song song và một luồng chặn không nhất thiết chặn luồng khác, nhưng quản lý và chuyển đổi tốn tài nguyên hơn.
-
-Ví dụ, khi một luồng đọc đĩa bị chặn, mô hình nhiều-một có thể khiến các luồng khác trong cùng tiến trình không chạy được. Nếu chúng ánh xạ vào các luồng nhân riêng, nhân vẫn có thể chọn luồng sẵn sàng khác.
+</details>
 
 #### 2.12 · Test-and-Set
 
 **Yêu cầu của đề.** Dùng Test_and_Set giải quyết đoạn nguy hiểm và phân tích ưu, nhược điểm.
+
+**Bài làm tự luận.**
+
+Lệnh nguyên tử trả giá trị cũ rồi đặt khóa thành true. Khởi tạo khóa false, lặp `while TestAndSet(lock) {}`, vào đoạn nguy hiểm khi nhận false, rồi nhả khóa bằng thao tác ghi false với ngữ nghĩa release. Đơn giản và dùng được trên đa lõi với bảo đảm thứ tự bộ nhớ phù hợp. Nhược điểm là chờ bận, tranh chấp bộ nhớ và có thể đói vì không có thứ tự FIFO.
+
+Hai tiến trình gọi đồng thời chỉ có một bên đọc được giá trị cũ false vì thao tác là nguyên tử. Bên kia tiếp tục thử. Khi khóa được nhả, một tiến trình đến sau vẫn có thể giành khóa trước người đã chờ lâu, nên giải pháp không bảo đảm chờ hữu hạn.
+
+**Ví dụ tranh khóa.** Khóa ban đầu false. A đọc giá trị cũ false và đổi khóa thành true trong một lệnh. B đến sau đọc true nên quay chờ. Khi A nhả khóa, B và những người khác lại có thể tranh. Tính nguyên tử bảo đảm loại trừ; thứ tự giành khóa không bảo đảm giới hạn chờ.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 59–62
 
@@ -804,17 +1051,24 @@ Ví dụ, khi một luồng đọc đĩa bị chặn, mô hình nhiều-một c�
   - Có thể dùng để đồng bộ nhiều tiến trình
   - Có thể sử dụng cho trường hợp đa xử lý với nhiều CPU nhưng có bộ nhớ chung
 
-**Bài làm tự luận.**
-
-Lệnh nguyên tử trả giá trị cũ rồi đặt khóa thành true. Khởi tạo khóa false, lặp `while TestAndSet(lock) {}`, vào đoạn nguy hiểm khi nhận false, rồi nhả khóa bằng thao tác ghi false với ngữ nghĩa release. Đơn giản và dùng được trên đa lõi với bảo đảm thứ tự bộ nhớ phù hợp. Nhược điểm là chờ bận, tranh chấp bộ nhớ và có thể đói vì không có thứ tự FIFO.
-
-Hai tiến trình gọi đồng thời chỉ có một bên đọc được giá trị cũ false vì thao tác là nguyên tử. Bên kia tiếp tục thử. Khi khóa được nhả, một tiến trình đến sau vẫn có thể giành khóa trước người đã chờ lâu, nên giải pháp không bảo đảm chờ hữu hạn.
+</details>
 
 ### Chương 3
 
 #### 2.13 · Tăng tốc tra bảng trang và bảng nhiều mức
 
 **Yêu cầu của đề.** Trình bày tăng tốc truy cập bảng trang và bảng trang nhiều mức.
+
+**Bài làm tự luận.**
+
+TLB giữ ánh xạ trang → khung đã dùng. Hit thì lấy khung ngay, miss thì đi qua bảng trang rồi điền TLB nếu ánh xạ hợp lệ. TLB miss không đồng nghĩa lỗi trang. Bảng nhiều mức chia số trang thành các chỉ số; chỉ cấp bảng con cho vùng địa chỉ đã dùng. Tiết kiệm bộ nhớ với không gian thưa, nhưng tăng số lần đọc bảng khi TLB miss.
+
+Ví dụ với hai mức, chỉ số mức một chọn bảng con và chỉ số mức hai chọn mục trang. Nếu cả một vùng địa chỉ chưa dùng thì không cần cấp bảng con của vùng đó. TLB hit bỏ qua các lượt tra mức một và mức hai.
+
+**Giữ bảng trang và tăng tốc.** Thanh ghi PTBR trỏ tới bảng trang trong RAM. Nếu mỗi tham chiếu phải đọc cả mục bảng và dữ liệu, chi phí tăng. TLB là bộ nhớ tra nhanh cho ánh xạ thường gặp. Khi hit, lấy khung trực tiếp; khi miss, tra bảng nhiều mức rồi nạp TLB nếu mục hợp lệ.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 39–41](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=39)
 
@@ -831,15 +1085,22 @@ Hai tiến trình gọi đồng thời chỉ có một bên đọc được giá
   - P1: 10 bit cho phép định vị khoản mục trong bảng mức trên =&gt; tìm được bảng mức dưới tương ứng
   - P2: định vị khoản mục trong bảng mức dưới (chứa địa chỉ khung tương ứng)
 
-**Bài làm tự luận.**
-
-TLB giữ ánh xạ trang → khung đã dùng. Hit thì lấy khung ngay, miss thì đi qua bảng trang rồi điền TLB nếu ánh xạ hợp lệ. TLB miss không đồng nghĩa lỗi trang. Bảng nhiều mức chia số trang thành các chỉ số; chỉ cấp bảng con cho vùng địa chỉ đã dùng. Tiết kiệm bộ nhớ với không gian thưa, nhưng tăng số lần đọc bảng khi TLB miss.
-
-Ví dụ với hai mức, chỉ số mức một chọn bảng con và chỉ số mức hai chọn mục trang. Nếu cả một vùng địa chỉ chưa dùng thì không cần cấp bảng con của vùng đó. TLB hit bỏ qua các lượt tra mức một và mức hai.
+</details>
 
 #### 2.14 · Vì sao và cách đổi trang
 
 **Yêu cầu của đề.** Trình bày lý do phải đổi trang và các bước đổi trang.
+
+**Bài làm tự luận.**
+
+Khi có lỗi trang hợp lệ nhưng hết khung trống, chọn trang nạn nhân theo thuật toán. Nếu trang bẩn, ghi về nơi lưu thích hợp. Đánh dấu nó không hiện diện và làm mất hiệu lực mục TLB tương ứng, nạp trang cần vào khung, cập nhật bảng trang/TLB theo cơ chế, rồi khởi động lại lệnh gây lỗi.
+
+Thứ tự cần nêu khi làm bài là kiểm tra địa chỉ, chọn khung, ghi trang cũ nếu bẩn, nạp trang mới, sửa thông tin ánh xạ và chạy lại lệnh. Nếu có khung trống thì bỏ bước chọn nạn nhân. Truy cập ngoài vùng hợp lệ được xử lý như lỗi truy cập.
+
+**Ví dụ đổi trang.** P cần trang 6, RAM hết chỗ và chọn khung đang giữ trang 2. Nếu trang 2 đã sửa, phải ghi lại trước khi ghi đè khung. Sau khi nạp trang 6, đánh dấu trang 2 vắng, trang 6 hiện diện với số khung vừa dùng, rồi tiếp tục lệnh gây lỗi.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 52–54](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=52)
 
@@ -855,15 +1116,22 @@ Ví dụ với hai mức, chỉ số mức một chọn bảng con và chỉ s�
   - =&gt; nhận biết các trang không thay đổi từ lúc nạp và không ghi ngược ra đĩa
   - Sử dụng thêm bit sửa đổi M trong khoản mục trang để đánh dấu trang đã bị sửa đổi (1) hay chưa (0)
 
-**Bài làm tự luận.**
-
-Khi có lỗi trang hợp lệ nhưng hết khung trống, chọn trang nạn nhân theo thuật toán. Nếu trang bẩn, ghi về nơi lưu thích hợp. Đánh dấu nó không hiện diện và làm mất hiệu lực mục TLB tương ứng, nạp trang cần vào khung, cập nhật bảng trang/TLB theo cơ chế, rồi khởi động lại lệnh gây lỗi.
-
-Thứ tự cần nêu khi làm bài là kiểm tra địa chỉ, chọn khung, ghi trang cũ nếu bẩn, nạp trang mới, sửa thông tin ánh xạ và chạy lại lệnh. Nếu có khung trống thì bỏ bước chọn nạn nhân. Truy cập ngoài vùng hợp lệ được xử lý như lỗi truy cập.
+</details>
 
 #### 2.15 · OPT và FIFO
 
 **Yêu cầu của đề.** Trình bày OPT và FIFO.
+
+**Bài làm tự luận.**
+
+OPT loại trang có lần dùng tiếp theo xa nhất trong tương lai, ưu tiên trang không còn dùng. Đây là mốc tối ưu để đối chiếu vì hệ thống thực không biết tương lai. FIFO loại trang đã vào bộ nhớ sớm nhất, dễ cài nhưng có thể loại trang vẫn dùng nhiều và gặp nghịch lý Belady.
+
+Ví dụ có hai khung đang giữ A và B, A vào trước, trong chuỗi sắp tới A được dùng ngay còn B được dùng muộn. FIFO loại A theo thứ tự nạp. OPT loại B vì dùng lại xa hơn, nên tránh được lỗi ngay ở truy cập tiếp theo.
+
+**Ví dụ phân biệt.** Hai khung giữ A và B, A vào trước. Sắp đến lượt A rồi mới đến B. FIFO loại A vì vào sớm, còn OPT loại B vì được dùng muộn hơn. OPT vì thế là chuẩn so sánh số lỗi trang, trong khi FIFO chỉ cần giữ hàng đợi thứ tự nạp.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 55–56](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=55)
 
@@ -876,15 +1144,22 @@ Thứ tự cần nêu khi làm bài là kiểm tra địa chỉ, chọn khung, g
   - Trang nào được nạp vào trước thì bị đổi ra trước
   - Trang bị trao đổi là trang nằm lâu nhất trong bộ nhớ
 
-**Bài làm tự luận.**
-
-OPT loại trang có lần dùng tiếp theo xa nhất trong tương lai, ưu tiên trang không còn dùng. Đây là mốc tối ưu để đối chiếu vì hệ thống thực không biết tương lai. FIFO loại trang đã vào bộ nhớ sớm nhất, dễ cài nhưng có thể loại trang vẫn dùng nhiều và gặp nghịch lý Belady.
-
-Ví dụ có hai khung đang giữ A và B, A vào trước, trong chuỗi sắp tới A được dùng ngay còn B được dùng muộn. FIFO loại A theo thứ tự nạp. OPT loại B vì dùng lại xa hơn, nên tránh được lỗi ngay ở truy cập tiếp theo.
+</details>
 
 #### 2.16 · Số khung được cấp và phạm vi cấp phát
 
 **Yêu cầu của đề.** Trình bày cách xác định số khung tối đa cho từng tiến trình và phạm vi cấp phát.
+
+**Bài làm tự luận.**
+
+Theo slide, có hai cách xác định số khung tối đa. **Cấp số lượng cố định** xác định lúc tạo tiến trình và giữ nguyên, có thể chia bằng nhau, theo tỷ lệ kích thước hoặc theo mức ưu tiên. **Cấp số lượng thay đổi** điều chỉnh trong khi tiến trình thực hiện dựa trên việc sử dụng bộ nhớ. Cần bảo đảm số khung tối thiểu để tránh thiếu trang thường xuyên. Khi đã đủ cho tập trang đang dùng, tăng thêm khung có thể ít cải thiện tần suất thiếu trang.
+
+**Cấp phát toàn thể** có thể đổi vào khung không khóa của tiến trình khác; **cục bộ** chỉ chọn khung đang cấp cho chính tiến trình. Slide ghép cấp cố định với phạm vi cục bộ và cấp thay đổi với phạm vi toàn thể.
+
+**Ví dụ chia khung.** Với 60 khung cho ba tiến trình, cấp bằng nhau được 20 mỗi tiến trình. Nếu kích thước theo tỷ lệ 1:2:3 thì có thể cấp 10, 20, 30, với điều kiện đạt mức tối thiểu. Ở phương án thay đổi, khi tiến trình liên tục thiếu trang, hệ thống có thể cấp thêm nếu còn khung hợp lệ.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 68–71](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=68)
 
@@ -905,22 +1180,11 @@ Ví dụ có hai khung đang giữ A và B, A vào trước, trong chuỗi sắp
   - Trang chỉ được đổi vào khung đang được cấp cho chính tiến trình đó
   - Số lượng khung cố định tương ứng với phạm vi cấp phát cục bộ
 
-**Bài làm tự luận.**
-
-Theo slide, có hai cách xác định số khung tối đa. **Cấp số lượng cố định** xác định lúc tạo tiến trình và giữ nguyên, có thể chia bằng nhau, theo tỷ lệ kích thước hoặc theo mức ưu tiên. **Cấp số lượng thay đổi** điều chỉnh trong khi tiến trình thực hiện dựa trên việc sử dụng bộ nhớ. Cần bảo đảm số khung tối thiểu để tránh thiếu trang thường xuyên. Khi đã đủ cho tập trang đang dùng, tăng thêm khung có thể ít cải thiện tần suất thiếu trang.
-
-**Cấp phát toàn thể** có thể đổi vào khung không khóa của tiến trình khác; **cục bộ** chỉ chọn khung đang cấp cho chính tiến trình. Slide ghép cấp cố định với phạm vi cục bộ và cấp thay đổi với phạm vi toàn thể.
+</details>
 
 #### 2.17 · Phân trang kết hợp phân đoạn
 
 **Yêu cầu của đề.** Vẽ sơ đồ và giải thích ánh xạ khi kết hợp phân trang với phân đoạn.
-
-**Ý trích từ slide.** [Quản lý bộ nhớ, trang 46](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=46)
-
-- **Trang 46**
-  - Phân đoạn chương trình, mỗi đoạn sẽ tiến hành phân trang
-  - Địa chỉ gồm: số thứ tự đoạn, số thự tự trang, độ dịch trong trang
-  - Tiến trình có 1 bảng phân đoạn, mỗi đoạn có 1 bảng phân trang
 
 **Bài làm tự luận.**
 
@@ -941,9 +1205,34 @@ Ví dụ trang 1.024 byte, bảng của đoạn 2 ánh xạ trang 3 vào khung 7
 
 Trước khi tra trang, kiểm tra đoạn và quyền, rồi kiểm tra vị trí `p × kích thước trang + d` nằm trong giới hạn đoạn. Nếu mục trang hợp lệ nhưng vắng trong RAM thì phát sinh lỗi trang.
 
+**Ví dụ kiểm tra giới hạn.** Đoạn dài 3.500 byte và trang dài 1.024 byte. Trang logic 3 có thể tồn tại, nhưng chỉ độ lệch 0–427 trong trang cuối còn nằm trong đoạn. Vì vậy phải kiểm tra cả vị trí trong đoạn, kể cả khi mục bảng trang đã có số khung.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** [Quản lý bộ nhớ, trang 46](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=46)
+
+- **Trang 46**
+  - Phân đoạn chương trình, mỗi đoạn sẽ tiến hành phân trang
+  - Địa chỉ gồm: số thứ tự đoạn, số thự tự trang, độ dịch trong trang
+  - Tiến trình có 1 bảng phân đoạn, mỗi đoạn có 1 bảng phân trang
+
+</details>
+
 #### 2.18 · Thrashing
 
 **Yêu cầu của đề.** Trình bày tình trạng trì trệ (thrashing).
+
+**Bài làm tự luận.**
+
+Khi tập trang đang dùng vượt số khung được cấp, lỗi trang liên tục, hệ thống dành phần lớn thời gian chuyển trang và thông lượng giảm. Tăng số khung cho tiến trình bị thiếu hoặc giảm mức đa chương trình. Working set và tần suất lỗi trang giúp phát hiện tình trạng này.
+
+Khi số khung quá ít, trang mới nạp có thể đẩy trang sắp dùng ra ngoài. CPU thường xuyên phải chờ đĩa, khiến mức dùng CPU giảm. Nếu tiếp tục đưa thêm tiến trình vào vì tưởng CPU đang rảnh, việc tranh khung có thể trầm trọng hơn.
+
+**Dấu hiệu và cách xử lý.** Tần suất thiếu trang tăng cao và mức dùng CPU có thể giảm vì liên tục chờ đĩa. Có thể theo dõi tần suất thiếu trang với ngưỡng trên và dưới. Nếu vượt ngưỡng, cấp thêm khung hoặc tạm ngừng bớt tiến trình khi tổng nhu cầu vượt RAM.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 72–73](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=72)
 
@@ -962,15 +1251,22 @@ Trước khi tra trang, kiểm tra đoạn và quyền, rồi kiểm tra vị tr
   - Nếu không thể tìm khung để cấp thêm, tiến trình sẽ bị treo hoặc bị kết thúc
   - Tần suất thiếu trang thấp hơn giới hạn dưới: thu hồi một số khung của tiến trình
 
-**Bài làm tự luận.**
-
-Khi tập trang đang dùng vượt số khung được cấp, lỗi trang liên tục, hệ thống dành phần lớn thời gian chuyển trang và thông lượng giảm. Tăng số khung cho tiến trình bị thiếu hoặc giảm mức đa chương trình. Working set và tần suất lỗi trang giúp phát hiện tình trạng này.
-
-Khi số khung quá ít, trang mới nạp có thể đẩy trang sắp dùng ra ngoài. CPU thường xuyên phải chờ đĩa, khiến mức dùng CPU giảm. Nếu tiếp tục đưa thêm tiến trình vào vì tưởng CPU đang rảnh, việc tranh khung có thể trầm trọng hơn.
+</details>
 
 #### 2.19 · Đệm trang
 
 **Yêu cầu của đề.** Trình bày kỹ thuật đệm trang và các ưu điểm.
+
+**Bài làm tự luận.**
+
+Duy trì một nhóm khung sẵn dùng và thường có danh sách trang sạch/trang bẩn. Có thể ghi trang bẩn theo lô. Trang vừa bị loại có thể giữ nội dung cho tới khi khung được dùng lại, giúp khôi phục nhanh nếu được cần lại. Nhờ đó giảm thời gian xử lý lỗi trang và số lần I/O trong trường hợp thích hợp.
+
+Ví dụ, một trang sạch vừa bị tách khỏi tiến trình vẫn còn trong khung đệm. Nếu được tham chiếu lại trước khi khung bị ghi đè, HĐH có thể gắn nó trở lại mà không cần đọc đĩa. Giữ sẵn khung sạch cũng giúp nạp trang mới ít phải chờ ghi trang cũ.
+
+**Trình tự khi có lỗi trang.** Lấy khung từ nhóm khung sẵn sàng để nạp trang cần ngay. Trang cũ có thể được giữ tạm trong danh sách đệm; nếu bẩn thì chờ ghi theo lô. Nếu truy cập lại trang cũ trước khi khung bị dùng lại, có thể gắn lại khung và tránh một lần đọc đĩa.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 66–67](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=66)
 
@@ -987,17 +1283,24 @@ Khi số khung quá ít, trang mới nạp có thể đẩy trang sắp dùng ra
   - Nếu có yêu cầu truy cập trong thời gian này, trang sẽ được lấy ra từ danh sách đệm và sử dụng ngay mà không cần nạp lại từ đĩa
   - =&gt; Vùng đệm đóng vai trò giống như bộ nhớ cache
 
-**Bài làm tự luận.**
-
-Duy trì một nhóm khung sẵn dùng và thường có danh sách trang sạch/trang bẩn. Có thể ghi trang bẩn theo lô. Trang vừa bị loại có thể giữ nội dung cho tới khi khung được dùng lại, giúp khôi phục nhanh nếu được cần lại. Nhờ đó giảm thời gian xử lý lỗi trang và số lần I/O trong trường hợp thích hợp.
-
-Ví dụ, một trang sạch vừa bị tách khỏi tiến trình vẫn còn trong khung đệm. Nếu được tham chiếu lại trước khi khung bị ghi đè, HĐH có thể gắn nó trở lại mà không cần đọc đĩa. Giữ sẵn khung sạch cũng giúp nạp trang mới ít phải chờ ghi trang cũ.
+</details>
 
 ### Chương 4
 
 #### 2.20 · Tổ chức bên trong thư mục
 
 **Yêu cầu của đề.** Trình bày các cấu trúc dữ liệu tổ chức bên trong thư mục.
+
+**Bài làm tự luận.**
+
+Danh sách khoản mục dễ cài nhưng duyệt tên chậm. Cây tìm kiếm tổ chức theo khóa tên, tra cứu nhanh nếu cân bằng. Bảng băm chọn vị trí theo tên, cần xử lý va chạm và kích thước. Ví dụ DOS FAT dùng khoản mục 32 byte. Ext2 dùng khoản mục độ dài thay đổi chứa tên và số inode.
+
+Cần phân biệt cấu trúc dùng để tìm mục **bên trong một thư mục** với cách bố trí **toàn bộ cây thư mục**. Một thư mục trong hệ thống dạng cây vẫn có thể dùng danh sách, chỉ mục cây hoặc bảng băm để quản lý tên.
+
+**Ví dụ với cùng một tên.** Tìm báo_cáo trong danh sách phải so lần lượt. Cây tìm kiếm chọn nhánh theo thứ tự tên. Bảng băm tính vị trí từ tên rồi chỉ so với mục hoặc nhóm va chạm. Ba cách này mô tả tra cứu bên trong một thư mục.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 31–34](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=31)
 
@@ -1018,15 +1321,22 @@ Ví dụ, một trang sạch vừa bị tách khỏi tiến trình vẫn còn tr
   - Khoản mục chứa tên file và địa chỉ I-node
   - Thông tin còn lại về các thuộc tính file và vị trí các khối dữ liệu được lưu trên I-node chứ không phải thư mục
 
-**Bài làm tự luận.**
-
-Danh sách khoản mục dễ cài nhưng duyệt tên chậm. Cây tìm kiếm tổ chức theo khóa tên, tra cứu nhanh nếu cân bằng. Bảng băm chọn vị trí theo tên, cần xử lý va chạm và kích thước. Ví dụ DOS FAT dùng khoản mục 32 byte. Ext2 dùng khoản mục độ dài thay đổi chứa tên và số inode.
-
-Cần phân biệt cấu trúc dùng để tìm mục **bên trong một thư mục** với cách bố trí **toàn bộ cây thư mục**. Một thư mục trong hệ thống dạng cây vẫn có thể dùng danh sách, chỉ mục cây hoặc bảng băm để quản lý tên.
+</details>
 
 #### 2.21 · Mật khẩu và ACL
 
 **Yêu cầu của đề.** Trình bày kiểm soát truy cập bằng mật khẩu và danh sách ACL.
+
+**Bài làm tự luận.**
+
+Mật khẩu theo tài nguyên yêu cầu trình mật khẩu khi truy cập, khó đổi và thu hồi riêng từng người khi dùng chung. ACL gắn đối tượng với các người dùng hoặc nhóm và quyền cụ thể. Sau xác thực, HĐH kiểm tra thao tác theo ACL. Ví dụ An đọc/ghi, Bình chỉ đọc.
+
+Khi Bình yêu cầu ghi, hệ thống đã biết định danh của Bình và kiểm tra mục ACL tương ứng. Nếu ACL chỉ cấp quyền đọc thì thao tác ghi bị từ chối. Quyền của Bình có thể thu hồi riêng mà không cần đổi mật khẩu tài nguyên cho An.
+
+**Ví dụ đối chiếu.** Hai người biết cùng mật khẩu file thường dùng chung bí mật, nên thu hồi một người có thể phải đổi mật khẩu. ACL lưu quyền theo định danh hoặc nhóm, nên có thể bỏ quyền ghi của riêng Bình mà vẫn giữ quyền đọc và quyền của An.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 75–76](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=75)
 
@@ -1044,15 +1354,22 @@ Cần phân biệt cấu trúc dùng để tìm mục **bên trong một thư m�
   - Quyền ghi, thay đổi (w): được phép ghi vào file, tức là thay đổi nội dung file
   - Quyền xóa: được phép xóa file, quyền này tương đương với quyền thay đổi file
 
-**Bài làm tự luận.**
-
-Mật khẩu theo tài nguyên yêu cầu trình mật khẩu khi truy cập, khó đổi và thu hồi riêng từng người khi dùng chung. ACL gắn đối tượng với các người dùng hoặc nhóm và quyền cụ thể. Sau xác thực, HĐH kiểm tra thao tác theo ACL. Ví dụ An đọc/ghi, Bình chỉ đọc.
-
-Khi Bình yêu cầu ghi, hệ thống đã biết định danh của Bình và kiểm tra mục ACL tương ứng. Nếu ACL chỉ cấp quyền đọc thì thao tác ghi bị từ chối. Quyền của Bình có thể thu hồi riêng mà không cần đổi mật khẩu tài nguyên cho An.
+</details>
 
 #### 2.22 · Thao tác file và mở file
 
 **Yêu cầu của đề.** Nêu thao tác file và phân tích có bắt buộc phải có thao tác mở không.
+
+**Bài làm tự luận.**
+
+Tạo, xóa, mở, đóng, đọc, ghi, có thể đổi vị trí đọc/ghi. Mở tìm file, kiểm tra quyền và lập trạng thái để các thao tác sau dùng định danh. Hệ thống có thể thiết kế API nhận đường dẫn mỗi lần, tự tra và kiểm tra quyền. Mở riêng có lợi khi truy cập lặp vì tránh tra tên lại và giữ vị trí/quyền truy cập.
+
+Ví dụ với tệp cần đọc nhiều lần, mở một lần sẽ trả định danh. Các lệnh đọc kế tiếp dùng định danh và vị trí hiện tại thay cho tra lại đường dẫn. Khi đọc xong, đóng để giải phóng định danh và trạng thái đi kèm.
+
+**Lập luận.** Mở là cách tách tra tên và kiểm tra quyền ra khỏi thao tác đọc/ghi lặp lại. Nếu thiết kế API đọc theo đường dẫn, hệ thống vẫn có thể tra và kiểm tra ngầm mỗi lần. Với API dựa vào định danh file mở, chương trình dùng open để có định danh và close để thu hồi.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 13–14](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=13)
 
@@ -1067,15 +1384,22 @@ Khi Bình yêu cầu ghi, hệ thống đã biết định danh của Bình và 
   - Xóa các thông tin về file ra khỏi bảng trong bộ nhớ để nhường chỗ cho các file sắp mở.
   - Rất nhiều hệ điều hành hạn chế số lượng file được mởcùng một lúc nên việc đóng các file đã truy cập xong là rất quan trọng.
 
-**Bài làm tự luận.**
-
-Tạo, xóa, mở, đóng, đọc, ghi, có thể đổi vị trí đọc/ghi. Mở tìm file, kiểm tra quyền và lập trạng thái để các thao tác sau dùng định danh. Hệ thống có thể thiết kế API nhận đường dẫn mỗi lần, tự tra và kiểm tra quyền. Mở riêng có lợi khi truy cập lặp vì tránh tra tên lại và giữ vị trí/quyền truy cập.
-
-Ví dụ với tệp cần đọc nhiều lần, mở một lần sẽ trả định danh. Các lệnh đọc kế tiếp dùng định danh và vị trí hiện tại thay cho tra lại đường dẫn. Khi đọc xong, đóng để giải phóng định danh và trạng thái đi kèm.
+</details>
 
 #### 2.23 · Thư mục một mức và hai mức
 
 **Yêu cầu của đề.** Trình bày thư mục một mức và hai mức.
+
+**Bài làm tự luận.**
+
+Một mức dùng một bảng tên toàn hệ thống, dễ làm nhưng tên xung đột và khó phân nhóm. Hai mức dùng thư mục chính trỏ tới UFD của từng người. Mỗi UFD có phạm vi tên riêng, giảm xung đột và tăng cô lập, song chia sẻ cần cơ chế bổ sung hoặc sao chép gây lãng phí.
+
+Ví dụ, trong mô hình một mức chỉ một người có thể đặt tên report.txt. Trong mô hình hai mức, An và Bình có thể đặt tên đó trong hai UFD độc lập. Nếu họ cần sửa chung một bản, sao chép đơn thuần sẽ tạo hai bản cần đồng bộ.
+
+**Minh họa.** Mô hình một mức: ROOT → a.txt, b.txt. Mô hình hai mức: thư mục chính → UFD của An → a.txt, và thư mục chính → UFD của Bình → a.txt. Hai bản a.txt ở hai UFD có thể độc lập dù cùng tên.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 22–23](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=22)
 
@@ -1089,15 +1413,22 @@ Ví dụ với tệp cần đọc nhiều lần, mở một lần sẽ trả đ�
   - =&gt; các người dùng khác nhau có thể đặt tên file trùng nhau
   - Các file mà nhiều người dùng truy cập tới =&gt; chép vào từng thư mục của từng người dùng =&gt; lãng phí
 
-**Bài làm tự luận.**
-
-Một mức dùng một bảng tên toàn hệ thống, dễ làm nhưng tên xung đột và khó phân nhóm. Hai mức dùng thư mục chính trỏ tới UFD của từng người. Mỗi UFD có phạm vi tên riêng, giảm xung đột và tăng cô lập, song chia sẻ cần cơ chế bổ sung hoặc sao chép gây lãng phí.
-
-Ví dụ, trong mô hình một mức chỉ một người có thể đặt tên report.txt. Trong mô hình hai mức, An và Bình có thể đặt tên đó trong hai UFD độc lập. Nếu họ cần sửa chung một bản, sao chép đơn thuần sẽ tạo hai bản cần đồng bộ.
+</details>
 
 #### 2.24 · Cấp phát liên tiếp
 
 **Yêu cầu của đề.** Trình bày cấp phát liên tiếp, ví dụ và ưu, nhược điểm.
+
+**Bài làm tự luận.**
+
+Lưu khối đầu b và số khối n. Ví dụ b = 40, n = 4, file chiếm 40–43. Khối logic i ánh xạ đến b + i với `0 ≤ i < n`. Truy cập tuần tự và trực tiếp nhanh, metadata gọn. Nhược là phân mảnh ngoài, khó tăng file và có thể cần biết trước kích thước.
+
+Để tìm khối logic 2 của file trong ví dụ, tính 40 + 2 = 42. Nếu file cần thêm một khối nhưng khối 44 đã bận, hệ thống phải chuyển file sang dải đủ lớn hoặc áp dụng cách cấp phát khác.
+
+**Khi phù hợp.** Cấp phát liên tiếp thuận tiện với file có kích thước biết trước và ít thay đổi, chẳng hạn ảnh đĩa chỉ đọc. Với dải 40–43, truy cập khối logic 3 đến thẳng 43. Nếu file phải tăng mà khối 44 bận, không thể nối tiếp dải tại chỗ.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 39–41](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=39)
 
@@ -1110,15 +1441,22 @@ Ví dụ, trong mô hình một mức chỉ một người có thể đặt tên
   - Cho phép truy cập trực tiếp và tuần tự
   - Đơn giản, tốc độ cao do tiết kiệm thời gian di chuyển đầu từ khi đọc các khối của file
 
-**Bài làm tự luận.**
-
-Lưu khối đầu b và số khối n. Ví dụ b = 40, n = 4, file chiếm 40–43. Khối logic i ánh xạ đến b + i với `0 ≤ i < n`. Truy cập tuần tự và trực tiếp nhanh, metadata gọn. Nhược là phân mảnh ngoài, khó tăng file và có thể cần biết trước kích thước.
-
-Để tìm khối logic 2 của file trong ví dụ, tính 40 + 2 = 42. Nếu file cần thêm một khối nhưng khối 44 đã bận, hệ thống phải chuyển file sang dải đủ lớn hoặc áp dụng cách cấp phát khác.
+</details>
 
 #### 2.25 · Quản lý chỗ trống
 
 **Yêu cầu của đề.** Trình bày bảng bit, danh sách kết nối và danh sách vùng trống.
+
+**Bài làm tự luận.**
+
+Bảng bit dùng một bit mỗi khối, dễ tìm dải liên tục. Danh sách kết nối nối các khối trống, lấy đầu danh sách nhanh nhưng khó tìm dải liên tục. Danh sách vùng trống lưu cặp (khối đầu, độ dài), hiệu quả khi chỗ trống tập trung và có thể gộp vùng kề nhau. Ví dụ 10, 11, 12, 20 thành (10,3), (20,1).
+
+Khi cấp ba khối liên tiếp, bảng bit tìm ba bit trống kề nhau, danh sách vùng trống tìm mục có độ dài ít nhất 3. Danh sách kết nối các khối rời phải duyệt thêm để biết các khối có nằm liên tiếp hay không.
+
+**Ví dụ cấp phát.** Với các khối trống 10, 11, 12, 20, bảng bit ghi trạng thái trống ở bốn vị trí, danh sách nối 10 → 11 → 12 → 20, danh sách vùng ghi (10,3) và (20,1). Để cấp hai khối liên tiếp, cách vùng trống có thể lấy 10–11 rồi sửa mục thành (12,1).
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 59–62](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=59)
 
@@ -1135,11 +1473,7 @@ Lưu khối đầu b và số khối n. Ví dụ b = 40, n = 4, file chiếm 40�
   - Lưu vị trí khối trống đầu tiên của vùng các khối trống liên tiếp và số lượng các khối trống nằm liền sau đó
   - Thông tin trên được lưu vào danh sách riêng
 
-**Bài làm tự luận.**
-
-Bảng bit dùng một bit mỗi khối, dễ tìm dải liên tục. Danh sách kết nối nối các khối trống, lấy đầu danh sách nhanh nhưng khó tìm dải liên tục. Danh sách vùng trống lưu cặp (khối đầu, độ dài), hiệu quả khi chỗ trống tập trung và có thể gộp vùng kề nhau. Ví dụ 10, 11, 12, 20 thành (10,3), (20,1).
-
-Khi cấp ba khối liên tiếp, bảng bit tìm ba bit trống kề nhau, danh sách vùng trống tìm mục có độ dài ít nhất 3. Danh sách kết nối các khối rời phải duyệt thêm để biết các khối có nằm liên tiếp hay không.
+</details>
 
 ## Loại 3 điểm
 
@@ -1148,6 +1482,17 @@ Khi cấp ba khối liên tiếp, bảng bit tìm ba bit trống kề nhau, danh
 #### 3.1 · Khái niệm và hai chức năng HĐH
 
 **Yêu cầu của đề.** Nêu khái niệm HĐH, phân tích hai chức năng cơ bản.
+
+**Bài làm tự luận.**
+
+HĐH là phần mềm hệ thống cung cấp môi trường thực thi và làm trung gian giữa chương trình, người dùng và phần cứng. **Quản lý tài nguyên** gồm ghi nhận trạng thái, phân phối CPU, RAM, đĩa và I/O, bảo vệ tài nguyên đã cấp và thu hồi khi hết dùng. Ví dụ, hệ thống cấp RAM và thời gian CPU khi mở trình duyệt. **Quản lý thực thi** gồm tạo tiến trình, nạp phần mã cần thiết, lập lịch, hỗ trợ đồng bộ/truyền thông và kết thúc. Ví dụ, khi tiến trình chờ đĩa, HĐH chuyển CPU sang tiến trình sẵn sàng.
+
+Hai chức năng phối hợp trong cùng một thao tác. Chẳng hạn khi chạy trình duyệt, quản lý thực thi quyết định lúc tiến trình được chạy, trong khi quản lý tài nguyên bảo đảm nó được cấp CPU và RAM theo chính sách và không xâm phạm tài nguyên của chương trình khác.
+
+**Kết luận.** Quản lý tài nguyên trả lời tiến trình có quyền dùng gì và được cấp bao nhiêu. Quản lý thực thi trả lời tiến trình được tạo, chạy, chờ và kết thúc như thế nào. Khi tiến trình chờ đĩa, quyết định chuyển CPU vừa liên quan cấp tài nguyên CPU, vừa thay đổi trạng thái thực thi.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 10–12](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=10)
 
@@ -1163,15 +1508,33 @@ Khi cấp ba khối liên tiếp, bảng bit tìm ba bit trống kề nhau, danh
   - Chương trình cần được quản lý để thực hiện thuận lợi, tránh lỗi, đồng thời đảm bảo môi trường để việc xây dựng và thực hiện chương trình được thuận lợi.
   - Để chạy chương trình cần thực hiện một số thao tác nhất định =&gt;HĐH giúp việc chạy chương trình dễ dàng hơn, người dùng không cần phải thực hiện thao tác
 
-**Bài làm tự luận.**
-
-HĐH là phần mềm hệ thống cung cấp môi trường thực thi và làm trung gian giữa chương trình, người dùng và phần cứng. **Quản lý tài nguyên** gồm ghi nhận trạng thái, phân phối CPU, RAM, đĩa và I/O, bảo vệ tài nguyên đã cấp và thu hồi khi hết dùng. Ví dụ, hệ thống cấp RAM và thời gian CPU khi mở trình duyệt. **Quản lý thực thi** gồm tạo tiến trình, nạp phần mã cần thiết, lập lịch, hỗ trợ đồng bộ/truyền thông và kết thúc. Ví dụ, khi tiến trình chờ đĩa, HĐH chuyển CPU sang tiến trình sẵn sàng.
-
-Hai chức năng phối hợp trong cùng một thao tác. Chẳng hạn khi chạy trình duyệt, quản lý thực thi quyết định lúc tiến trình được chạy, trong khi quản lý tài nguyên bảo đảm nó được cấp CPU và RAM theo chính sách và không xâm phạm tài nguyên của chương trình khác.
+</details>
 
 #### 3.2 · Dịch vụ và khởi động
 
 **Yêu cầu của đề.** Định nghĩa dịch vụ HĐH, trình bày các dịch vụ điển hình và giải thích quá trình khởi động.
+
+**Bài làm tự luận.**
+
+Dịch vụ là chức năng cung cấp cho người dùng và ứng dụng. Đủ tám dịch vụ theo slide:
+
+1. Tải và chạy chương trình, chuẩn bị thực thi và thu hồi tài nguyên.
+2. Giao diện với người dùng qua dòng lệnh hoặc đồ họa.
+3. Thao tác vào/ra dữ liệu với đĩa và thiết bị.
+4. Làm việc với hệ thống file, như tạo, đọc, ghi, xóa tệp và quản lý thư mục.
+5. Phát hiện và xử lý lỗi phần cứng hoặc phần mềm.
+6. Truyền thông bằng thông điệp hoặc bộ nhớ dùng chung.
+7. Cấp phát tài nguyên như CPU, RAM và thiết bị.
+8. An ninh và bảo mật qua việc kiểm soát quyền.
+
+Khi bật máy, firmware BIOS/UEFI khởi tạo phần cứng và chọn nguồn khởi động. Trình nạp đặt nhân và dữ liệu khởi động cần thiết vào RAM rồi trao quyền điều khiển. Nhân khởi tạo quản lý bộ nhớ, điều độ, thiết bị và gắn hệ thống file cần thiết, rồi khởi chạy tiến trình hệ thống đầu để mở các dịch vụ và giao diện đăng nhập.
+
+Có thể minh họa bằng việc mở và lưu tài liệu. HĐH tải chương trình, cung cấp giao diện, thực hiện I/O và ghi file, kiểm tra quyền, phân bổ RAM, xử lý lỗi ghi và có thể chuyển dữ liệu giữa các tiến trình. Khi khởi động, trình nạp và nhân chạy trước khi các dịch vụ người dùng sẵn sàng.
+
+**Ví dụ khởi động theo thứ tự.** Firmware bật đủ phần cứng cần dùng và tìm mục khởi động. Phần nạp khởi động đặt nhân vào RAM. Sau khi nhận quyền, nhân khởi tạo bộ nhớ, lịch, thiết bị và gắn hệ thống file; cuối cùng tiến trình hệ thống đầu tiên khởi chạy dịch vụ. Phân biệt bước này với dịch vụ tải một ứng dụng khi HĐH đã chạy.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 15–16, 18–20](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=15)
 
@@ -1196,26 +1559,29 @@ Hai chức năng phối hợp trong cùng một thao tác. Chẳng hạn khi ch�
   - Đối với hệ thống nhiều người dùng thường xuất hiện yêu cầu bảo mật thông tin, tức là người dùng này không tiếp cận được thông tin của người khác nếu không được cho phép.
   - Cần đảm bảo để tiến trình không truy cập trái phép tài nguyên (như vùng nhớ, file mở) của tiến trình khác hay chính HDH sẽ thực hiện bằng cách kiểm soát truy cấp tới tài nguyên.
 
-**Bài làm tự luận.**
-
-Dịch vụ là chức năng cung cấp cho người dùng và ứng dụng. Đủ tám dịch vụ theo slide:
-
-1. Tải và chạy chương trình, chuẩn bị thực thi và thu hồi tài nguyên.
-2. Giao diện với người dùng qua dòng lệnh hoặc đồ họa.
-3. Thao tác vào/ra dữ liệu với đĩa và thiết bị.
-4. Làm việc với hệ thống file, như tạo, đọc, ghi, xóa tệp và quản lý thư mục.
-5. Phát hiện và xử lý lỗi phần cứng hoặc phần mềm.
-6. Truyền thông bằng thông điệp hoặc bộ nhớ dùng chung.
-7. Cấp phát tài nguyên như CPU, RAM và thiết bị.
-8. An ninh và bảo mật qua việc kiểm soát quyền.
-
-Khi bật máy, firmware BIOS/UEFI khởi tạo phần cứng và chọn nguồn khởi động. Trình nạp đặt nhân và dữ liệu khởi động cần thiết vào RAM rồi trao quyền điều khiển. Nhân khởi tạo quản lý bộ nhớ, điều độ, thiết bị và gắn hệ thống file cần thiết, rồi khởi chạy tiến trình hệ thống đầu để mở các dịch vụ và giao diện đăng nhập.
-
-Có thể minh họa bằng việc mở và lưu tài liệu. HĐH tải chương trình, cung cấp giao diện, thực hiện I/O và ghi file, kiểm tra quyền, phân bổ RAM, xử lý lỗi ghi và có thể chuyển dữ liệu giữa các tiến trình. Khi khởi động, trình nạp và nhân chạy trước khi các dịch vụ người dùng sẵn sàng.
+</details>
 
 #### 3.3 · Các thành phần HĐH
 
 **Yêu cầu của đề.** Trình bày chi tiết các thành phần của HĐH.
+
+**Bài làm tự luận.**
+
+| Thành phần | Nhiệm vụ |
+|---|---|
+| Quản lý tiến trình | Tạo/xóa, tạm dừng/khôi phục, điều độ, đồng bộ, IPC và xử lý bế tắc. |
+| Quản lý bộ nhớ | Theo dõi vùng trống/đã cấp, cấp phát/thu hồi, bảo vệ, cung cấp bộ nhớ ảo và ánh xạ địa chỉ. |
+| Quản lý I/O và lưu trữ | Điều khiển thiết bị, tổ chức đệm và đọc/ghi khối, quản lý không gian lưu trữ. |
+| Quản lý file/thư mục | Tạo/xóa, đọc/ghi, quản lý tên và ánh xạ dữ liệu đến khối trên đĩa. |
+| Hỗ trợ mạng/phân tán | Quản lý thiết bị, thực hiện giao thức, truyền thông và cân bằng tải khi có hỗ trợ. |
+| Bảo vệ, giao diện và tiện ích | Kiểm soát quyền, nhận lệnh qua shell hoặc GUI, cung cấp tiện ích như quản lý file. |
+
+Ví dụ, để lưu tệp, phần quản lý file quyết định khoản mục và khối, quản lý lưu trữ cấp chỗ, điều khiển I/O chuyển yêu cầu xuống thiết bị, còn bảo vệ kiểm tra quyền. Quản lý tiến trình có thể đưa tiến trình ghi vào chờ rồi đánh thức khi I/O hoàn tất.
+
+**Quan hệ giữa các thành phần.** Khi ứng dụng lưu file, quản lý file tìm hoặc tạo khoản mục, quản lý lưu trữ xác định khối, trình điều khiển gửi lệnh ghi và bảo vệ kiểm tra quyền. Nếu yêu cầu chặn, quản lý tiến trình có thể đưa ứng dụng vào Chờ rồi chuyển nó về Sẵn sàng khi thiết bị báo xong.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 34–38](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
 
@@ -1238,24 +1604,24 @@ Có thể minh họa bằng việc mở và lưu tài liệu. HĐH tải chươn
   - Quản lý thiết bị mạng
   - Hỗ trợ các giao thức truyền thông
 
-**Bài làm tự luận.**
-
-| Thành phần | Nhiệm vụ |
-|---|---|
-| Quản lý tiến trình | Tạo/xóa, tạm dừng/khôi phục, điều độ, đồng bộ, IPC và xử lý bế tắc. |
-| Quản lý bộ nhớ | Theo dõi vùng trống/đã cấp, cấp phát/thu hồi, bảo vệ, cung cấp bộ nhớ ảo và ánh xạ địa chỉ. |
-| Quản lý I/O và lưu trữ | Điều khiển thiết bị, tổ chức đệm và đọc/ghi khối, quản lý không gian lưu trữ. |
-| Quản lý file/thư mục | Tạo/xóa, đọc/ghi, quản lý tên và ánh xạ dữ liệu đến khối trên đĩa. |
-| Hỗ trợ mạng/phân tán | Quản lý thiết bị, thực hiện giao thức, truyền thông và cân bằng tải khi có hỗ trợ. |
-| Bảo vệ, giao diện và tiện ích | Kiểm soát quyền, nhận lệnh qua shell hoặc GUI, cung cấp tiện ích như quản lý file. |
-
-Ví dụ, để lưu tệp, phần quản lý file quyết định khoản mục và khối, quản lý lưu trữ cấp chỗ, điều khiển I/O chuyển yêu cầu xuống thiết bị, còn bảo vệ kiểm tra quyền. Quản lý tiến trình có thể đưa tiến trình ghi vào chờ rồi đánh thức khi I/O hoàn tất.
+</details>
 
 ### Chương 2
 
 #### 3.4 · Thread, mô hình đa luồng và tài nguyên
 
 **Yêu cầu của đề.** Trình bày luồng, mô hình đa luồng, quyền sở hữu tài nguyên và ưu điểm của đa luồng.
+
+**Bài làm tự luận.**
+
+Tiến trình sở hữu không gian địa chỉ, mã, dữ liệu, heap và file mở. Mỗi luồng có PC, thanh ghi, stack, trạng thái và ngữ cảnh lập lịch riêng. Mô hình **nhiều-một** ánh xạ nhiều luồng người dùng vào một luồng nhân, rẻ nhưng hạn chế song song và dễ chặn cả nhóm. **Một-một** hỗ trợ song song và chặn độc lập, đổi lại tăng chi phí nhân. **Nhiều-nhiều** ghép nhiều luồng người dùng vào một tập luồng nhân, linh hoạt nhưng phức tạp. Đa luồng tăng khả năng đáp ứng, chia sẻ dễ và tận dụng đa lõi, nhưng cần đồng bộ dữ liệu chung.
+
+Ví dụ, ứng dụng có thể giữ một luồng xử lý giao diện và một luồng tải dữ liệu. Nếu cả hai cùng sửa danh sách kết quả, phải quy định ai được sửa và khi nào để tránh mất cập nhật. Đa luồng cải thiện phản hồi khi công việc được tách hợp lý, kèm chi phí quản lý và đồng bộ.
+
+**Phân tích ưu điểm.** Đáp ứng tốt hơn vì luồng giao diện có thể tiếp tục khi luồng tải chờ I/O. Chia sẻ thuận tiện vì cùng không gian địa chỉ. Tạo và chuyển luồng thường ít chi phí hơn tạo tiến trình riêng. Luồng nhân cho phép thực sự chạy song song khi có nhiều lõi. Dữ liệu dùng chung cần bảo vệ chống tranh chấp.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 15–28
 
@@ -1307,15 +1673,26 @@ Ví dụ, để lưu tệp, phần quản lý file quyết định khoản mục
   - Luồng mức người dùng được tạo ra trong chế độ người dùng nhờ thư viện cuả trình ứng dụng
   - Luồng mức người dùng được ánh xạ lên số lượng tương ứng hoặc ít hơn các luồng mức nhân
 
-**Bài làm tự luận.**
-
-Tiến trình sở hữu không gian địa chỉ, mã, dữ liệu, heap và file mở. Mỗi luồng có PC, thanh ghi, stack, trạng thái và ngữ cảnh lập lịch riêng. Mô hình **nhiều-một** ánh xạ nhiều luồng người dùng vào một luồng nhân, rẻ nhưng hạn chế song song và dễ chặn cả nhóm. **Một-một** hỗ trợ song song và chặn độc lập, đổi lại tăng chi phí nhân. **Nhiều-nhiều** ghép nhiều luồng người dùng vào một tập luồng nhân, linh hoạt nhưng phức tạp. Đa luồng tăng khả năng đáp ứng, chia sẻ dễ và tận dụng đa lõi, nhưng cần đồng bộ dữ liệu chung.
-
-Ví dụ, ứng dụng có thể giữ một luồng xử lý giao diện và một luồng tải dữ liệu. Nếu cả hai cùng sửa danh sách kết quả, phải quy định ai được sửa và khi nào để tránh mất cập nhật. Đa luồng cải thiện phản hồi khi công việc được tách hợp lý, kèm chi phí quản lý và đồng bộ.
+</details>
 
 #### 3.5 · Ba kiểu tiến trình đồng thời
 
 **Yêu cầu của đề.** Phân tích vấn đề quản lý ba dạng tiến trình đồng thời: cạnh tranh, chia sẻ và trao đổi thông điệp.
+
+**Bài làm tự luận.**
+
+| Kiểu | Vấn đề cần quản lý | Ví dụ giải pháp |
+|---|---|---|
+| Độc lập, cạnh tranh tài nguyên | CPU, bộ nhớ và thiết bị hữu hạn. Có thể tranh chấp, bế tắc hoặc đói. | Điều độ công bằng, cấp phát, thứ tự khóa và bảo vệ tài nguyên. |
+| Hợp tác qua chia sẻ | Tranh chấp dữ liệu, sai thứ tự đọc/ghi, mất cập nhật. | Mutex, semaphore hoặc monitor. Xác định đoạn nguy hiểm và điều kiện chờ. |
+| Hợp tác qua thông điệp | Định danh bên nhận, thứ tự, đồng bộ gửi/nhận, đầy bộ đệm và chờ lẫn nhau. | Kênh gửi/nhận, hàng đợi có quy tắc chặn, xác nhận hoặc giao thức tránh chờ vòng. |
+
+Ví dụ hai chương trình độc lập cùng cần máy in thì hệ thống xếp hàng. Hai luồng cùng tăng biến đếm thì thao tác đọc–sửa–ghi phải được bảo vệ. Bên gửi và nhận dùng đệm giới hạn thì cần quy định hành vi khi đầy hoặc rỗng để tránh mất thông điệp và chờ vô hạn.
+
+**Phân biệt lỗi.** Hai tiến trình cùng chờ tài nguyên do nhau giữ có thể bế tắc. Một tiến trình liên tục bị bỏ qua dù những tiến trình khác vẫn làm việc là đói. Với trao đổi thông điệp, hai bên cùng đợi nhận trước khi gửi cũng có thể bế tắc dù không có dữ liệu ứng dụng dùng chung.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 48–51
 
@@ -1335,34 +1712,11 @@ Ví dụ, ứng dụng có thể giữ một luồng xử lý giao diện và m�
   - Không có yêu cầu loại trừ tương hỗ
   - Có thể xuất hiện bế tắc và đói
 
-**Bài làm tự luận.**
-
-| Kiểu | Vấn đề cần quản lý | Ví dụ giải pháp |
-|---|---|---|
-| Độc lập, cạnh tranh tài nguyên | CPU, bộ nhớ và thiết bị hữu hạn. Có thể tranh chấp, bế tắc hoặc đói. | Điều độ công bằng, cấp phát, thứ tự khóa và bảo vệ tài nguyên. |
-| Hợp tác qua chia sẻ | Tranh chấp dữ liệu, sai thứ tự đọc/ghi, mất cập nhật. | Mutex, semaphore hoặc monitor. Xác định đoạn nguy hiểm và điều kiện chờ. |
-| Hợp tác qua thông điệp | Định danh bên nhận, thứ tự, đồng bộ gửi/nhận, đầy bộ đệm và chờ lẫn nhau. | Kênh gửi/nhận, hàng đợi có quy tắc chặn, xác nhận hoặc giao thức tránh chờ vòng. |
-
-Ví dụ hai chương trình độc lập cùng cần máy in thì hệ thống xếp hàng. Hai luồng cùng tăng biến đếm thì thao tác đọc–sửa–ghi phải được bảo vệ. Bên gửi và nhận dùng đệm giới hạn thì cần quy định hành vi khi đầy hoặc rỗng để tránh mất thông điệp và chờ vô hạn.
+</details>
 
 #### 3.6 · Peterson
 
 **Yêu cầu của đề.** Trình bày Peterson, phân tích ưu và nhược điểm cùng ba yêu cầu của đoạn nguy hiểm.
-
-**Ý trích từ slide.** Quản lý tiến trình, trang 54–57
-
-- **Trang 54**
-  - Giải pháp thuộc nhóm phần mềm
-  - Đề xuất ban đầu cho đồng bộ 2 tiến trình
-  - P0 và P1 thực hiện đồng thời với một tài nguyên chung và một đoạn nguy hiểm chung
-- **Trang 56**
-  - Điều kiện loại trừ tương hỗ
-  - P0 chỉ có thể bị P1 ngăn cản vào đoạn nguy hiểm nếu flag[1] = true và turn =1 luôn đúng
-  - P1 chưa sẵn sàng vào đoạn nguy hiểm =&gt; flag[1] = false, P0 có thể vào ngay đoạn nguy hiểm
-- **Trang 57**
-  - Sử dụng trên thực tế tương đối phức tạp
-  - Đòi hỏi tiến trình đang yêu cầu vào đoạn nguy hiểm phải nằm trong trạng thái chờ đợi tích cực
-  - Chờ đợi tích cực: tiến trình vẫn phải sử dụng CPU để kiểm tra xem có thể vào đoạn nguy hiểm?
 
 **Bài làm tự luận.**
 
@@ -1382,11 +1736,44 @@ Nếu cả hai muốn vào, giá trị cuối của turn chỉ cho một bên đ
 
 **Vì sao có tiến triển và chờ giới hạn?** Nếu chỉ i muốn vào, cờ của j bằng false nên i đi tiếp. Nếu cả hai cùng muốn vào, turn cho một bên tiến vào. Nếu j đã được vào trước i và tiếp tục muốn vào lần nữa, j phải gán turn = i trong giao thức vào. Trong khi i vẫn giơ cờ, j không thể vượt i lần thứ hai. Vì thế số lượt vượt bị chặn ở một, dưới giả thiết các tiến trình vẫn được thực thi và đoạn nguy hiểm sẽ kết thúc.
 
+**Điều kiện và hạn chế.** Chờ có giới hạn tính số lượt đối thủ đi vào khi tiến trình đã yêu cầu, không cam kết một số giây cố định nếu điều độ không cho tiến trình chạy. Mã Peterson cần bảo đảm thứ tự truy cập bộ nhớ. Triển khai đơn giản dùng được cho hai tiến trình nhưng tiêu tốn CPU khi chờ.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** Quản lý tiến trình, trang 54–57
+
+- **Trang 54**
+  - Giải pháp thuộc nhóm phần mềm
+  - Đề xuất ban đầu cho đồng bộ 2 tiến trình
+  - P0 và P1 thực hiện đồng thời với một tài nguyên chung và một đoạn nguy hiểm chung
+- **Trang 56**
+  - Điều kiện loại trừ tương hỗ
+  - P0 chỉ có thể bị P1 ngăn cản vào đoạn nguy hiểm nếu flag[1] = true và turn =1 luôn đúng
+  - P1 chưa sẵn sàng vào đoạn nguy hiểm =&gt; flag[1] = false, P0 có thể vào ngay đoạn nguy hiểm
+- **Trang 57**
+  - Sử dụng trên thực tế tương đối phức tạp
+  - Đòi hỏi tiến trình đang yêu cầu vào đoạn nguy hiểm phải nằm trong trạng thái chờ đợi tích cực
+  - Chờ đợi tích cực: tiến trình vẫn phải sử dụng CPU để kiểm tra xem có thể vào đoạn nguy hiểm?
+
+</details>
+
 ### Chương 3
 
 #### 3.7 · Tải động, liên kết động và thư viện dùng chung
 
 **Yêu cầu của đề.** Trình bày tải động, liên kết động và thư viện dùng chung, phân tích ưu điểm từng phương pháp.
+
+**Bài làm tự luận.**
+
+Tải động trì hoãn nạp thủ tục tới lần gọi đầu, giúp tiết kiệm RAM với mã hiếm dùng, nhưng tăng độ trễ lần gọi đầu. Liên kết động trì hoãn phân giải địa chỉ hàm thư viện tới lúc nạp chương trình hoặc khi gọi, giúp giảm kích thước file thực thi và cập nhật thư viện thuận tiện, nhưng cần tương thích ABI và có chi phí phân giải. Thư viện dùng chung có thể ánh xạ cùng trang mã chỉ đọc vào nhiều tiến trình, tiết kiệm RAM. Dữ liệu thay đổi thường có bản riêng theo tiến trình.
+
+Ba khái niệm giải quyết ba việc khác nhau: tải động quyết định lúc đưa mã vào bộ nhớ, liên kết động quyết định lúc gắn lời gọi với địa chỉ thư viện, thư viện dùng chung quyết định cách tái sử dụng cùng bản mã. Một thư viện có thể được liên kết động và chia sẻ trang mã giữa nhiều tiến trình.
+
+**Ví dụ.** Chương trình có chức năng in ít dùng, nên hoãn nạp mã in tới lúc gọi. Nếu chức năng dùng một thư viện, trình liên kết động phân giải địa chỉ hàm tại lúc nạp hoặc lần dùng đầu. Khi nhiều tiến trình dùng cùng thư viện, các trang mã chỉ đọc có thể chung khung vật lý, còn dữ liệu ghi giữ riêng.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 8–10](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=8)
 
@@ -1403,15 +1790,22 @@ Nếu cả hai muốn vào, giá trị cuối của turn chỉ cho một bên đ
   - Khi đoạn mã nhỏ được gọi, nó kiểm tra modul tương ứng đã có trong bộ nhớ chưa. Nếu chưa, thì tải phần còn lại và dùng.
   - Lần tiếp theo cần sử dụng, modul thư viện sẽ được chạy trực tiếp
 
-**Bài làm tự luận.**
-
-Tải động trì hoãn nạp thủ tục tới lần gọi đầu, giúp tiết kiệm RAM với mã hiếm dùng, nhưng tăng độ trễ lần gọi đầu. Liên kết động trì hoãn phân giải địa chỉ hàm thư viện tới lúc nạp chương trình hoặc khi gọi, giúp giảm kích thước file thực thi và cập nhật thư viện thuận tiện, nhưng cần tương thích ABI và có chi phí phân giải. Thư viện dùng chung có thể ánh xạ cùng trang mã chỉ đọc vào nhiều tiến trình, tiết kiệm RAM. Dữ liệu thay đổi thường có bản riêng theo tiến trình.
-
-Ba khái niệm giải quyết ba việc khác nhau: tải động quyết định lúc đưa mã vào bộ nhớ, liên kết động quyết định lúc gắn lời gọi với địa chỉ thư viện, thư viện dùng chung quyết định cách tái sử dụng cùng bản mã. Một thư viện có thể được liên kết động và chia sẻ trang mã giữa nhiều tiến trình.
+</details>
 
 #### 3.8 · Phân chương động
 
 **Yêu cầu của đề.** Trình bày phân chương động, đối chiếu với cố định, minh họa first fit, best fit, worst fit và nêu thông tin phải đổi khi di chuyển chương.
+
+**Bài làm tự luận.**
+
+Cấp một vùng liên tục vừa nhu cầu của tiến trình, tách hoặc gộp các lỗ trống. Linh hoạt hơn phân chương cố định, giảm dư thừa do kích thước phân chương đặt sẵn, nhưng có phân mảnh ngoài và quản lý lỗ phức tạp. Ví dụ lỗ 100, 500, 200, 300, 600 KB theo thứ tự, yêu cầu 212 KB. First fit chọn 500, best fit chọn 300, worst fit chọn 600. Nếu dồn bộ nhớ để di chuyển phân chương, cập nhật **base** sang vị trí mới, giữ **limit** nếu kích thước không đổi, và cập nhật metadata cấp phát.
+
+Best fit để dư 88 KB trong lỗ đã chọn, first fit để dư 288 KB và worst fit để dư 388 KB. Kết quả này chỉ minh họa một yêu cầu. Mức phân mảnh lâu dài còn phụ thuộc các lần cấp, giải phóng và gộp vùng sau đó.
+
+**Cách trình bày cấp phát.** Chọn lỗ theo chiến lược, đặt tiến trình ở một đầu và ghi nhận phần lỗ còn lại. Khi thu hồi, gộp lỗ kề. Khi dồn phân chương, lưu base mới vào thông tin ánh xạ để cùng địa chỉ logic sau đó đi tới vị trí vật lý mới. Phân chương cố định có thể dư ở trong chương; phân chương động dễ để lỗ nhỏ ở giữa.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 21–22, 26–27](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=21)
 
@@ -1432,15 +1826,22 @@ Ba khái niệm giải quyết ba việc khác nhau: tải động quyết đị
   - Thanh ghi giới hạn: chứa độ dài chương
   - Địa chỉ logic được so sánh với nội dung của thanh ghi giới hạn
 
-**Bài làm tự luận.**
-
-Cấp một vùng liên tục vừa nhu cầu của tiến trình, tách hoặc gộp các lỗ trống. Linh hoạt hơn phân chương cố định, giảm dư thừa do kích thước phân chương đặt sẵn, nhưng có phân mảnh ngoài và quản lý lỗ phức tạp. Ví dụ lỗ 100, 500, 200, 300, 600 KB theo thứ tự, yêu cầu 212 KB. First fit chọn 500, best fit chọn 300, worst fit chọn 600. Nếu dồn bộ nhớ để di chuyển phân chương, cập nhật **base** sang vị trí mới, giữ **limit** nếu kích thước không đổi, và cập nhật metadata cấp phát.
-
-Best fit để dư 88 KB trong lỗ đã chọn, first fit để dư 288 KB và worst fit để dư 388 KB. Kết quả này chỉ minh họa một yêu cầu. Mức phân mảnh lâu dài còn phụ thuộc các lần cấp, giải phóng và gộp vùng sau đó.
+</details>
 
 #### 3.9 · Phân đoạn và phân trang
 
 **Yêu cầu của đề.** Trình bày cấu trúc và ánh xạ của phân đoạn, so sánh ưu và nhược điểm với phân trang.
+
+**Bài làm tự luận.**
+
+Bảng đoạn giữ base, limit và quyền theo đoạn. Với (s,d), kiểm tra đoạn, giới hạn và quyền rồi lấy base[s] + d. Phân đoạn phản ánh đơn vị logic, nên dễ bảo vệ/chia sẻ theo mô-đun nhưng độ dài thay đổi gây phân mảnh ngoài. Phân trang chia khối bằng nhau, trang có thể ở các khung rải rác, tránh phân mảnh ngoài trong cấp phát theo khung nhưng có thể dư phần trang cuối và cần bảng trang.
+
+Ví dụ, chương trình có thể dùng một đoạn mã chỉ đọc chia sẻ với tiến trình khác và đoạn stack riêng có quyền ghi. Với phân trang, đơn vị ánh xạ có kích thước cố định nên việc tìm khung dễ hơn. Hai kỹ thuật cũng có thể kết hợp để lấy đơn vị bảo vệ theo đoạn và cấp RAM theo trang.
+
+**Ví dụ ánh xạ.** Với đoạn 1 có base 10.000, limit 600, địa chỉ (1,250) là 10.250 sau kiểm tra. Với (1,600), vượt giới hạn. Nếu dùng phân trang, phần cứng tra bảng theo số trang và giữ nguyên độ lệch trong trang. Phân đoạn thuận tiện cho quyền theo mô-đun; phân trang thuận tiện cho cấp phát khung.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 30–33, 42–45](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=30)
 
@@ -1475,15 +1876,22 @@ Best fit để dư 88 KB trong lỗ đã chọn, first fit để dư 288 KB và 
   - So sánh độ dịch o với chiều dài đoạn, nếu lớn hơn =&gt; địa chỉ sai
   - Địa chỉ vật lý mong muốn là tổng của địa chỉ vật lý bắt đầu đoạn và địa chỉ lệch
 
-**Bài làm tự luận.**
-
-Bảng đoạn giữ base, limit và quyền theo đoạn. Với (s,d), kiểm tra đoạn, giới hạn và quyền rồi lấy base[s] + d. Phân đoạn phản ánh đơn vị logic, nên dễ bảo vệ/chia sẻ theo mô-đun nhưng độ dài thay đổi gây phân mảnh ngoài. Phân trang chia khối bằng nhau, trang có thể ở các khung rải rác, tránh phân mảnh ngoài trong cấp phát theo khung nhưng có thể dư phần trang cuối và cần bảng trang.
-
-Ví dụ, chương trình có thể dùng một đoạn mã chỉ đọc chia sẻ với tiến trình khác và đoạn stack riêng có quyền ghi. Với phân trang, đơn vị ánh xạ có kích thước cố định nên việc tìm khung dễ hơn. Hai kỹ thuật cũng có thể kết hợp để lấy đơn vị bảo vệ theo đoạn và cấp RAM theo trang.
+</details>
 
 #### 3.10 · Nạp trang theo nhu cầu
 
 **Yêu cầu của đề.** Trình bày khái niệm, ví dụ và xử lý lỗi trang khi nạp theo nhu cầu, so sánh nạp trước và giải thích khả năng một lệnh lỗi nhiều lần.
+
+**Bài làm tự luận.**
+
+Chỉ nạp trang khi truy cập, ví dụ lần đầu gọi hàm ở trang chưa hiện diện. Phần cứng báo lỗi trang. HĐH kiểm tra địa chỉ/quyền, tìm nơi lưu trang, lấy khung hoặc chọn nạn nhân, đọc trang, cập nhật ánh xạ rồi chạy lại lệnh. Nạp trang hoàn toàn theo nhu cầu chỉ nạp khi có truy cập; nạp trước đưa thêm trang dự đoán vào RAM, có thể giảm lỗi nhưng tốn I/O nếu đoán sai. Một lệnh có thể lỗi nhiều lần vì mã lệnh, toán hạng hoặc đích ở các trang khác nhau. Mỗi lần chạy lại có thể chạm một trang chưa nạp khác, tùy kiến trúc và tính chất lệnh.
+
+Ví dụ, giải mã lệnh đã xong nhưng phần cứng phát hiện trang chứa toán hạng chưa có trong RAM. Sau khi hệ thống nạp trang ấy và chạy lại, lệnh có thể tiếp tục lỗi ở trang chứa vùng đích. Cơ chế khởi động lại phải duy trì đúng ngữ nghĩa của lệnh.
+
+**Trình tự xử lý.** Khi bit hiện diện báo vắng, CPU chuyển vào nhân. Nhân phân biệt truy cập hợp lệ với truy cập sai; nếu hợp lệ, lấy khung, ghi trang nạn nhân nếu bẩn, đọc trang cần, sửa bảng trang và khôi phục ngữ cảnh. Một lệnh có thể gặp lỗi lần lượt ở trang lệnh, trang nguồn và trang đích tùy kiến trúc.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 49–51](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=49)
 
@@ -1500,17 +1908,24 @@ Ví dụ, chương trình có thể dùng một đoạn mã chỉ đọc chia s�
   - Khi con trỏ lệnh được HDH chuyển tới lệnh đầu tiên của tiến trình để thực hiện, sự kiện thiếu trang sẽ sinh ra và trang tương ứng được nạp vào
   - Tiến trình sau đó thực hiện bình thường cho tới lần thiếu trang tiếp theo
 
-**Bài làm tự luận.**
-
-Chỉ nạp trang khi truy cập, ví dụ lần đầu gọi hàm ở trang chưa hiện diện. Phần cứng báo lỗi trang. HĐH kiểm tra địa chỉ/quyền, tìm nơi lưu trang, lấy khung hoặc chọn nạn nhân, đọc trang, cập nhật ánh xạ rồi chạy lại lệnh. Nạp trang hoàn toàn theo nhu cầu chỉ nạp khi có truy cập; nạp trước đưa thêm trang dự đoán vào RAM, có thể giảm lỗi nhưng tốn I/O nếu đoán sai. Một lệnh có thể lỗi nhiều lần vì mã lệnh, toán hạng hoặc đích ở các trang khác nhau. Mỗi lần chạy lại có thể chạm một trang chưa nạp khác, tùy kiến trúc và tính chất lệnh.
-
-Ví dụ, giải mã lệnh đã xong nhưng phần cứng phát hiện trang chứa toán hạng chưa có trong RAM. Sau khi hệ thống nạp trang ấy và chạy lại, lệnh có thể tiếp tục lỗi ở trang chứa vùng đích. Cơ chế khởi động lại phải duy trì đúng ngữ nghĩa của lệnh.
+</details>
 
 ### Chương 4
 
 #### 3.11 · Cây, đồ thị không chu trình và đường dẫn
 
 **Yêu cầu của đề.** Trình bày dạng cây, đồ thị không chu trình, lợi ích chia sẻ và hai loại đường dẫn.
+
+**Bài làm tự luận.**
+
+Cây có gốc, thư mục con và mỗi nút ngoài gốc có một cha. Đồ thị không chu trình cho phép nhiều nhánh trỏ tới cùng đối tượng, giúp chia sẻ dữ liệu mà không cần nhân bản. Cần tránh tạo chu trình, duyệt trùng và giải phóng đối tượng còn tham chiếu. Đường dẫn tuyệt đối bắt đầu ở gốc, ví dụ `/home/an/a.txt`. Đường dẫn tương đối tính từ thư mục hiện hành, ví dụ `../an/a.txt` khi đang ở `/home/binh`. Dấu `.` chỉ thư mục hiện hành, `..` chỉ thư mục cha.
+
+Ví dụ /an/doan và /binh/doan có thể dẫn đến cùng tài liệu. Khi sửa qua một đường dẫn, người kia thấy thay đổi ở cùng đối tượng. Nếu xóa một tên, hệ thống chỉ nên thu hồi dữ liệu khi cơ chế tham chiếu cho phép.
+
+**Ví dụ đường dẫn.** Từ thư mục hiện hành /home/binh, đường dẫn ../an/bai.txt đi lên /home rồi đi xuống an và mở bai.txt. Đường tuyệt đối /home/an/bai.txt cho cùng đối tượng dù thư mục hiện hành đổi. Trong đồ thị, hai tên có thể cùng ánh xạ một file, nên cần quản lý tham chiếu khi xóa.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 24–27](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=24)
 
@@ -1531,15 +1946,22 @@ Ví dụ, giải mã lệnh đã xong nhưng phần cứng phát hiện trang ch
   - Đường dẫn từ gốc của cây thư mục, đi qua các thư mục trung gian, dẫn tới file
   - Tính từ thư mục hiện thời
 
-**Bài làm tự luận.**
-
-Cây có gốc, thư mục con và mỗi nút ngoài gốc có một cha. Đồ thị không chu trình cho phép nhiều nhánh trỏ tới cùng đối tượng, giúp chia sẻ dữ liệu mà không cần nhân bản. Cần tránh tạo chu trình, duyệt trùng và giải phóng đối tượng còn tham chiếu. Đường dẫn tuyệt đối bắt đầu ở gốc, ví dụ `/home/an/a.txt`. Đường dẫn tương đối tính từ thư mục hiện hành, ví dụ `../an/a.txt` khi đang ở `/home/binh`. Dấu `.` chỉ thư mục hiện hành, `..` chỉ thư mục cha.
-
-Ví dụ /an/doan và /binh/doan có thể dẫn đến cùng tài liệu. Khi sửa qua một đường dẫn, người kia thấy thay đổi ở cùng đối tượng. Nếu xóa một tên, hệ thống chỉ nên thu hồi dữ liệu khi cơ chế tham chiếu cho phép.
+</details>
 
 #### 3.12 · Danh sách kết nối và khối chỉ mục/I-node
 
 **Yêu cầu của đề.** Trình bày danh sách kết nối và khối chỉ mục, có ví dụ và so sánh.
+
+**Bài làm tự luận.**
+
+Cả hai cho phép file chiếm khối rải rác. Danh sách lưu con trỏ kế tiếp trong từng khối, ví dụ 7 → 12 → 4 → hết. Truy cập khối thứ ba phải lần từ đầu. Kiểu chỉ mục giữ mảng riêng [7,12,4], nên lấy khối thứ ba bằng tra chỉ mục. Nhiều thiết kế inode dùng con trỏ trực tiếp và con trỏ gián tiếp nhiều mức. Danh sách ít metadata tập trung nhưng tìm ngẫu nhiên chậm. Kiểu chỉ mục tăng chi phí metadata và có thể phải đọc khối chỉ mục, đổi lại truy cập trực tiếp tốt hơn.
+
+Với khối logic được đánh số từ 0, muốn đọc khối logic 2, danh sách phải đọc thông tin chỉ tới 12 rồi tới 4. Chỉ mục lấy địa chỉ 4 từ mục số 2. Nếu chỉ mục chưa ở RAM, lần đọc chỉ mục vẫn là một chi phí cần tính.
+
+**Bảng đối chiếu.** Danh sách dùng địa chỉ khối đầu và mỗi khối chỉ ra khối sau. Kiểu chỉ mục dùng một cấu trúc riêng lưu địa chỉ theo vị trí logic. Có thể truy cập tuần tự bằng cả hai. Khi truy cập ngẫu nhiên, chỉ mục lấy địa chỉ theo thứ tự trực tiếp hoặc qua vài mức, còn danh sách phải lần từ đầu nếu chưa có vị trí đã lưu.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 43–46, 51, 53, 55](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=43)
 
@@ -1568,15 +1990,22 @@ Ví dụ /an/doan và /binh/doan có thể dẫn đến cùng tài liệu. Khi s
   - Các khối thuộc 1 file không cần nằm liên tiếp nhau
   - Tốc độ truy cập file chậm
 
-**Bài làm tự luận.**
-
-Cả hai cho phép file chiếm khối rải rác. Danh sách lưu con trỏ kế tiếp trong từng khối, ví dụ 7 → 12 → 4 → hết. Truy cập khối thứ ba phải lần từ đầu. Kiểu chỉ mục giữ mảng riêng [7,12,4], nên lấy khối thứ ba bằng tra chỉ mục. Nhiều thiết kế inode dùng con trỏ trực tiếp và con trỏ gián tiếp nhiều mức. Danh sách ít metadata tập trung nhưng tìm ngẫu nhiên chậm. Kiểu chỉ mục tăng chi phí metadata và có thể phải đọc khối chỉ mục, đổi lại truy cập trực tiếp tốt hơn.
-
-Với khối logic được đánh số từ 0, muốn đọc khối logic 2, danh sách phải đọc thông tin chỉ tới 12 rồi tới 4. Chỉ mục lấy địa chỉ 4 từ mục số 2. Nếu chỉ mục chưa ở RAM, lần đọc chỉ mục vẫn là một chi phí cần tính.
+</details>
 
 #### 3.13 · Tính toàn vẹn hệ thống file
 
 **Yêu cầu của đề.** Trình bày vì sao phải bảo đảm tính toàn vẹn hệ thống file và các phương pháp bảo đảm.
+
+**Bài làm tự luận.**
+
+Ghi file có thể cập nhật đồng thời tên, bảng cấp phát và danh sách trống. Mất điện có thể làm một khối bị thất lạc hoặc vừa trống vừa được cấp. Công cụ kiểm tra quét metadata và đối chiếu quyền sở hữu từng khối. Trong mô hình mỗi khối dữ liệu chỉ có một chủ, tổng số lần xuất hiện trong danh sách trống và trong file phải là 1. Giao tác và nhật ký gom thay đổi liên quan, cho phép chạy lại cập nhật đã cam kết hoặc hoàn tác cập nhật dở tùy thiết kế. Sao lưu hỗ trợ khôi phục khi dữ liệu bị mất hoặc hỏng.
+
+Ví dụ, khi thêm khối vào file, hệ thống phải bỏ khối khỏi danh sách trống và thêm nó vào metadata file. Nếu chỉ thao tác đầu thành công rồi máy tắt, khối có thể bị đánh dấu đã cấp mà không thuộc file nào. Nhật ký và công cụ kiểm tra giúp xử lý các sai lệch kiểu này.
+
+**Đọc kết quả kiểm tra.** Một khối hợp lệ có hai số đếm: số lần có mặt trong danh sách trống và số lần được file tham chiếu. Tổng 0 gợi ý khối bị thất lạc. Có mặt ở cả hai gợi ý cấp phát mâu thuẫn. Nhật ký giảm nguy cơ bỏ dở một chuỗi cập nhật; sao lưu hữu ích khi metadata nhất quán nhưng nội dung vẫn mất.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 69–73](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=69)
 
@@ -1597,15 +2026,22 @@ Với khối logic được đánh số từ 0, muốn đọc khối logic 2, da
   - Mỗi khi thực hiện giao tác, hệ thống kiểm tra xem giao tác có được thực hiện trọn vẹn không.
   - Nếu giao tác không được thực hiện trọn vẹn, HDH sử dụng thông tin từ log để khôi phục hệ thống file về trạng thái không lỗi trước khi thực hiện giao tác
 
-**Bài làm tự luận.**
-
-Ghi file có thể cập nhật đồng thời tên, bảng cấp phát và danh sách trống. Mất điện có thể làm một khối bị thất lạc hoặc vừa trống vừa được cấp. Công cụ kiểm tra quét metadata và đối chiếu quyền sở hữu từng khối. Trong mô hình mỗi khối dữ liệu chỉ có một chủ, tổng số lần xuất hiện trong danh sách trống và trong file phải là 1. Giao tác và nhật ký gom thay đổi liên quan, cho phép chạy lại cập nhật đã cam kết hoặc hoàn tác cập nhật dở tùy thiết kế. Sao lưu hỗ trợ khôi phục khi dữ liệu bị mất hoặc hỏng.
-
-Ví dụ, khi thêm khối vào file, hệ thống phải bỏ khối khỏi danh sách trống và thêm nó vào metadata file. Nếu chỉ thao tác đầu thành công rồi máy tắt, khối có thể bị đánh dấu đã cấp mà không thuộc file nào. Nhật ký và công cụ kiểm tra giúp xử lý các sai lệch kiểu này.
+</details>
 
 #### 3.14 · Danh sách kết nối trong khối và trên bảng chỉ số
 
 **Yêu cầu của đề.** Trình bày danh sách kết nối và danh sách kết nối trên bảng chỉ số, có ví dụ và so sánh.
+
+**Bài làm tự luận.**
+
+Cùng cấp phát rải rác, theo dõi thứ tự bằng chuỗi và cần điểm bắt đầu. Với 7 → 12 → 4, kiểu thứ nhất ghi liên kết trong khối 7, 12, 4. FAT ghi `FAT[7]=12; FAT[12]=4; FAT[4]=EOC`, còn khoản mục file chứa cluster đầu 7. Bảng chung dễ lần trong RAM và không chiếm phần dữ liệu của các khối file, nhưng bảng lớn chiếm RAM. Cả hai vẫn phải lần chuỗi để tìm khối logic bất kỳ nếu thiếu chỉ mục phụ.
+
+Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi tra FAT[12] để ra 4. Nếu bảng ở RAM, hai lần tra không cần đọc nội dung khối 7 và 12 trên đĩa. Cách này giảm thao tác I/O so với đặt liên kết trong các khối dữ liệu.
+
+**Kết luận theo yêu cầu so sánh.** Hai cách giống nhau ở chuỗi và khả năng dùng khối rời, khác nhau ở nơi đặt liên kết. Danh sách trong khối phải đọc nội dung các khối để lần tiếp. Bảng FAT cho phép đọc liên kết qua bảng chung, đổi lại cần lưu và duy trì bảng có kích thước theo số cluster.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Hệ thống file, trang 43–46, 48–49](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=43)
 
@@ -1626,11 +2062,7 @@ Ví dụ, khi thêm khối vào file, hệ thống phải bỏ khối khỏi dan
   - Con trỏ tới khối tiếp theo của file được chứa trong ô tương ứng của bảng
   - Mỗi đĩa logic có 1 bảng chỉ số được lưu ở vị trí xác định
 
-**Bài làm tự luận.**
-
-Cùng cấp phát rải rác, theo dõi thứ tự bằng chuỗi và cần điểm bắt đầu. Với 7 → 12 → 4, kiểu thứ nhất ghi liên kết trong khối 7, 12, 4. FAT ghi `FAT[7]=12; FAT[12]=4; FAT[4]=EOC`, còn khoản mục file chứa cluster đầu 7. Bảng chung dễ lần trong RAM và không chiếm phần dữ liệu của các khối file, nhưng bảng lớn chiếm RAM. Cả hai vẫn phải lần chuỗi để tìm khối logic bất kỳ nếu thiếu chỉ mục phụ.
-
-Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi tra FAT[12] để ra 4. Nếu bảng ở RAM, hai lần tra không cần đọc nội dung khối 7 và 12 trên đĩa. Cách này giảm thao tác I/O so với đặt liên kết trong các khối dữ liệu.
+</details>
 
 ## Loại 4 điểm
 
@@ -1639,6 +2071,40 @@ Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi
 #### 4.1 · Tiêu chí, FCFS, ưu tiên và bài tính
 
 **Yêu cầu của đề.** a) Nêu tiêu chí điều độ. b) Trình bày FCFS và điều độ ưu tiên. c) Vẽ và tính chờ trung bình cho RR q = 1 và ưu tiên không phân phối lại.
+
+**Bài làm tự luận.**
+
+**Bảng dữ kiện để trình bày bài làm.**
+
+| Tiến trình | Đến | CPU burst | Ưu tiên |
+|---|---:|---:|---:|
+| P1 | 0 | 8 | 3 |
+| P2 | 0 | 2 | 1 |
+| P3 | 0 | 1 | 2 |
+| P4 | 0 | 4 | 1 |
+
+Ở RR, khi P1 chạy xong lát đầu nó còn 7 đơn vị và về cuối hàng sau P4. P3 chạy một lát là hoàn thành. Đến mốc 11, ba tiến trình kia đều xong nên bốn lượt cuối liên tiếp thuộc P1. Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1, nên dùng thứ tự đến đã cho. Cả hai lịch dài 15 đơn vị, bằng tổng burst vì CPU chưa từng rỗi.
+
+**a.** Mức sử dụng CPU và thông lượng cần cao. Turnaround `C−A`, thời gian đợi và thời gian phản hồi cần thấp. Xét thêm tính dự đoán được của các thời gian trên và tính công bằng giữa các tiến trình cùng độ ưu tiên.
+
+**b.** FCFS chạy theo thứ tự đến và không thu hồi CPU. Điều độ ưu tiên chọn tiến trình có độ ưu tiên cao nhất trong hàng sẵn sàng. Phiên bản không phân phối lại giữ tiến trình hiện tại tới khi xong burst hoặc bị chặn. Phiên bản có phân phối lại có thể thu hồi CPU khi tiến trình ưu tiên cao hơn đến. Aging có thể giảm đói.
+
+**c.** P1–P4 cùng đến 0. Burst = (8, 2, 1, 4), ưu tiên = (3, 1, 2, 1), số nhỏ ưu tiên cao. Hai tiến trình ưu tiên 1 chạy theo thứ tự P2 trước P4.
+
+- **RR q = 1.** `0 P1 1 P2 2 P3 3 P4 4 P1 5 P2 6 P4 7 P1 8 P4 9 P1 10 P4 11 P1 15`. Đoạn P1 từ 11–15 gộp các lát liên tiếp vì chỉ còn P1.
+- **Ưu tiên không phân phối lại.** `0 P2 2 P4 6 P3 7 P1 15`.
+
+| Thuật toán | C theo thứ tự P1–P4 | W theo thứ tự P1–P4 | W trung bình |
+|---|---|---|---:|
+| RR | 15, 6, 3, 11 | 7, 4, 2, 7 | **5** |
+| Ưu tiên | 15, 2, 7, 6 | 7, 0, 6, 2 | **3,75** |
+
+**Trình bày phép tính.** Với RR, sau bốn lượt đầu hàng đợi còn P1, P2 và P4 vì P3 đã xong ở t = 3. P2 chạy lượt thứ hai ở 5–6 và kết thúc. P4 chạy lượt cuối ở 10–11. Sau đó P1 dùng tiếp CPU đến t = 15. Vì mọi tiến trình đến ở t = 0, trừ độ dài chạy CPU khỏi thời điểm kết thúc, được `((15−8) + (6−2) + (3−1) + (11−4))/4 = 20/4 = 5`.
+
+Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P2 trước theo thứ tự đề. P4 chạy tiếp, rồi P3 mức 2 và P1 mức 3. Thời gian chờ trung bình là `((15−8) + (2−2) + (7−1) + (6−4))/4 = 15/4 = 3,75`.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 34–37, 38, 45
 
@@ -1663,46 +2129,24 @@ Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi
   - Tiến trình có mức ưu tiên cao hơn sẽ được cấp CPU trước
   - Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS
 
-**Bài làm tự luận.**
-
-**a.** Mức sử dụng CPU và thông lượng cần cao. Turnaround `C−A`, thời gian đợi và thời gian phản hồi cần thấp. Xét thêm tính dự đoán được của các thời gian trên và tính công bằng giữa các tiến trình cùng độ ưu tiên.
-
-**b.** FCFS chạy theo thứ tự đến và không thu hồi CPU. Điều độ ưu tiên chọn tiến trình có độ ưu tiên cao nhất trong hàng sẵn sàng. Phiên bản không phân phối lại giữ tiến trình hiện tại tới khi xong burst hoặc bị chặn. Phiên bản có phân phối lại có thể thu hồi CPU khi tiến trình ưu tiên cao hơn đến. Aging có thể giảm đói.
-
-**c.** P1–P4 cùng đến 0. Burst = (8, 2, 1, 4), ưu tiên = (3, 1, 2, 1), số nhỏ ưu tiên cao. Hai tiến trình ưu tiên 1 chạy theo thứ tự P2 trước P4.
-
-- **RR q = 1.** `0 P1 1 P2 2 P3 3 P4 4 P1 5 P2 6 P4 7 P1 8 P4 9 P1 10 P4 11 P1 15`. Đoạn P1 từ 11–15 gộp các lát liên tiếp vì chỉ còn P1.
-- **Ưu tiên không phân phối lại.** `0 P2 2 P4 6 P3 7 P1 15`.
-
-| Thuật toán | C theo thứ tự P1–P4 | W theo thứ tự P1–P4 | W trung bình |
-|---|---|---|---:|
-| RR | 15, 6, 3, 11 | 7, 4, 2, 7 | **5** |
-| Ưu tiên | 15, 2, 7, 6 | 7, 0, 6, 2 | **3,75** |
-
-**Trình bày phép tính.** Với RR, sau bốn lượt đầu hàng đợi còn P1, P2 và P4 vì P3 đã xong ở t = 3. P2 chạy lượt thứ hai ở 5–6 và kết thúc. P4 chạy lượt cuối ở 10–11. Sau đó P1 dùng tiếp CPU đến t = 15. Vì mọi tiến trình đến ở t = 0, trừ độ dài chạy CPU khỏi thời điểm kết thúc, được `((15−8) + (6−2) + (3−1) + (11−4))/4 = 20/4 = 5`.
-
-Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P2 trước theo thứ tự đề. P4 chạy tiếp, rồi P3 mức 2 và P1 mức 3. Thời gian chờ trung bình là `((15−8) + (2−2) + (7−1) + (6−4))/4 = 15/4 = 3,75`.
+</details>
 
 #### 4.2 · SJF, SRTF và bài tính
 
 **Yêu cầu của đề.** a) Trình bày SJF và SRTF. b) So sánh điều độ ưu tiên có và không phân phối lại. c) Vẽ và tính chờ trung bình cho SJF và SRTF.
 
-**Ý trích từ slide.** Quản lý tiến trình, trang 41, 43, 45
-
-- **Trang 41**
-  - Chọn trong hàng đợi tiến trình có chu kỳ sử dụng CPU tiếp theo ngắn nhất để phân phối CPU
-  - Nếu có nhiều tiến trình với chu kỳ CPU tiếp theo bằng nhau, chọn tiến trình đứng trước
-  - Thời gian chờ đợi trung bình nhỏ hơn nhiều so với FCFS
-- **Trang 43**
-  - SPF có thêm cơ chế phân phối lại (SRTF)
-  - Khi 1 tiến trình mới xuất hiện trong hàng đợi, HDH so sánh thời gian còn lại của tiến trình đang chạy với thời gian còn lại của tiến trình mới xuất hiện
-  - Nếu tiến trình mới xuất hiện có thời gian còn lại ngắn hơn, HDH thu hồi CPU của tiến trình đang chạy, phân phối cho tiến trình mới
-- **Trang 45**
-  - Mỗi tiến trình có 1 mức ưu tiên
-  - Tiến trình có mức ưu tiên cao hơn sẽ được cấp CPU trước
-  - Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS
-
 **Bài làm tự luận.**
+
+**Bảng dữ kiện để trình bày bài làm.**
+
+| Tiến trình | Đến | CPU burst |
+|---|---:|---:|
+| P1 | 0 | 8 |
+| P2 | 2 | 4 |
+| P3 | 3 | 2 |
+| P4 | 4 | 5 |
+
+Ở SRTF, khi P3 hoàn thành lúc 5, các thời gian còn lại của P1, P2 và P4 lần lượt là 6, 3, 5 nên chọn P2. Lúc 8, chọn P4 trước P1 vì 5 < 6. Mọi khoảng P1 nằm trong hàng sẵn sàng cộng lại được 11, khớp phép tính bằng thời điểm hoàn thành.
 
 **a.** SJF không phân phối lại chọn burst ngắn nhất trong số tiến trình đã đến, rồi để chạy hết burst. SRTF là dạng có phân phối lại, luôn chọn tiến trình có thời gian còn lại ngắn nhất.
 
@@ -1722,30 +2166,29 @@ Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P
 
 Với SRTF, lúc 2, P1 còn 6 còn P2 cần 4 nên chuyển sang P2. Lúc 3, P2 còn 3 còn P3 cần 2 nên chuyển sang P3. Lúc 4, P3 chỉ còn 1 nên tiếp tục dù P4 đến. Lúc 5, P2 còn 3 và được chạy đến 8, sau đó P4 chạy đến 13 rồi đến lượt P1. Trung bình là `((19−0−8) + (8−2−4) + (5−3−2) + (13−4−5))/4 = 17/4 = 4,25`.
 
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** Quản lý tiến trình, trang 41, 43, 45
+
+- **Trang 41**
+  - Chọn trong hàng đợi tiến trình có chu kỳ sử dụng CPU tiếp theo ngắn nhất để phân phối CPU
+  - Nếu có nhiều tiến trình với chu kỳ CPU tiếp theo bằng nhau, chọn tiến trình đứng trước
+  - Thời gian chờ đợi trung bình nhỏ hơn nhiều so với FCFS
+- **Trang 43**
+  - SPF có thêm cơ chế phân phối lại (SRTF)
+  - Khi 1 tiến trình mới xuất hiện trong hàng đợi, HDH so sánh thời gian còn lại của tiến trình đang chạy với thời gian còn lại của tiến trình mới xuất hiện
+  - Nếu tiến trình mới xuất hiện có thời gian còn lại ngắn hơn, HDH thu hồi CPU của tiến trình đang chạy, phân phối cho tiến trình mới
+- **Trang 45**
+  - Mỗi tiến trình có 1 mức ưu tiên
+  - Tiến trình có mức ưu tiên cao hơn sẽ được cấp CPU trước
+  - Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS
+
+</details>
+
 #### 4.3 · Giải pháp phần cứng và triết gia với Test-and-Set
 
 **Yêu cầu của đề.** a) Trình bày cấm ngắt và lệnh máy đặc biệt. b) Giải triết gia bằng Test_and_Set. c) Phân tích bế tắc và đói.
-
-**Ý trích từ slide.** Quản lý tiến trình, trang 58–62, 97
-
-- **Trang 58**
-  - Tiến trình đang có CPU: thực hiện cho đến khi tiến trình đó gọi dịch vụ hệ điều hành hoặc bị ngắt
-  - =&gt; cấm không để xẩy ra ngắt trong thời gian tiến trình đang ở trong đoạn nguy hiểm để truy cập tài nguyên
-  - Đảm bảo tiến trình được thực hiện trọn vẹn đoạn nguy hiểm và không bị tiến trình khác chen vào
-- **Trang 59**
-  - Phần cứng được thiết kế có một số lệnh máy đặc biệt
-  - 2 thao tác kiểm tra và thay đổi giá trị cho một biến, hoặc các thao tác so sánh và hoán đổi giá trị hai biến, được thực hiện trong cùng một lệnh máy
-  - =&gt; Đảm bảo được thực hiện cùng nhau mà không bị xen vào giữa – thao tác nguyên tử (atomic)
-- **Trang 60**
-  - Logic của lệnh Test_and_Set: Bool Test_and_Set(bool & val)
-- **Trang 62**
-  - Việc sử dụng tương đối đơn giản và trực quan
-  - Có thể dùng để đồng bộ nhiều tiến trình
-  - Có thể sử dụng cho trường hợp đa xử lý với nhiều CPU nhưng có bộ nhớ chung
-- **Trang 97**
-  - Đặt hai thao tác lấy đũa của mỗi triết gia vào đoạn nguy hiểm để đảm bảo triết gia lấy được hai đũa cùng một lúc
-  - Quy ước bất đối xứng về thứ tự lấy đũa: ví dụ người có số thứ tự chẵn lấy đũa trái trước đũa phải, người có số thứ tự lẻ lấy đũa phải trước đũa trái
-  - Sử dụng thêm một cờ hiệu table có giá trị khởi tạo bằng 4
 
 **Bài làm tự luận.**
 
@@ -1768,28 +2211,37 @@ mỗi triết gia:
 
 **Lập luận về đoạn nguy hiểm.** Đoạn từ lấy đũa đến trả đũa nằm trong cùng vùng khóa. Test-and-Set cho tối đa một người nhận giá trị cũ false, nên hai người không thể cùng lấy đũa. Vì một khóa bảo vệ cả vùng, không có trạng thái A giữ đũa trái và chờ đũa phải trong lúc B đang giữ đũa phải. Tuy vậy, một người có thể liên tục thua khi tranh khóa, nên thiếu bảo đảm chờ hữu hạn.
 
+**Ý nghĩa của khóa chung.** Phải dùng cùng một khóa cho cả năm triết gia, và phần lấy đũa, ăn, trả đũa nằm trong phạm vi giữ khóa. Một người đứng chờ không được giữ đũa. Nếu tách thành khóa riêng từng đũa và ai cũng lấy đũa trái trước, có thể tạo vòng chờ gồm cả năm người. Khóa chung phá tình huống đó nhưng cho tối đa một người ăn mỗi lần.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** Quản lý tiến trình, trang 58–62, 97
+
+- **Trang 58**
+  - Tiến trình đang có CPU: thực hiện cho đến khi tiến trình đó gọi dịch vụ hệ điều hành hoặc bị ngắt
+  - =&gt; cấm không để xẩy ra ngắt trong thời gian tiến trình đang ở trong đoạn nguy hiểm để truy cập tài nguyên
+  - Đảm bảo tiến trình được thực hiện trọn vẹn đoạn nguy hiểm và không bị tiến trình khác chen vào
+- **Trang 59**
+  - Phần cứng được thiết kế có một số lệnh máy đặc biệt
+  - 2 thao tác kiểm tra và thay đổi giá trị cho một biến, hoặc các thao tác so sánh và hoán đổi giá trị hai biến, được thực hiện trong cùng một lệnh máy
+  - =&gt; Đảm bảo được thực hiện cùng nhau mà không bị xen vào giữa – thao tác nguyên tử (atomic)
+- **Trang 60**
+  - Logic của lệnh Test_and_Set: Bool Test_and_Set(bool & val)
+- **Trang 62**
+  - Việc sử dụng tương đối đơn giản và trực quan
+  - Có thể dùng để đồng bộ nhiều tiến trình
+  - Có thể sử dụng cho trường hợp đa xử lý với nhiều CPU nhưng có bộ nhớ chung
+- **Trang 97**
+  - Đặt hai thao tác lấy đũa của mỗi triết gia vào đoạn nguy hiểm để đảm bảo triết gia lấy được hai đũa cùng một lúc
+  - Quy ước bất đối xứng về thứ tự lấy đũa: ví dụ người có số thứ tự chẵn lấy đũa trái trước đũa phải, người có số thứ tự lẻ lấy đũa phải trước đũa trái
+  - Sử dụng thêm một cờ hiệu table có giá trị khởi tạo bằng 4
+
+</details>
+
 #### 4.4 · Semaphore và bộ đệm hữu hạn
 
 **Yêu cầu của đề.** a) Trình bày loại trừ tương hỗ bằng semaphore. b) Giải sản xuất–tiêu dùng với đệm hữu hạn.
-
-**Ý trích từ slide.** Quản lý tiến trình, trang 63–66, 70–72
-
-- **Trang 63**
-  - Cờ hiệu S là 1biến nguyên được khởi tạo bằng khả năng phục vụ đồng thời của tài nguyên
-  - Giá trị của S chỉ có thể thay đổi nhờ gọi 2 thao tác là Wait và Signal
-  - Nếu giá trị của S&lt;0 thì tiến trình gọi wait(S) sẽ bị phong tỏa
-- **Trang 64**
-  - Wait và Signal là những thao tác nguyên tử
-  - Nếu tiến trình thực hiện thao tác wait, giá trị cờ hiệu âm thì thay vì chờ đợi tích cực nó sẽ bị phong tỏa ( bởi thao tác block) và thêm vào hàng đợi của cờ hiệu
-  - Khi có 1 tiến trình thực hiện thao tác signal thì 1 trong các tiến trình bị khóa sẽ được chuyển sang trạng thái sẵn sàng nhờ thao tác đánh thức (wakeup) chứa trong signal
-- **Trang 66**
-  - Cờ hiệu được tiến trình sử dụng để gửi tín hiệu trước khi vào và sau khi ra khỏi đoạn nguy hiểm
-  - Khi tiến trình cần truy cập tài nguyên, thực hiện thao tác Wait của cờ hiệu tương ứng
-  - Tài nguyên được sử dụng hết khả năng
-- **Trang 70**
-  - Người sản xuất: tạo ra sản phẩm, xếp nó vào 1 chỗ gọi là bộ đệm, mỗi lần 1 sản phẩm
-  - Người tiêu dùng: lấy sản phẩm từ bộ đệm, mỗi lần 1 sản phẩm, để sử dụng
-  - Dung lượng bộ đệm hạn chế, chứa tối đa N sản phẩm
 
 **Bài làm tự luận.**
 
@@ -1821,24 +2273,35 @@ consumer:
 
 **Kiểm tra tính đúng.** Ban đầu đệm rỗng nên người tiêu dùng chờ ở full. Khi người sản xuất ghi xong, nó báo full để cho phép lấy một mục. Mỗi lần lấy xong báo empty để trả lại một chỗ trống. Nếu người sản xuất giữ mutex rồi mới chờ empty trong lúc đệm đầy, người tiêu dùng không lấy được mutex để làm trống đệm. Thứ tự trong lời giải tránh tình huống đó.
 
+**Phân biệt vai trò ba semaphore.** mutex bảo vệ bộ đệm và các chỉ số, empty theo dõi chỗ có thể ghi, full theo dõi mục có thể lấy. Với N = 2, sau hai lần sản xuất mà chưa tiêu dùng, không còn giấy phép empty. Lần sản xuất thứ ba chờ. Khi bên tiêu dùng lấy một mục và signal(empty), bên sản xuất mới có thể tiếp tục.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** Quản lý tiến trình, trang 63–66, 70–72
+
+- **Trang 63**
+  - Cờ hiệu S là 1biến nguyên được khởi tạo bằng khả năng phục vụ đồng thời của tài nguyên
+  - Giá trị của S chỉ có thể thay đổi nhờ gọi 2 thao tác là Wait và Signal
+  - Nếu giá trị của S&lt;0 thì tiến trình gọi wait(S) sẽ bị phong tỏa
+- **Trang 64**
+  - Wait và Signal là những thao tác nguyên tử
+  - Nếu tiến trình thực hiện thao tác wait, giá trị cờ hiệu âm thì thay vì chờ đợi tích cực nó sẽ bị phong tỏa ( bởi thao tác block) và thêm vào hàng đợi của cờ hiệu
+  - Khi có 1 tiến trình thực hiện thao tác signal thì 1 trong các tiến trình bị khóa sẽ được chuyển sang trạng thái sẵn sàng nhờ thao tác đánh thức (wakeup) chứa trong signal
+- **Trang 66**
+  - Cờ hiệu được tiến trình sử dụng để gửi tín hiệu trước khi vào và sau khi ra khỏi đoạn nguy hiểm
+  - Khi tiến trình cần truy cập tài nguyên, thực hiện thao tác Wait của cờ hiệu tương ứng
+  - Tài nguyên được sử dụng hết khả năng
+- **Trang 70**
+  - Người sản xuất: tạo ra sản phẩm, xếp nó vào 1 chỗ gọi là bộ đệm, mỗi lần 1 sản phẩm
+  - Người tiêu dùng: lấy sản phẩm từ bộ đệm, mỗi lần 1 sản phẩm, để sử dụng
+  - Dung lượng bộ đệm hạn chế, chứa tối đa N sản phẩm
+
+</details>
+
 #### 4.5 · Monitor và bộ đệm hữu hạn
 
 **Yêu cầu của đề.** a) Trình bày monitor và loại trừ tương hỗ. b) Dùng monitor giải sản xuất–tiêu dùng với đệm hữu hạn.
-
-**Ý trích từ slide.** Quản lý tiến trình, trang 73–78
-
-- **Trang 73**
-  - Được định nghĩa dưới dạng một kiểu dữ liệu trừu tượng của ngôn ngữ lập trình bậc cao
-  - Tiến trình/dòng chỉ có thể truy cập dữ liệu của monitor thông qua các hàm hoặc phương thức của monitor
-  - Chỉ một tiến trình được thực hiện trong monitor
-- **Trang 74**
-  - Tiến trình đang thực hiện trong monitor và bị dừng lại để đợi sự kiện =&gt; trả lại monitor để tiến trình khác dùng
-  - Tiến trình chờ đợi sẽ được khôi phục lại từ điểm dừng sau khi điều kiện đang chờ đợi được thỏa mãn
-  - =&gt; Sử dụng các biến điều kiện
-- **Trang 75**
-  - Tiến trình đang ở trong monitor và gọi cwait bị phong tỏa cho tới khi điều kiện x xẩy ra
-  - Tiến trình bị xếp vào hàng đợi của biến điều kiện x
-  - Monitor được giải phóng và một tiến trình khác sẽ được vào
 
 **Bài làm tự luận.**
 
@@ -1871,11 +2334,60 @@ monitor Buffer:
 
 **Kiểm tra tính đúng.** Nếu đệm đầy, put chờ ở notFull và nhả khóa monitor, cho get chạy. Nếu đệm rỗng, get chờ ở notEmpty và nhả khóa cho put. Khi được đánh thức, luồng lấy lại khóa và kiểm tra lại count. Chỉ thủ tục đang giữ khóa mới sửa count hoặc hai chỉ số, vì vậy mỗi lần thêm hoặc lấy đều cập nhật đệm nhất quán.
 
+**Ví dụ luồng thức dậy.** Khi đệm rỗng, get vào monitor, thấy count = 0 và wait(notEmpty). Nó nhả khóa cho put. Put thêm mục, tăng count rồi signal(notEmpty). Sau khi lấy lại khóa, get kiểm tra count và lấy mục nếu còn. Dùng while vì một consumer khác có thể lấy mục trước khi luồng vừa được đánh thức chạy tiếp.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** Quản lý tiến trình, trang 73–78
+
+- **Trang 73**
+  - Được định nghĩa dưới dạng một kiểu dữ liệu trừu tượng của ngôn ngữ lập trình bậc cao
+  - Tiến trình/dòng chỉ có thể truy cập dữ liệu của monitor thông qua các hàm hoặc phương thức của monitor
+  - Chỉ một tiến trình được thực hiện trong monitor
+- **Trang 74**
+  - Tiến trình đang thực hiện trong monitor và bị dừng lại để đợi sự kiện =&gt; trả lại monitor để tiến trình khác dùng
+  - Tiến trình chờ đợi sẽ được khôi phục lại từ điểm dừng sau khi điều kiện đang chờ đợi được thỏa mãn
+  - =&gt; Sử dụng các biến điều kiện
+- **Trang 75**
+  - Tiến trình đang ở trong monitor và gọi cwait bị phong tỏa cho tới khi điều kiện x xẩy ra
+  - Tiến trình bị xếp vào hàng đợi của biến điều kiện x
+  - Monitor được giải phóng và một tiến trình khác sẽ được vào
+
+</details>
+
 ### Chương 3
 
 #### 4.6 · Phân trang và đổi địa chỉ
 
 **Yêu cầu của đề.** a) Trình bày phân trang. b) Giải thích ánh xạ. c) Tính số bit địa chỉ logic và đổi 1.000, 2.500, 5.000.
+
+**Bài làm tự luận.**
+
+**a.** Chia không gian logic thành trang và RAM thành các khung bằng kích thước trang. Bảng trang ánh xạ từng trang tới khung, nên các trang của tiến trình không cần nằm liền nhau trong RAM.
+
+**b.** Với địa chỉ logic A và kích thước trang S, `p = A div S`, `d = A mod S`. Tra bảng trang để lấy f nếu mục hợp lệ và hiện diện. Địa chỉ vật lý bằng `f × S + d`.
+
+**c.** Có 4 trang nên số trang dùng 2 bit. Kích thước 2.048 = 2¹¹ byte nên offset dùng 11 bit. Địa chỉ logic dùng **13 bit**. Nếu hỏi thêm địa chỉ vật lý, 32 khung dùng 5 bit, tổng **16 bit**.
+
+| A | Trang p | Offset d | Khung | Kết quả |
+|---:|---:|---:|---:|---|
+| 1.000 | 0 | 1.000 | 3 | **7.144** |
+| 2.500 | 1 | 452 | 0 | **452** |
+| 5.000 | 2 | 904 | ô trống | **Lỗi trang nếu trang hợp lệ nhưng chưa hiện diện**. Chưa tính được địa chỉ vật lý. Nếu mục đánh dấu địa chỉ không hợp lệ thì báo lỗi truy cập. |
+
+**Thay số.** Địa chỉ 1.000 = 0 × 2.048 + 1.000. Tra trang 0 được khung 3, nên kết quả là 3 × 2.048 + 1.000 = **7.144**. Địa chỉ 2.500 = 1 × 2.048 + 452, trang 1 ở khung 0 nên kết quả là 0 × 2.048 + 452 = **452**. Địa chỉ 5.000 = 2 × 2.048 + 904. Bảng không cung cấp khung cho trang 2. Nếu đó là trang hợp lệ đang vắng, hệ thống phải xử lý lỗi trang trước khi ánh xạ tiếp.
+
+**Bố trí bit và khung.** Địa chỉ logic gồm hai bit số trang và 11 bit độ lệch. Địa chỉ vật lý thay hai bit số trang bằng năm bit số khung và giữ nguyên 11 bit độ lệch.
+
+| Trang | 0 | 1 | 2 | 3 |
+|---|---:|---:|---|---:|
+| Khung theo đề | 3 | 0 | ô trống | 5 |
+
+Khung 0 là một khung hợp lệ, vì vậy địa chỉ 2.500 vẫn dịch được thành 452. Ô trống của trang 2 khác với giá trị khung 0.
+
+<details>
+<summary>Đối chiếu slide</summary>
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 30–35](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=30)
 
@@ -1902,52 +2414,11 @@ monitor Buffer:
   - Dựa vào bảng trang, tìm được số thứ tự khung vật lý (k)
   - Địa chỉ vật lý bắt đầu của khung là k*2n
 
-**Bài làm tự luận.**
-
-**a.** Chia không gian logic thành trang và RAM thành các khung bằng kích thước trang. Bảng trang ánh xạ từng trang tới khung, nên các trang của tiến trình không cần nằm liền nhau trong RAM.
-
-**b.** Với địa chỉ logic A và kích thước trang S, `p = A div S`, `d = A mod S`. Tra bảng trang để lấy f nếu mục hợp lệ và hiện diện. Địa chỉ vật lý bằng `f × S + d`.
-
-**c.** Có 4 trang nên số trang dùng 2 bit. Kích thước 2.048 = 2¹¹ byte nên offset dùng 11 bit. Địa chỉ logic dùng **13 bit**. Nếu hỏi thêm địa chỉ vật lý, 32 khung dùng 5 bit, tổng **16 bit**.
-
-| A | Trang p | Offset d | Khung | Kết quả |
-|---:|---:|---:|---:|---|
-| 1.000 | 0 | 1.000 | 3 | **7.144** |
-| 2.500 | 1 | 452 | 0 | **452** |
-| 5.000 | 2 | 904 | ô trống | **Lỗi trang nếu trang hợp lệ nhưng chưa hiện diện**. Chưa tính được địa chỉ vật lý. Nếu mục đánh dấu địa chỉ không hợp lệ thì báo lỗi truy cập. |
-
-**Thay số.** Địa chỉ 1.000 = 0 × 2.048 + 1.000. Tra trang 0 được khung 3, nên kết quả là 3 × 2.048 + 1.000 = **7.144**. Địa chỉ 2.500 = 1 × 2.048 + 452, trang 1 ở khung 0 nên kết quả là 0 × 2.048 + 452 = **452**. Địa chỉ 5.000 = 2 × 2.048 + 904. Bảng không cung cấp khung cho trang 2. Nếu đó là trang hợp lệ đang vắng, hệ thống phải xử lý lỗi trang trước khi ánh xạ tiếp.
+</details>
 
 #### 4.7 · LRU và đồng hồ
 
 **Yêu cầu của đề.** a) Trình bày LRU. b) Trình bày đồng hồ. c) Xác định thứ tự nạp và thay trang bằng cả hai thuật toán.
-
-**Ý trích từ slide.** [Quản lý bộ nhớ, trang 57–61, 63](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=57)
-
-- **Trang 57**
-  - Trang bị đổi là trang mà thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất
-  - Theo nguyên tắc cục bộ về thời gian, đó chính là trang ít có khả năng sử dụng tới nhất trong tương lai
-  - Thực tế LRU cho kết quả tốt gần như phương pháp đổi trang tối ưu
-- **Trang 58**
-  - Xác định được trang có lần truy cập cuối diễn ra cách thời điểm hiện tại lâu nhất?
-  - Mỗi khoản mục của bảng phân trang sẽ có thêm một trường chứa thời gian truy cập trang lần cuối - Là thời gian logic
-  - CPU cũng được thêm một bộ đếm thời gian lôgic này
-- **Trang 59**
-  - Ngăn xếp đặc biệt được sử dụng để chứa các số trang
-  - Mỗi khi một trang nhớ được truy cập, số trang sẽ được chuyển lên đỉnh ngăn xếp
-  - Đỉnh ngăn xếp sẽ chứa trang được truy cập gần đây nhất
-- **Trang 60**
-  - Cải tiến FIFO nhằm tránh thay những trang mặc dù đã được nạp vào lâu nhưng vẫn có khả năng sử dụng
-  - Mỗi trang được gắn thêm 1 bit sử dụng U
-  - Khi trang được truy cập đọc/ ghi: U = 1
-- **Trang 61**
-  - Khi có nhu cầu đổi trang, HDH kiểm tra trang đang bị trỏ tới
-  - Nếu U=0: trang sẽ bị đổi ngay
-  - Nếu U=1: đặt U=0 và trỏ sang trang tiếp theo, lặp lại quá trình
-- **Trang 63**
-  - Thời gian trang được tải vào, thể hiện qua vị trí trang trong danh sách giống như FIFO
-  - Gần đây trang có được sử dụng hay không, thể hiện qua bit U
-  - Việc kiểm tra thêm bit U tương tự việc cho trang thêm khả năng được giữ trong bộ nhớ
 
 **Bài làm tự luận.**
 
@@ -1982,28 +2453,43 @@ monitor Buffer:
 
 **Minh họa quyết định thay trang.** Ngay trước lần nạp 6, thứ tự cũ đến mới theo LRU là 2, 5, 3, 4, 1, nên loại 2. Đồng hồ lúc đó trỏ khung 1 và cả năm bit sử dụng U đều bằng 1. Nó quét một vòng để xóa bit rồi quay lại khung 1, thay trang 1 bằng 6. Sau lần nạp 9, khung 5 vẫn giữ trang 5 trong đồng hồ. LRU đã loại 5 ở lần nạp 7, nên khi tham chiếu 5 lần cuối phải nạp lại.
 
+**Cách đọc bảng.** Mỗi hàng thể hiện trạng thái sau một tham chiếu. Năm lần nạp ban đầu đều tính là lỗi trang dù chưa có trang bị loại. Nếu trạng thái là Hit thì số lỗi không đổi. Vì thế LRU có 5 lần nạp vào khung trống cộng 5 lần thay, còn đồng hồ có 5 lần nạp vào khung trống cộng 4 lần thay.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** [Quản lý bộ nhớ, trang 57–61, 63](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=57)
+
+- **Trang 57**
+  - Trang bị đổi là trang mà thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất
+  - Theo nguyên tắc cục bộ về thời gian, đó chính là trang ít có khả năng sử dụng tới nhất trong tương lai
+  - Thực tế LRU cho kết quả tốt gần như phương pháp đổi trang tối ưu
+- **Trang 58**
+  - Xác định được trang có lần truy cập cuối diễn ra cách thời điểm hiện tại lâu nhất?
+  - Mỗi khoản mục của bảng phân trang sẽ có thêm một trường chứa thời gian truy cập trang lần cuối - Là thời gian logic
+  - CPU cũng được thêm một bộ đếm thời gian lôgic này
+- **Trang 59**
+  - Ngăn xếp đặc biệt được sử dụng để chứa các số trang
+  - Mỗi khi một trang nhớ được truy cập, số trang sẽ được chuyển lên đỉnh ngăn xếp
+  - Đỉnh ngăn xếp sẽ chứa trang được truy cập gần đây nhất
+- **Trang 60**
+  - Cải tiến FIFO nhằm tránh thay những trang mặc dù đã được nạp vào lâu nhưng vẫn có khả năng sử dụng
+  - Mỗi trang được gắn thêm 1 bit sử dụng U
+  - Khi trang được truy cập đọc/ ghi: U = 1
+- **Trang 61**
+  - Khi có nhu cầu đổi trang, HDH kiểm tra trang đang bị trỏ tới
+  - Nếu U=0: trang sẽ bị đổi ngay
+  - Nếu U=1: đặt U=0 và trỏ sang trang tiếp theo, lặp lại quá trình
+- **Trang 63**
+  - Thời gian trang được tải vào, thể hiện qua vị trí trang trong danh sách giống như FIFO
+  - Gần đây trang có được sử dụng hay không, thể hiện qua bit U
+  - Việc kiểm tra thêm bit U tương tự việc cho trang thêm khả năng được giữ trong bộ nhớ
+
+</details>
+
 #### 4.8 · Buddy
 
 **Yêu cầu của đề.** a) Trình bày Buddy. b) So sánh ưu, nhược, điểm giống và khác với phân chương cố định và động. c) Cấp bộ nhớ 1 MB cho A, B, C, D theo thứ tự.
-
-**Ý trích từ slide.** [Quản lý bộ nhớ, trang 21–25](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=21)
-
-- **Trang 21**
-  - Kích thước, số lượng và vị trí chương đều có thể thay đổi
-  - Khi có yêu cầu, HDH cấp cho tiến trình 1 chương có kích thước đúng bằng tiến trình đó đang cần.
-  - Khi tiến trình kết thúc sẽ tạo vùng trống trong MEM
-- **Trang 22**
-  - Tránh phân mảnh trong
-  - Gây phân mảnh ngoài: dồn những vùng trống nhỏ thành lớn (nén)
-  - Sử dụng các chiến lược cấp chương
-- **Trang 23**
-  - Các chương và khối trống có kích thước là lũy thừa của 2 k (L≤k≤H): 2L: kích thước nhỏ nhất của chương; 2H : kích thước MEM
-  - Đầu tiên, toàn bộ không gian nhớ là 2H , yêu cầu cấp vùng nhớ S
-  - 2H-1 &lt;S≤ 2H : cấp cả 2H
-- **Trang 24**
-  - Sau một thời gian xuất hiện các khối trống có kích thước 2k
-  - Tạo danh sách móc nối các vùng có cùng kích thước
-  - Nếu có 2 khối trống cùng kích thước và kề nhau thì ghép lại thành 1
 
 **Bài làm tự luận.**
 
@@ -2040,34 +2526,37 @@ Còn trống [192,256) và [768,1024), tổng **320 KB**. Tổng phân mảnh tr
    └─ [768,1024)     trống
 ```
 
+**Vì sao chọn khối cho D?** D cần 40 KB nên khối nhỏ nhất hợp lệ là 64 KB. Danh sách trống lúc đó có khối 128 KB ở [128,256) và khối 256 KB ở [768,1024). Chọn khối nhỏ hơn rồi tách đôi. Phần dư của D trong khối cấp là 64 − 40 = 24 KB. Khối [192,256) là buddy của D, có thể gộp nếu D được giải phóng.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** [Quản lý bộ nhớ, trang 21–25](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=21)
+
+- **Trang 21**
+  - Kích thước, số lượng và vị trí chương đều có thể thay đổi
+  - Khi có yêu cầu, HDH cấp cho tiến trình 1 chương có kích thước đúng bằng tiến trình đó đang cần.
+  - Khi tiến trình kết thúc sẽ tạo vùng trống trong MEM
+- **Trang 22**
+  - Tránh phân mảnh trong
+  - Gây phân mảnh ngoài: dồn những vùng trống nhỏ thành lớn (nén)
+  - Sử dụng các chiến lược cấp chương
+- **Trang 23**
+  - Các chương và khối trống có kích thước là lũy thừa của 2 k (L≤k≤H): 2L: kích thước nhỏ nhất của chương; 2H : kích thước MEM
+  - Đầu tiên, toàn bộ không gian nhớ là 2H , yêu cầu cấp vùng nhớ S
+  - 2H-1 &lt;S≤ 2H : cấp cả 2H
+- **Trang 24**
+  - Sau một thời gian xuất hiện các khối trống có kích thước 2k
+  - Tạo danh sách móc nối các vùng có cùng kích thước
+  - Nếu có 2 khối trống cùng kích thước và kề nhau thì ghép lại thành 1
+
+</details>
+
 ### Chương 4
 
 #### 4.9 · Cấp phát liên tiếp và bảng FAT
 
 **Yêu cầu của đề.** a) Trình bày cấp phát liên tiếp và trường hợp nên dùng. b) Mô tả bằng lời cách đọc FAT từ USB. c) Viết C/C++ liệt kê cluster trống và chuỗi cluster của file.
-
-**Ý trích từ slide.** [Hệ thống file, trang 39–41, 81–87](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=39)
-
-- **Trang 39**
-  - Mỗi file được cấp phát 1 khoảng không gian gồm các khối liên tiếp trên đĩa
-  - Vị trí file trên đĩa được xác định bởi vị trí khối đầu tiên và độ dài (số khối) mà file đó chiếm
-  - Khi có yêu cầu cấp phát, HDH sẽ chọn 1 vùng trống có số lượng khối đủ cấp cho file đó
-- **Trang 41**
-  - Ưu điểm:    1. Cấp phát các khối liên tiếp (tt)
-  - Cho phép truy cập trực tiếp và tuần tự
-  - Đơn giản, tốc độ cao do tiết kiệm thời gian di chuyển đầu từ khi đọc các khối của file
-- **Trang 81**
-  - Đơn vị tổ chức trong hệ thống file FAT là khối logic.
-  - Đơn vị cấp phát không gian trên đĩa (khối logic) là các cluster. Mà mỗi cluster chứa một số lượng sector bằng lũy thừa của 2.
-- **Trang 82**
-  - FAT: bảng chỉ số quản lý cấp phát khối cho file. Do thông tin vùng này rất quan trọng nên HDH thường duy trì hai bảng FAT, trong đó một bảng là bản sao của bảng kia. Số lượng FAT có thể thay đổi và được ghi ở Boot sector.
-  - Thư mục gốc ROOT: vùng này chứa các thư mục gốc, tức là thư mục trên cùng của đĩa. Kích thước vùng này bằng số lượng tối đa khoản mục trong thư mục gốc và được ghi trong boot sector. FAT32 không dùng vùng này mà lưu trữ thư mục gốc như các file trong thư mục thông thường.
-- **Trang 86**
-  - Các khối thuộc cùng 1 file được liên kết thành 1 danh sách
-  - Con trỏ được chứa trong ô tương ứng của bảng FAT
-- **Trang 87**
-  - Cluster đầu tiên của vùng dữ liệu được đánh STT là 2
-  - 2 ô đầu tiên của bảng FAT không dùng để quản lý cluster
 
 **Bài làm tự luận.**
 
@@ -2160,25 +2649,39 @@ bool readFatEntry(const void* fat, std::size_t bytes, std::uint32_t cluster,
 
 Thay mỗi lần đọc ô trực tiếp bằng `readFatEntry`. Với FAT12, FAT16, FAT32, mốc EOC lần lượt là `0xFF8`, `0xFFF8`, `0x0FFFFFF8`. Giới hạn trên của số cluster dữ liệu phải lấy từ volume và không được đi vào khoảng mã dành riêng tương ứng. Ô trống có giá trị 0 ở cả ba loại.
 
-#### 4.10 · FAT, ROOT và đọc khoản mục FAT16
+**Ví dụ vị trí FAT trên USB.** Nếu volume bắt đầu tại sector 2.048 và BPB ghi 1 sector dự phòng, FAT đầu bắt đầu ở sector 2.049 của toàn đĩa. Nếu một bảng FAT dài 9 sector, đọc 9 sector từ vị trí đó. Khi đầu vào là ảnh riêng của volume, cùng bảng đó bắt đầu ở sector tương đối 1. Hai cách chỉ khác gốc của phép tính.
 
-**Yêu cầu của đề.** a) Trình bày cấp phát theo danh sách trên bảng chỉ số. b) Mô tả bằng lời cách đọc ROOT FAT16 từ USB. c) Viết C/C++ in tên, độ dài file và tìm cluster đầu theo tên.
+<details>
+<summary>Đối chiếu slide</summary>
 
-**Ý trích từ slide.** [Hệ thống file, trang 48–49, 81–83, 88–89](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=48)
+**Ý trích từ slide.** [Hệ thống file, trang 39–41, 81–87](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=39)
 
-- **Trang 48**
-  - Bảng chỉ số: mỗi ô của bảng ứng với 1 khối của đĩa
-  - Con trỏ tới khối tiếp theo của file được chứa trong ô tương ứng của bảng
-  - Mỗi đĩa logic có 1 bảng chỉ số được lưu ở vị trí xác định
+- **Trang 39**
+  - Mỗi file được cấp phát 1 khoảng không gian gồm các khối liên tiếp trên đĩa
+  - Vị trí file trên đĩa được xác định bởi vị trí khối đầu tiên và độ dài (số khối) mà file đó chiếm
+  - Khi có yêu cầu cấp phát, HDH sẽ chọn 1 vùng trống có số lượng khối đủ cấp cho file đó
+- **Trang 41**
+  - Ưu điểm:    1. Cấp phát các khối liên tiếp (tt)
+  - Cho phép truy cập trực tiếp và tuần tự
+  - Đơn giản, tốc độ cao do tiết kiệm thời gian di chuyển đầu từ khi đọc các khối của file
 - **Trang 81**
   - Đơn vị tổ chức trong hệ thống file FAT là khối logic.
   - Đơn vị cấp phát không gian trên đĩa (khối logic) là các cluster. Mà mỗi cluster chứa một số lượng sector bằng lũy thừa của 2.
 - **Trang 82**
   - FAT: bảng chỉ số quản lý cấp phát khối cho file. Do thông tin vùng này rất quan trọng nên HDH thường duy trì hai bảng FAT, trong đó một bảng là bản sao của bảng kia. Số lượng FAT có thể thay đổi và được ghi ở Boot sector.
   - Thư mục gốc ROOT: vùng này chứa các thư mục gốc, tức là thư mục trên cùng của đĩa. Kích thước vùng này bằng số lượng tối đa khoản mục trong thư mục gốc và được ghi trong boot sector. FAT32 không dùng vùng này mà lưu trữ thư mục gốc như các file trong thư mục thông thường.
-- **Trang 88**
-  - Mỗi thư mục được lưu trong bảng thư mục, thực chất là 1 file đặc biệt chứa các khoản mục của thư mục
-  - Mỗi khoản mục chứa thông tin về một file hoặc thư mục con của thư mục đang xét
+- **Trang 86**
+  - Các khối thuộc cùng 1 file được liên kết thành 1 danh sách
+  - Con trỏ được chứa trong ô tương ứng của bảng FAT
+- **Trang 87**
+  - Cluster đầu tiên của vùng dữ liệu được đánh STT là 2
+  - 2 ô đầu tiên của bảng FAT không dùng để quản lý cluster
+
+</details>
+
+#### 4.10 · FAT, ROOT và đọc khoản mục FAT16
+
+**Yêu cầu của đề.** a) Trình bày cấp phát theo danh sách trên bảng chỉ số. b) Mô tả bằng lời cách đọc ROOT FAT16 từ USB. c) Viết C/C++ in tên, độ dài file và tìm cluster đầu theo tên.
 
 **Bài làm tự luận.**
 
@@ -2236,4 +2739,27 @@ void listRootFat16(const void* root, std::size_t bytes,
 Byte đầu 0x00 đánh dấu hết mục đang dùng. Byte 0xE5 đánh dấu mục xóa. Mặt nạ 0x18 bỏ nhãn volume và thư mục. Kích thước file lấy tại byte 28–31, cluster đầu FAT16 tại byte 26–27.
 
 **Ví dụ đọc ROOT.** Với R = 1, F = 2, S = 9, B = 512, E = 224, ROOT bắt đầu ở sector 1 + 2 × 9 = **19**. Kích thước là 224 × 32 = 7.168 byte, tức **14 sector**, nên đọc các sector 19–32. Nếu một khoản mục hợp lệ mang tên REPORT.TXT, cluster đầu là 5 và độ dài là 1.500 byte, chương trình in tên và 1.500 byte khi liệt kê. Khi tìm REPORT.TXT, nó in thêm cluster đầu 5.
+
+**Giải thích trình tự xử lý từng mục.** Trước tiên kiểm tra dấu hết và mục đã xóa để tránh đọc tên rác. Sau đó kiểm tra thuộc tính để lọc danh sách file thông thường. Đọc tên và phần mở rộng trước khi so khớp, lấy độ dài file ở offset 28, còn offset 26 dùng riêng cho cluster đầu. Tìm một file theo tên và liệt kê tất cả file là hai yêu cầu, nên hàm tiếp tục duyệt ngay cả sau khi tìm thấy tên.
+
+<details>
+<summary>Đối chiếu slide</summary>
+
+**Ý trích từ slide.** [Hệ thống file, trang 48–49, 81–83, 88–89](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=48)
+
+- **Trang 48**
+  - Bảng chỉ số: mỗi ô của bảng ứng với 1 khối của đĩa
+  - Con trỏ tới khối tiếp theo của file được chứa trong ô tương ứng của bảng
+  - Mỗi đĩa logic có 1 bảng chỉ số được lưu ở vị trí xác định
+- **Trang 81**
+  - Đơn vị tổ chức trong hệ thống file FAT là khối logic.
+  - Đơn vị cấp phát không gian trên đĩa (khối logic) là các cluster. Mà mỗi cluster chứa một số lượng sector bằng lũy thừa của 2.
+- **Trang 82**
+  - FAT: bảng chỉ số quản lý cấp phát khối cho file. Do thông tin vùng này rất quan trọng nên HDH thường duy trì hai bảng FAT, trong đó một bảng là bản sao của bảng kia. Số lượng FAT có thể thay đổi và được ghi ở Boot sector.
+  - Thư mục gốc ROOT: vùng này chứa các thư mục gốc, tức là thư mục trên cùng của đĩa. Kích thước vùng này bằng số lượng tối đa khoản mục trong thư mục gốc và được ghi trong boot sector. FAT32 không dùng vùng này mà lưu trữ thư mục gốc như các file trong thư mục thông thường.
+- **Trang 88**
+  - Mỗi thư mục được lưu trong bảng thư mục, thực chất là 1 file đặc biệt chứa các khoản mục của thư mục
+  - Mỗi khoản mục chứa thông tin về một file hoặc thư mục con của thư mục đang xét
+
+</details>
 
