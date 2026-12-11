@@ -2068,7 +2068,7 @@ Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi
 
 #### 4.1 · Tiêu chí, FCFS, ưu tiên và bài tính
 
-**Yêu cầu của đề.** a) Nêu tiêu chí điều độ. b) Trình bày FCFS và điều độ ưu tiên. c) Vẽ và tính chờ trung bình cho RR q = 1 và ưu tiên không phân phối lại.
+**Yêu cầu của đề.** a) Nêu tiêu chí điều độ. b) Trình bày FCFS và điều độ ưu tiên. c) Vẽ và tính chờ trung bình cho RR q = 1 hoặc q = 2 và ưu tiên không phân phối lại.
 
 **Bài làm tự luận.**
 
@@ -2100,6 +2100,23 @@ Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi
 **Trình bày phép tính.** Với RR, sau bốn lượt đầu hàng đợi còn P1, P2 và P4 vì P3 đã xong ở t = 3. P2 chạy lượt thứ hai ở 5–6 và kết thúc. P4 chạy lượt cuối ở 10–11. Sau đó P1 dùng tiếp CPU đến t = 15. Vì mọi tiến trình đến ở t = 0, trừ độ dài chạy CPU khỏi thời điểm kết thúc, được `((15−8) + (6−2) + (3−1) + (11−4))/4 = 20/4 = 5`.
 
 Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P2 trước theo thứ tự đề. P4 chạy tiếp, rồi P3 mức 2 và P1 mức 3. Thời gian chờ trung bình là `((15−8) + (2−2) + (7−1) + (6−4))/4 = 15/4 = 3,75`.
+
+**Câu 4.1c · Round Robin với lượng tử q = 2**
+
+```text
+0 ─ P1 ─ 2 ─ P2 ─ 4 ─ P3 ─ 5 ─ P4 ─ 7 ─ P1 ─ 9 ─ P4 ─ 11 ─ P1 ─ 13 ─ P1 ─ 15
+```
+
+P3 chỉ cần 1 đơn vị, nên kết thúc lúc 5 và P4 chạy ngay. Từ mốc 11 chỉ còn P1, chạy hai lượt liên tiếp đến 15.
+
+| Tiến trình | Hoàn thành | Chờ = Hoàn thành − Burst |
+|---|---:|---:|
+| P1 | 15 | 15 − 8 = 7 |
+| P2 | 4 | 4 − 2 = 2 |
+| P3 | 5 | 5 − 1 = 4 |
+| P4 | 11 | 11 − 4 = 7 |
+
+Thời gian chờ trung bình là **(7 + 2 + 4 + 7)/4 = 5 đơn vị thời gian**.
 
 <details>
 <summary>Đối chiếu slide</summary>
