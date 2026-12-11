@@ -649,41 +649,21 @@ Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH th�
 
 #### 2.1 · Các thành phần cơ bản của HĐH
 
-**Yêu cầu của đề.** Nêu ngắn gọn các thành phần cơ bản của HĐH.
+**Yêu cầu của đề.** Trình bày ngắn gọn các thành phần cơ bản của hệ điều hành.
 
 **Bài làm tự luận.**
 
-Quản lý tiến trình (tạo, lập lịch, kết thúc), bộ nhớ (cấp, thu hồi, ánh xạ), file và thư mục (lưu, tìm, bảo vệ), I/O và lưu trữ (điều khiển thiết bị), hỗ trợ mạng (giao thức và truyền thông), bảo vệ và giao diện người dùng (kiểm soát truy cập, CLI/GUI và tiện ích).
+Hệ điều hành gồm các thành phần sau:
 
-Khi người dùng mở một chương trình, các thành phần phối hợp: hệ thống file tìm mã, bộ nhớ cấp không gian, quản lý tiến trình tạo và lập lịch, còn trình điều khiển phụ trách yêu cầu I/O. Bảo vệ kiểm soát việc chương trình truy cập tài nguyên.
+1. **Quản lý tiến trình.** Tạo và kết thúc tiến trình, tạm treo và khôi phục khi cần. Thành phần này còn lập lịch cấp CPU, cung cấp cơ chế đồng bộ và liên lạc giữa các tiến trình, đồng thời xử lý bế tắc.
+2. **Quản lý bộ nhớ.** Theo dõi những vùng nhớ đang dùng và còn trống, cấp phát và thu hồi bộ nhớ cho tiến trình. HĐH cũng quản lý bộ nhớ ảo và ánh xạ địa chỉ ảo sang địa chỉ vật lý.
+3. **Quản lý hệ thống vào/ra.** Điều khiển thiết bị thông qua trình điều khiển và tổ chức trao đổi dữ liệu giữa tiến trình với thiết bị, chẳng hạn đọc dữ liệu từ đĩa hoặc gửi tài liệu tới máy in.
+4. **Quản lý file và thư mục.** Tạo, xóa file và thư mục, thực hiện đọc và ghi file, đồng thời xác định các khối trên bộ nhớ ngoài dùng để lưu chúng.
+5. **Hỗ trợ mạng và xử lý phân tán.** Quản lý thiết bị mạng, hỗ trợ các giao thức và điều phối truyền thông. Trong hệ thống phân tán, thành phần này còn có thể hỗ trợ cân bằng tải.
+6. **Giao diện với người dùng.** Tiếp nhận yêu cầu của người dùng và chuyển thành thao tác hệ thống. Ví dụ, trình thông dịch lệnh Bash đọc lệnh người dùng nhập và yêu cầu hệ thống thực hiện lệnh.
+7. **Các chương trình tiện ích và ứng dụng.** Cung cấp công cụ để người dùng thực hiện các công việc thông thường trên máy, chẳng hạn quản lý file hoặc kiểm tra đĩa.
 
-**Ví dụ phối hợp.** Khi người dùng mở trình duyệt, hệ thống file định vị mã thực thi, quản lý bộ nhớ chuẩn bị không gian địa chỉ, quản lý tiến trình khởi tạo và lập lịch, còn bộ phận bảo vệ kiểm tra tài nguyên mà tiến trình có quyền truy cập.
-
-<details>
-<summary>Đối chiếu slide</summary>
-
-**Ý trích từ slide.** [Giới thiệu chung, trang 34–38](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
-
-- **Trang 34**
-  - Một chương trình đang trong quá trình thực hiện được gọi là tiến trình. Chương trình
-- **Trang 35**
-  - Tạo và xoá tiến trình (bao gồm cả tiến trình người dùng và tiến trình hệ thống)
-  - Tạm treo và khôi phục các tiến trình bị treo
-  - Đồng bộ hoá các tiến trình (lập lịch cho các tiến trình
-- **Trang 36**
-  - Quản lý, cung cấp và giải phóng
-  - Cung cấp và giải phóng bộ nhớ theo yêu cầu của các tiến trình
-  - Quản lý không gian nhớ đã được cấp và không gian còn trống
-- **Trang 37**
-  - Quản lý thông qua các chương trình điều khiển
-  - Đơn giản hoá và tăng hiệu quả quá trình trao đổi thông tin giữa các tiến trình với thiết bị vào ra
-  - Tạo, xóa file và thư mục
-- **Trang 38**
-  - Hỗ trợ mạng và xử lý phân tán
-  - Quản lý thiết bị mạng
-  - Hỗ trợ các giao thức truyền thông
-
-</details>
+[Đối chiếu slide Giới thiệu chung, trang 34–39](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
 
 #### 2.2 · Nhân và chế độ thực thi
 
