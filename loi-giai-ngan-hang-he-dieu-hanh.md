@@ -251,15 +251,14 @@ PC và thanh ghi cho phép tiếp tục đúng chỗ sau chuyển ngữ cảnh. 
 
 - **Trang 34**
   - Số lượng tiến trình thực hiện xong trong 1 đơn vị thời gian
-  - Đo tính hiệu quả của hệ thống
-  - Cố gắng để CPU càng ít phải nghỉ càng tốt
-  - Từ lúc có yêu cầu tạo tiến trình đến khi kết thúc
-  - Tổng thời gian tiến trình nằm trong trạng thái sẵn sàng và chờ cấp CPU
+  - Hiệu suất sử dụng CPU
+  - Thời gian từ lúc có yêu cầu tạo tiến trình đến khi kết thúc 
+  - Thời gian chờ đợi: tổng thời gian tiến trình nằm trong trạng thái sẵn sàng chờ cấp CPU
   - Ảnh hưởng trực tiếp của thuật toán điều độ tiến trình
 - **Trang 35**
-  - Đây là tiêu chí hướng tới người dùng và thường được sử dụng trong hệ thống tương tác trực tiếp.
-  - Vòng đời, thời gian chờ đợi, thời gian đáp ứng phải ổn định, không phụ thuộc vào tải của hệ thống
-  - Các tiến trình cùng độ ưu tiên phải được đối xử như nhau
+  - Thời gian đáp ứng: Đây là tiêu chí hướng tới người dùng và thường được sử dụng trong hệ thống tương tác trực tiếp.
+  - Tính dự đoán được: Vòng đời, thời gian chờ đợi, thời gian đáp ứng phải ổn định, không phụ thuộc vào tải của hệ thống
+  - Tính công bằng: Các tiến trình cùng độ ưu tiên phải được đối xử như nhau
 
 **Bài làm tự luận.**
 
