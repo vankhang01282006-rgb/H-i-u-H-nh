@@ -12,6 +12,8 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
 
 #### 1.1 · Giao diện lập trình của HĐH
 
+**Yêu cầu của đề.** Trình bày giao diện lập trình của hệ điều hành.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 22](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=22)
 
 - **Trang 22**
@@ -27,6 +29,8 @@ Chương trình yêu cầu dịch vụ của HĐH qua lời gọi hệ thống. 
 Ví dụ, khi gọi hàm đọc tệp, chương trình truyền định danh tệp, địa chỉ bộ đệm và số byte cần đọc. Nhân kiểm tra định danh và quyền rồi trả số byte đọc được. Giao diện này cho phép chương trình dùng thiết bị và tệp qua dịch vụ thống nhất.
 
 #### 1.2 · Xử lý theo mẻ
+
+**Yêu cầu của đề.** Trình bày xử lý theo mẻ và ưu điểm. Hệ thống xử lý theo mẻ có cần HĐH không?
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 25](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=25)
 
@@ -44,6 +48,8 @@ Gom các công việc thành mẻ và chạy lần lượt. Khi một công vi�
 Ví dụ, gom một loạt bài tính có cùng yêu cầu thiết bị thành một mẻ. Người vận hành nộp cả mẻ một lần. Sau mỗi bài, monitor nhận lại quyền điều khiển và chạy bài tiếp, nên máy bớt chờ thao tác của người vận hành.
 
 #### 1.3 · Đa chương trình
+
+**Yêu cầu của đề.** Định nghĩa đa chương trình, giải thích lý do sử dụng và nêu yêu cầu phần cứng.
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 27–29](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=27)
 
@@ -68,6 +74,8 @@ Chẳng hạn khi A phát yêu cầu đọc đĩa, hệ thống cho B chạy. Kh
 
 #### 1.4 · Các thành phần của hệ thống máy tính
 
+**Yêu cầu của đề.** Trình bày các thành phần của hệ thống máy tính và vai trò của HĐH.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 9–10](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=9)
 
 - **Trang 9**
@@ -85,6 +93,8 @@ Phần cứng cung cấp CPU, RAM, đĩa và thiết bị. HĐH quản lý, phâ
 Ví dụ khi lưu bài, người dùng thao tác trong trình soạn thảo. Ứng dụng gửi yêu cầu ghi cho HĐH. HĐH kiểm tra quyền, cấp vùng lưu trữ và điều khiển thiết bị để thực hiện yêu cầu.
 
 #### 1.5 · Chia sẻ thời gian
+
+**Yêu cầu của đề.** Trình bày HĐH chia sẻ thời gian.
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 31](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=31)
 
@@ -105,6 +115,8 @@ Nếu A, B và C đều sẵn sàng, hệ thống có thể cho A chạy một l
 
 #### 1.6 · Tiến trình và chương trình
 
+**Yêu cầu của đề.** Định nghĩa tiến trình, phân biệt với chương trình và kể tên ít nhất bốn thao tác quản lý.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 4, 10
 
 - **Trang 4**
@@ -118,11 +130,13 @@ Nếu A, B và C đều sẵn sàng, hệ thống có thể cho A chạy một l
 
 **Bài làm tự luận.**
 
-Chương trình là tập lệnh và dữ liệu tĩnh. Tiến trình là một thể hiện đang thực thi, có PID, trạng thái, bộ đếm lệnh, thanh ghi, bộ nhớ và tài nguyên. Một chương trình có thể sinh nhiều tiến trình. Bốn thao tác quản lý gồm tạo, kết thúc, tạm đình chỉ và khôi phục.
+Chương trình là tập lệnh và dữ liệu tĩnh. Tiến trình là một thể hiện đang thực thi, có PID, trạng thái, bộ đếm lệnh, thanh ghi, bộ nhớ và tài nguyên. Một chương trình có thể sinh nhiều tiến trình. Bốn thao tác quản lý được nêu là tạo mới, kết thúc, chuyển đổi và điều độ tiến trình.
 
 Ví dụ, mở hai thể hiện của cùng một trình soạn thảo có thể tạo hai tiến trình với PID và ngữ cảnh khác nhau. Mã chương trình có thể giống nhau, trong khi mỗi tiến trình đang ở một vị trí thực thi và có trạng thái riêng.
 
 #### 1.7 · Tạo và kết thúc tiến trình
+
+**Yêu cầu của đề.** Trình bày thao tác tạo mới và các trường hợp tiến trình có thể kết thúc.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 10–11
 
@@ -144,6 +158,8 @@ Cấp PID và PCB, thiết lập không gian địa chỉ, tài nguyên và ng�
 Khi kết thúc, HĐH ghi nhận mã thoát, đóng hoặc giải phóng các tài nguyên được giữ và thu hồi phần thông tin quản lý khi quy trình kết thúc đã hoàn tất. Trong mô hình có tiến trình cha, cha có thể nhận trạng thái kết thúc của con.
 
 #### 1.8 · Thread
+
+**Yêu cầu của đề.** Định nghĩa luồng thực thi, luồng mức người dùng và luồng mức nhân.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 15–17, 23, 26
 
@@ -176,6 +192,8 @@ Ví dụ, một luồng của trình soạn thảo nhận thao tác bàn phím, 
 
 #### 1.9 · Round Robin
 
+**Yêu cầu của đề.** Trình bày RR và cho ví dụ tính thời gian chờ trung bình.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 38–39
 
 - **Trang 38**
@@ -199,6 +217,8 @@ Tiến trình sẵn sàng xếp FIFO, chạy tối đa một lượng tử q r�
 Giải thích thứ tự: A chạy 2 đơn vị, còn 1 nên quay về cuối hàng. B chạy 2 đơn vị và hoàn thành, sau đó A chạy nốt. A đợi từ 2 đến 4, B đợi từ 0 đến 2. Vậy thời gian chờ trung bình là (2 + 2)/2 = **2 đơn vị thời gian**.
 
 #### 1.10 · PCB
+
+**Yêu cầu của đề.** Nêu các thông tin lưu trong PCB.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 7–8
 
@@ -225,6 +245,8 @@ PC và thanh ghi cho phép tiếp tục đúng chỗ sau chuyển ngữ cảnh. 
 
 #### 1.11 · Tiêu chí điều độ
 
+**Yêu cầu của đề.** Trình bày tiêu chí đánh giá thuật toán điều độ tiến trình.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 34–35
 
 - **Trang 34**
@@ -249,6 +271,8 @@ Slide còn đánh giá **tính dự đoán được** qua độ ổn định c�
 
 #### 1.12 · FCFS
 
+**Yêu cầu của đề.** Trình bày FCFS và cho ví dụ tính thời gian chờ trung bình.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 36–37
 
 - **Trang 36**
@@ -270,6 +294,8 @@ A lấy CPU ngay nên chờ 0. B đợi A chạy 4 đơn vị. C đợi cả A v
 
 #### 1.13 · Địa chỉ logic và vật lý
 
+**Yêu cầu của đề.** Định nghĩa địa chỉ logic và địa chỉ vật lý.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 6–7](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=6)
 
 - **Trang 6**
@@ -289,6 +315,8 @@ A lấy CPU ngay nên chờ 0. B đợi A chạy 4 đơn vị. C đợi cả A v
 Ví dụ, hai tiến trình đều có thể tạo địa chỉ logic 100, nhưng bảng ánh xạ của chúng có thể đưa hai địa chỉ ấy tới hai vị trí khác nhau trong RAM. HĐH thiết lập ánh xạ và MMU áp dụng nó.
 
 #### 1.14 · Phân chương cố định
+
+**Yêu cầu của đề.** Trình bày phân chương cố định.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 17–19](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=17)
 
@@ -312,6 +340,8 @@ Ví dụ, tiến trình cần 70 KB được cấp phân chương 100 KB thì 30
 
 #### 1.15 · Ánh xạ khi phân chương
 
+**Yêu cầu của đề.** Trình bày ánh xạ địa chỉ khi phân chương.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 26–27](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=26)
 
 - **Trang 26**
@@ -333,6 +363,8 @@ Thanh ghi base chứa địa chỉ đầu vùng cấp phát, limit là kích th�
 Trong ví dụ, 250 nhỏ hơn limit 600 nên hợp lệ và MMU cộng 8.000 + 250. Nếu d = 600, truy cập đã vượt byte cuối của vùng vì các độ lệch hợp lệ chỉ từ 0 đến 599.
 
 #### 1.16 · Phân đoạn
+
+**Yêu cầu của đề.** Trình bày khái niệm phân đoạn và ưu, nhược điểm.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 42–43](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=42)
 
@@ -357,6 +389,8 @@ Mỗi đoạn được mô tả bằng địa chỉ đầu và độ dài. Hai t
 
 #### 1.17 · Ánh xạ khi phân đoạn
 
+**Yêu cầu của đề.** Trình bày ánh xạ địa chỉ khi phân đoạn.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 44–45](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=44)
 
 - **Trang 44**
@@ -380,6 +414,8 @@ MMU dùng s để chọn đúng mục bảng đoạn. Với (2,100), kiểm tra 
 
 #### 1.18 · Lợi ích của file và quy tắc tên
 
+**Yêu cầu của đề.** Nêu lợi ích của khái niệm file và quy định cần chú ý khi đặt tên.
+
 **Ý trích từ slide.** [Hệ thống file, trang 4–5](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=4)
 
 - **Trang 4**
@@ -397,6 +433,8 @@ File cho phép gom dữ liệu có liên quan dưới một tên, lưu lâu dài
 Ví dụ, DOS cổ dùng tên 8.3. Hệ thống phân biệt hoa thường có thể coi BaoCao và baocao là hai tên riêng. Phải tuân thủ quy định của hệ thống đang sử dụng và phạm vi tên của thư mục.
 
 #### 1.19 · Thư mục và vị trí khoản mục
+
+**Yêu cầu của đề.** Định nghĩa thư mục. Các khoản mục có nhất thiết phải lưu gần nhau không?
 
 **Ý trích từ slide.** [Hệ thống file, trang 17–18, 34](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=17)
 
@@ -419,6 +457,8 @@ Thư mục chứa các khoản mục ánh xạ tên tới thông tin của file/
 Khi tra tên, HĐH đọc cấu trúc thư mục rồi theo thông tin của khoản mục đến dữ liệu hoặc metadata. Ví dụ, khoản mục Ext2 lưu tên và số inode, còn inode lưu thuộc tính và tham chiếu đến các khối dữ liệu.
 
 #### 1.20 · HĐH có cần biết mọi cấu trúc file không?
+
+**Yêu cầu của đề.** HĐH có cần biết và hỗ trợ cấu trúc file không? Giải thích.
 
 **Ý trích từ slide.** [Hệ thống file, trang 6, 8](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=6)
 
@@ -449,6 +489,8 @@ Ví dụ, một trình đọc ảnh hiểu cấu trúc của PNG, còn HĐH th�
 
 #### 2.1 · Các thành phần cơ bản của HĐH
 
+**Yêu cầu của đề.** Nêu ngắn gọn các thành phần cơ bản của HĐH.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 34–38](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
 
 - **Trang 34**
@@ -478,6 +520,8 @@ Khi người dùng mở một chương trình, các thành phần phối hợp: 
 
 #### 2.2 · Nhân và chế độ thực thi
 
+**Yêu cầu của đề.** Trình bày nhân, chế độ nhân và chế độ người dùng.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 40–41](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=40)
 
 - **Trang 40**
@@ -498,6 +542,8 @@ Nhân là phần cốt lõi, quản lý tài nguyên và thực hiện dịch v�
 Ví dụ, ứng dụng gọi đọc tệp ở chế độ người dùng. CPU chuyển đến thủ tục hệ thống ở chế độ nhân để kiểm tra và thực hiện yêu cầu rồi trả kết quả. Việc giới hạn quyền ứng dụng giúp ngăn nó tự điều khiển thiết bị hoặc can thiệp vùng nhớ được bảo vệ.
 
 #### 2.3 · Nguyên khối và phân lớp
+
+**Yêu cầu của đề.** Trình bày nguyên khối và phân lớp, so sánh ưu và nhược điểm.
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
@@ -522,6 +568,8 @@ So sánh theo cùng tiêu chí, nguyên khối thường có đường gọi ng�
 
 #### 2.4 · Vi nhân so với nguyên khối và phân lớp
 
+**Yêu cầu của đề.** Trình bày vi nhân và so sánh với nguyên khối, phân lớp.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45–46](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
 - **Trang 43**
@@ -545,6 +593,8 @@ Ví dụ, yêu cầu đọc tệp có thể được chuyển tới tiến trìn
 
 #### 2.5 · Đa chương trình và hiệu suất CPU
 
+**Yêu cầu của đề.** Trình bày đa chương trình, cho ví dụ tính hiệu suất CPU so với đơn chương trình.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 27–29](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=27)
 
 - **Trang 27**
@@ -567,6 +617,8 @@ A cần CPU 2, chờ I/O 6, rồi cần CPU 2. B cần CPU 6. Nếu chạy hết
 Tổng CPU hữu ích không đổi: A cần 4 và B cần 6. Khác biệt nằm ở việc khoảng chờ I/O 6 đơn vị được tận dụng để chạy B. Bởi vậy thời gian xong cả hai giảm từ 16 xuống 10 đơn vị trong ví dụ.
 
 #### 2.6 · Phân lớp so với nguyên khối và vi nhân
+
+**Yêu cầu của đề.** Trình bày phân lớp và so sánh ưu, nhược điểm với nguyên khối và vi nhân.
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 43, 45–46](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=43)
 
@@ -593,6 +645,8 @@ Chẳng hạn trong phân lớp, lớp file gọi dịch vụ lưu trữ ở t�
 
 #### 2.7 · Năm trạng thái tiến trình
 
+**Yêu cầu của đề.** Nêu năm trạng thái, vẽ sơ đồ và giải thích các chuyển trạng thái.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 5–6
 
 - **Trang 5**
@@ -613,12 +667,11 @@ Chẳng hạn trong phân lớp, lớp file gọi dịch vụ lưu trữ ở t�
 **Bài làm tự luận.**
 
 ```text
-Mới → Sẵn sàng → Đang chạy → Kết thúc
-         ↑          │  │
-         │          │  └→ Chờ
-         └──────────┘      │
-         ↑                 │
-         └─────────────────┘
+Mới ──► Sẵn sàng ──► Đang chạy ──► Kết thúc
+         ▲           │      │
+         ├───────────┘      │
+         │                  ▼
+         └──────────────── Chờ
 ```
 
 Mới → Sẵn sàng khi được tiếp nhận. Sẵn sàng → Chạy khi được cấp CPU. Chạy → Sẵn sàng khi hết lượng tử hoặc bị thu hồi CPU. Chạy → Chờ khi đợi I/O hoặc sự kiện. Chờ → Sẵn sàng khi sự kiện xảy ra. Chạy → Kết thúc khi thoát hoặc bị chấm dứt.
@@ -626,6 +679,8 @@ Mới → Sẵn sàng khi được tiếp nhận. Sẵn sàng → Chạy khi đ�
 Sẵn sàng và chờ đều chưa chạy, nhưng tiến trình sẵn sàng chỉ đợi CPU còn tiến trình chờ phải đợi sự kiện. Khi I/O xong, tiến trình trở về sẵn sàng để được bộ điều độ chọn, thay vì được cấp CPU ngay một cách bắt buộc.
 
 #### 2.8 · Điều độ tiến trình và luồng
+
+**Yêu cầu của đề.** Định nghĩa điều độ tiến trình, phân biệt với điều độ luồng, trình bày có và không có phân phối lại.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 29–33
 
@@ -658,6 +713,8 @@ Ví dụ, FCFS là không phân phối lại. Round Robin dùng ngắt đồng h
 
 #### 2.9 · Triết gia ăn cơm dùng semaphore, tránh bế tắc
 
+**Yêu cầu của đề.** Dùng semaphore trình bày một giải pháp tránh bế tắc cho triết gia.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 97–98
 
 - **Trang 97**
@@ -673,6 +730,8 @@ Mỗi đũa có semaphore nhị phân 1. Thêm semaphore `room = N−1`. Mỗi n
 Với 5 triết gia, room = 4 bảo đảm luôn có ít nhất một người chưa cầm đũa. Trong tình huống mỗi người được phép đều đang giữ đũa trái, có ít nhất một người trong nhóm lấy được đũa phải. Người đó ăn, trả đũa rồi cho người khác tiếp tục.
 
 #### 2.10 · Chuyển ngữ cảnh
+
+**Yêu cầu của đề.** Trình bày thao tác và quá trình chuyển đổi giữa các tiến trình.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 12–14
 
@@ -695,6 +754,8 @@ Khi có ngắt, lời gọi hệ thống, chờ I/O hoặc thu hồi CPU, nhân 
 Ví dụ khi A hết lượng tử, nhân lưu thanh ghi và PC của A, đưa A về hàng sẵn sàng rồi lấy ngữ cảnh B. Khi A được chọn lại, nó tiếp tục từ vị trí đã lưu. Nếu B thuộc không gian địa chỉ khác, nhân còn phải đổi ánh xạ tương ứng.
 
 #### 2.11 · Luồng mức người dùng và nhân
+
+**Yêu cầu của đề.** Trình bày luồng mức nhân và mức người dùng, phân tích ưu và nhược điểm của từng loại.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 23–27
 
@@ -727,6 +788,8 @@ Ví dụ, khi một luồng đọc đĩa bị chặn, mô hình nhiều-một c�
 
 #### 2.12 · Test-and-Set
 
+**Yêu cầu của đề.** Dùng Test_and_Set giải quyết đoạn nguy hiểm và phân tích ưu, nhược điểm.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 59–62
 
 - **Trang 59**
@@ -749,6 +812,8 @@ Hai tiến trình gọi đồng thời chỉ có một bên đọc được giá
 ### Chương 3
 
 #### 2.13 · Tăng tốc tra bảng trang và bảng nhiều mức
+
+**Yêu cầu của đề.** Trình bày tăng tốc truy cập bảng trang và bảng trang nhiều mức.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 39–41](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=39)
 
@@ -773,6 +838,8 @@ Ví dụ với hai mức, chỉ số mức một chọn bảng con và chỉ s�
 
 #### 2.14 · Vì sao và cách đổi trang
 
+**Yêu cầu của đề.** Trình bày lý do phải đổi trang và các bước đổi trang.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 52–54](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=52)
 
 - **Trang 52**
@@ -795,6 +862,8 @@ Thứ tự cần nêu khi làm bài là kiểm tra địa chỉ, chọn khung, g
 
 #### 2.15 · OPT và FIFO
 
+**Yêu cầu của đề.** Trình bày OPT và FIFO.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 55–56](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=55)
 
 - **Trang 55**
@@ -813,6 +882,8 @@ OPT loại trang có lần dùng tiếp theo xa nhất trong tương lai, ưu ti
 Ví dụ có hai khung đang giữ A và B, A vào trước, trong chuỗi sắp tới A được dùng ngay còn B được dùng muộn. FIFO loại A theo thứ tự nạp. OPT loại B vì dùng lại xa hơn, nên tránh được lỗi ngay ở truy cập tiếp theo.
 
 #### 2.16 · Số khung được cấp và phạm vi cấp phát
+
+**Yêu cầu của đề.** Trình bày cách xác định số khung tối đa cho từng tiến trình và phạm vi cấp phát.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 68–71](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=68)
 
@@ -841,6 +912,8 @@ Theo slide, có hai cách xác định số khung tối đa. **Cấp số lượ
 
 #### 2.17 · Phân trang kết hợp phân đoạn
 
+**Yêu cầu của đề.** Vẽ sơ đồ và giải thích ánh xạ khi kết hợp phân trang với phân đoạn.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 46](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=46)
 
 - **Trang 46**
@@ -854,7 +927,22 @@ Theo slide, có hai cách xác định số khung tối đa. **Cấp số lượ
 
 Ví dụ trang 1.024 byte, bảng của đoạn 2 ánh xạ trang 3 vào khung 7, độ lệch 100. Nếu đoạn cho phép vị trí đó, địa chỉ vật lý là 7 × 1.024 + 100 = 7.268.
 
+**Sơ đồ ánh xạ.**
+
+```text
+Địa chỉ logic (s, p, d)
+         s ──► bảng đoạn ──► địa chỉ bảng trang của đoạn s
+         p ────────────────► mục p của bảng trang ──► số khung f
+         d ───────────────────────────────────────► độ lệch trong khung
+                                                           │
+                              Địa chỉ vật lý = f × kích thước trang + d
+```
+
+Trước khi tra trang, kiểm tra đoạn và quyền, rồi kiểm tra vị trí `p × kích thước trang + d` nằm trong giới hạn đoạn. Nếu mục trang hợp lệ nhưng vắng trong RAM thì phát sinh lỗi trang.
+
 #### 2.18 · Thrashing
+
+**Yêu cầu của đề.** Trình bày tình trạng trì trệ (thrashing).
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 72–73](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=72)
 
@@ -881,6 +969,8 @@ Khi số khung quá ít, trang mới nạp có thể đẩy trang sắp dùng ra
 
 #### 2.19 · Đệm trang
 
+**Yêu cầu của đề.** Trình bày kỹ thuật đệm trang và các ưu điểm.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 66–67](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=66)
 
 - **Trang 66**
@@ -905,6 +995,8 @@ Ví dụ, một trang sạch vừa bị tách khỏi tiến trình vẫn còn tr
 ### Chương 4
 
 #### 2.20 · Tổ chức bên trong thư mục
+
+**Yêu cầu của đề.** Trình bày các cấu trúc dữ liệu tổ chức bên trong thư mục.
 
 **Ý trích từ slide.** [Hệ thống file, trang 31–34](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=31)
 
@@ -933,6 +1025,8 @@ Cần phân biệt cấu trúc dùng để tìm mục **bên trong một thư m�
 
 #### 2.21 · Mật khẩu và ACL
 
+**Yêu cầu của đề.** Trình bày kiểm soát truy cập bằng mật khẩu và danh sách ACL.
+
 **Ý trích từ slide.** [Hệ thống file, trang 75–76](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=75)
 
 - **Trang 75**
@@ -957,6 +1051,8 @@ Khi Bình yêu cầu ghi, hệ thống đã biết định danh của Bình và 
 
 #### 2.22 · Thao tác file và mở file
 
+**Yêu cầu của đề.** Nêu thao tác file và phân tích có bắt buộc phải có thao tác mở không.
+
 **Ý trích từ slide.** [Hệ thống file, trang 13–14](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=13)
 
 - **Trang 13**
@@ -978,6 +1074,8 @@ Ví dụ với tệp cần đọc nhiều lần, mở một lần sẽ trả đ�
 
 #### 2.23 · Thư mục một mức và hai mức
 
+**Yêu cầu của đề.** Trình bày thư mục một mức và hai mức.
+
 **Ý trích từ slide.** [Hệ thống file, trang 22–23](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=22)
 
 - **Trang 22**
@@ -998,6 +1096,8 @@ Ví dụ, trong mô hình một mức chỉ một người có thể đặt tên
 
 #### 2.24 · Cấp phát liên tiếp
 
+**Yêu cầu của đề.** Trình bày cấp phát liên tiếp, ví dụ và ưu, nhược điểm.
+
 **Ý trích từ slide.** [Hệ thống file, trang 39–41](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=39)
 
 - **Trang 39**
@@ -1016,6 +1116,8 @@ Lưu khối đầu b và số khối n. Ví dụ b = 40, n = 4, file chiếm 40�
 Để tìm khối logic 2 của file trong ví dụ, tính 40 + 2 = 42. Nếu file cần thêm một khối nhưng khối 44 đã bận, hệ thống phải chuyển file sang dải đủ lớn hoặc áp dụng cách cấp phát khác.
 
 #### 2.25 · Quản lý chỗ trống
+
+**Yêu cầu của đề.** Trình bày bảng bit, danh sách kết nối và danh sách vùng trống.
 
 **Ý trích từ slide.** [Hệ thống file, trang 59–62](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=59)
 
@@ -1044,6 +1146,8 @@ Khi cấp ba khối liên tiếp, bảng bit tìm ba bit trống kề nhau, danh
 
 #### 3.1 · Khái niệm và hai chức năng HĐH
 
+**Yêu cầu của đề.** Nêu khái niệm HĐH, phân tích hai chức năng cơ bản.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 10–12](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=10)
 
 - **Trang 10**
@@ -1065,6 +1169,8 @@ HĐH là phần mềm hệ thống cung cấp môi trường thực thi và làm
 Hai chức năng phối hợp trong cùng một thao tác. Chẳng hạn khi chạy trình duyệt, quản lý thực thi quyết định lúc tiến trình được chạy, trong khi quản lý tài nguyên bảo đảm nó được cấp CPU và RAM theo chính sách và không xâm phạm tài nguyên của chương trình khác.
 
 #### 3.2 · Dịch vụ và khởi động
+
+**Yêu cầu của đề.** Định nghĩa dịch vụ HĐH, trình bày các dịch vụ điển hình và giải thích quá trình khởi động.
 
 **Ý trích từ slide.** [Giới thiệu chung, trang 15–16, 18–20](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=15)
 
@@ -1108,6 +1214,8 @@ Có thể minh họa bằng việc mở và lưu tài liệu. HĐH tải chươn
 
 #### 3.3 · Các thành phần HĐH
 
+**Yêu cầu của đề.** Trình bày chi tiết các thành phần của HĐH.
+
 **Ý trích từ slide.** [Giới thiệu chung, trang 34–38](807712513-H%E1%BB%87-%C4%91i%E1%BB%81u-hanh%20%281%29.pdf#page=34)
 
 - **Trang 34**
@@ -1145,6 +1253,8 @@ Ví dụ, để lưu tệp, phần quản lý file quyết định khoản mục
 ### Chương 2
 
 #### 3.4 · Thread, mô hình đa luồng và tài nguyên
+
+**Yêu cầu của đề.** Trình bày luồng, mô hình đa luồng, quyền sở hữu tài nguyên và ưu điểm của đa luồng.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 15–28
 
@@ -1204,6 +1314,8 @@ Ví dụ, ứng dụng có thể giữ một luồng xử lý giao diện và m�
 
 #### 3.5 · Ba kiểu tiến trình đồng thời
 
+**Yêu cầu của đề.** Phân tích vấn đề quản lý ba dạng tiến trình đồng thời: cạnh tranh, chia sẻ và trao đổi thông điệp.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 48–51
 
 - **Trang 48**
@@ -1233,6 +1345,8 @@ Ví dụ, ứng dụng có thể giữ một luồng xử lý giao diện và m�
 Ví dụ hai chương trình độc lập cùng cần máy in thì hệ thống xếp hàng. Hai luồng cùng tăng biến đếm thì thao tác đọc–sửa–ghi phải được bảo vệ. Bên gửi và nhận dùng đệm giới hạn thì cần quy định hành vi khi đầy hoặc rỗng để tránh mất thông điệp và chờ vô hạn.
 
 #### 3.6 · Peterson
+
+**Yêu cầu của đề.** Trình bày Peterson, phân tích ưu và nhược điểm cùng ba yêu cầu của đoạn nguy hiểm.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 54–57
 
@@ -1265,9 +1379,13 @@ Nếu cả hai muốn vào, giá trị cuối của turn chỉ cho một bên đ
 
 Để thấy tính loại trừ, giả sử cả hai flag đều true. Khi ấy i chỉ vượt vòng chờ nếu turn là i, còn j chỉ vượt nếu turn là j. Một giá trị turn không thể đồng thời thỏa cả hai. Khi i đã giơ cờ, nếu j hoàn tất rồi xin vào lại, j đặt turn = i, cho i cơ hội vào trước.
 
+**Vì sao có tiến triển và chờ giới hạn?** Nếu chỉ i muốn vào, cờ của j bằng false nên i đi tiếp. Nếu cả hai cùng muốn vào, turn cho một bên tiến vào. Nếu j đã được vào trước i và tiếp tục muốn vào lần nữa, j phải gán turn = i trong giao thức vào. Trong khi i vẫn giơ cờ, j không thể vượt i lần thứ hai. Vì thế số lượt vượt bị chặn ở một, dưới giả thiết các tiến trình vẫn được thực thi và đoạn nguy hiểm sẽ kết thúc.
+
 ### Chương 3
 
 #### 3.7 · Tải động, liên kết động và thư viện dùng chung
+
+**Yêu cầu của đề.** Trình bày tải động, liên kết động và thư viện dùng chung, phân tích ưu điểm từng phương pháp.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 8–10](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=8)
 
@@ -1291,6 +1409,8 @@ Tải động trì hoãn nạp thủ tục tới lần gọi đầu, giúp tiế
 Ba khái niệm giải quyết ba việc khác nhau: tải động quyết định lúc đưa mã vào bộ nhớ, liên kết động quyết định lúc gắn lời gọi với địa chỉ thư viện, thư viện dùng chung quyết định cách tái sử dụng cùng bản mã. Một thư viện có thể được liên kết động và chia sẻ trang mã giữa nhiều tiến trình.
 
 #### 3.8 · Phân chương động
+
+**Yêu cầu của đề.** Trình bày phân chương động, đối chiếu với cố định, minh họa first fit, best fit, worst fit và nêu thông tin phải đổi khi di chuyển chương.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 21–22, 26–27](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=21)
 
@@ -1318,6 +1438,8 @@ Cấp một vùng liên tục vừa nhu cầu của tiến trình, tách hoặc 
 Best fit để dư 88 KB trong lỗ đã chọn, first fit để dư 288 KB và worst fit để dư 388 KB. Kết quả này chỉ minh họa một yêu cầu. Mức phân mảnh lâu dài còn phụ thuộc các lần cấp, giải phóng và gộp vùng sau đó.
 
 #### 3.9 · Phân đoạn và phân trang
+
+**Yêu cầu của đề.** Trình bày cấu trúc và ánh xạ của phân đoạn, so sánh ưu và nhược điểm với phân trang.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 30–33, 42–45](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=30)
 
@@ -1360,6 +1482,8 @@ Ví dụ, chương trình có thể dùng một đoạn mã chỉ đọc chia s�
 
 #### 3.10 · Nạp trang theo nhu cầu
 
+**Yêu cầu của đề.** Trình bày khái niệm, ví dụ và xử lý lỗi trang khi nạp theo nhu cầu, so sánh nạp trước và giải thích khả năng một lệnh lỗi nhiều lần.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 49–51](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=49)
 
 - **Trang 49**
@@ -1384,6 +1508,8 @@ Ví dụ, giải mã lệnh đã xong nhưng phần cứng phát hiện trang ch
 ### Chương 4
 
 #### 3.11 · Cây, đồ thị không chu trình và đường dẫn
+
+**Yêu cầu của đề.** Trình bày dạng cây, đồ thị không chu trình, lợi ích chia sẻ và hai loại đường dẫn.
 
 **Ý trích từ slide.** [Hệ thống file, trang 24–27](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=24)
 
@@ -1411,6 +1537,8 @@ Cây có gốc, thư mục con và mỗi nút ngoài gốc có một cha. Đồ 
 Ví dụ /an/doan và /binh/doan có thể dẫn đến cùng tài liệu. Khi sửa qua một đường dẫn, người kia thấy thay đổi ở cùng đối tượng. Nếu xóa một tên, hệ thống chỉ nên thu hồi dữ liệu khi cơ chế tham chiếu cho phép.
 
 #### 3.12 · Danh sách kết nối và khối chỉ mục/I-node
+
+**Yêu cầu của đề.** Trình bày danh sách kết nối và khối chỉ mục, có ví dụ và so sánh.
 
 **Ý trích từ slide.** [Hệ thống file, trang 43–46, 51, 53, 55](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=43)
 
@@ -1447,6 +1575,8 @@ Với khối logic được đánh số từ 0, muốn đọc khối logic 2, da
 
 #### 3.13 · Tính toàn vẹn hệ thống file
 
+**Yêu cầu của đề.** Trình bày vì sao phải bảo đảm tính toàn vẹn hệ thống file và các phương pháp bảo đảm.
+
 **Ý trích từ slide.** [Hệ thống file, trang 69–73](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=69)
 
 - **Trang 69**
@@ -1473,6 +1603,8 @@ Ghi file có thể cập nhật đồng thời tên, bảng cấp phát và danh
 Ví dụ, khi thêm khối vào file, hệ thống phải bỏ khối khỏi danh sách trống và thêm nó vào metadata file. Nếu chỉ thao tác đầu thành công rồi máy tắt, khối có thể bị đánh dấu đã cấp mà không thuộc file nào. Nhật ký và công cụ kiểm tra giúp xử lý các sai lệch kiểu này.
 
 #### 3.14 · Danh sách kết nối trong khối và trên bảng chỉ số
+
+**Yêu cầu của đề.** Trình bày danh sách kết nối và danh sách kết nối trên bảng chỉ số, có ví dụ và so sánh.
 
 **Ý trích từ slide.** [Hệ thống file, trang 43–46, 48–49](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=43)
 
@@ -1504,6 +1636,8 @@ Với FAT, để tìm khối thứ ba, hệ thống tra FAT[7] để ra 12 rồi
 ### Chương 2
 
 #### 4.1 · Tiêu chí, FCFS, ưu tiên và bài tính
+
+**Yêu cầu của đề.** a) Nêu tiêu chí điều độ. b) Trình bày FCFS và điều độ ưu tiên. c) Vẽ và tính chờ trung bình cho RR q = 1 và ưu tiên không phân phối lại.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 34–37, 38, 45
 
@@ -1550,6 +1684,8 @@ Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P
 
 #### 4.2 · SJF, SRTF và bài tính
 
+**Yêu cầu của đề.** a) Trình bày SJF và SRTF. b) So sánh điều độ ưu tiên có và không phân phối lại. c) Vẽ và tính chờ trung bình cho SJF và SRTF.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 41, 43, 45
 
 - **Trang 41**
@@ -1586,6 +1722,8 @@ Với ưu tiên không phân phối lại, P2 và P4 cùng mức 1 nên chọn P
 Với SRTF, lúc 2, P1 còn 6 còn P2 cần 4 nên chuyển sang P2. Lúc 3, P2 còn 3 còn P3 cần 2 nên chuyển sang P3. Lúc 4, P3 chỉ còn 1 nên tiếp tục dù P4 đến. Lúc 5, P2 còn 3 và được chạy đến 8, sau đó P4 chạy đến 13 rồi đến lượt P1. Trung bình là `((19−0−8) + (8−2−4) + (5−3−2) + (13−4−5))/4 = 17/4 = 4,25`.
 
 #### 4.3 · Giải pháp phần cứng và triết gia với Test-and-Set
+
+**Yêu cầu của đề.** a) Trình bày cấm ngắt và lệnh máy đặc biệt. b) Giải triết gia bằng Test_and_Set. c) Phân tích bế tắc và đói.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 58–62, 97
 
@@ -1630,6 +1768,8 @@ mỗi triết gia:
 **Lập luận về đoạn nguy hiểm.** Đoạn từ lấy đũa đến trả đũa nằm trong cùng vùng khóa. Test-and-Set cho tối đa một người nhận giá trị cũ false, nên hai người không thể cùng lấy đũa. Vì một khóa bảo vệ cả vùng, không có trạng thái A giữ đũa trái và chờ đũa phải trong lúc B đang giữ đũa phải. Tuy vậy, một người có thể liên tục thua khi tranh khóa, nên thiếu bảo đảm chờ hữu hạn.
 
 #### 4.4 · Semaphore và bộ đệm hữu hạn
+
+**Yêu cầu của đề.** a) Trình bày loại trừ tương hỗ bằng semaphore. b) Giải sản xuất–tiêu dùng với đệm hữu hạn.
 
 **Ý trích từ slide.** Quản lý tiến trình, trang 63–66, 70–72
 
@@ -1682,6 +1822,8 @@ consumer:
 
 #### 4.5 · Monitor và bộ đệm hữu hạn
 
+**Yêu cầu của đề.** a) Trình bày monitor và loại trừ tương hỗ. b) Dùng monitor giải sản xuất–tiêu dùng với đệm hữu hạn.
+
 **Ý trích từ slide.** Quản lý tiến trình, trang 73–78
 
 - **Trang 73**
@@ -1732,6 +1874,8 @@ monitor Buffer:
 
 #### 4.6 · Phân trang và đổi địa chỉ
 
+**Yêu cầu của đề.** a) Trình bày phân trang. b) Giải thích ánh xạ. c) Tính số bit địa chỉ logic và đổi 1.000, 2.500, 5.000.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 30–35](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=30)
 
 - **Trang 30**
@@ -1775,6 +1919,8 @@ monitor Buffer:
 
 #### 4.7 · LRU và đồng hồ
 
+**Yêu cầu của đề.** a) Trình bày LRU. b) Trình bày đồng hồ. c) Xác định thứ tự nạp và thay trang bằng cả hai thuật toán.
+
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 57–61, 63](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=57)
 
 - **Trang 57**
@@ -1810,32 +1956,34 @@ monitor Buffer:
 
 **c.** Chuỗi `1,2,3,4,5,3,4,1,6,7,8,7,8,9,7,8,9,5`. Bảng ghi trang bị loại. Vị trí con trỏ là sau bước hiện tại.
 
-| Bước | Trang | LRU | Đồng hồ | Khung đồng hồ 1–5 | Bit U | Con trỏ |
-|---:|---:|---|---|---|---|---:|
-| 1 | 1 | Nạp vào khung trống | Nạp vào khung trống | 1 | 1–––– | 2 |
-| 2 | 2 | Nạp vào khung trống | Nạp vào khung trống | 1 2 | 11––– | 3 |
-| 3 | 3 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 | 111–– | 4 |
-| 4 | 4 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 4 | 1111– | 5 |
-| 5 | 5 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 4 5 | 11111 | 1 |
-| 6 | 3 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 |
-| 7 | 4 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 |
-| 8 | 1 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 |
-| 9 | 6 | 2 | 1 | 6 2 3 4 5 | 10000 | 2 |
-| 10 | 7 | 5 | 2 | 6 7 3 4 5 | 11000 | 3 |
-| 11 | 8 | 3 | 3 | 6 7 8 4 5 | 11100 | 4 |
-| 12 | 7 | Hit | Hit | 6 7 8 4 5 | 11100 | 4 |
-| 13 | 8 | Hit | Hit | 6 7 8 4 5 | 11100 | 4 |
-| 14 | 9 | 4 | 4 | 6 7 8 9 5 | 11110 | 5 |
-| 15 | 7 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 |
-| 16 | 8 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 |
-| 17 | 9 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 |
-| 18 | 5 | 1 | Hit | 6 7 8 9 5 | 11111 | 5 |
+| Bước | Trang | LRU | Đồng hồ | Khung đồng hồ 1–5 | Bit U | Con trỏ | Khung LRU 1–5 |
+|---:|---:|---|---|---|---|---:|---|
+| 1 | 1 | Nạp vào khung trống | Nạp vào khung trống | 1 | 1–––– | 2 | 1 – – – – |
+| 2 | 2 | Nạp vào khung trống | Nạp vào khung trống | 1 2 | 11––– | 3 | 1 2 – – – |
+| 3 | 3 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 | 111–– | 4 | 1 2 3 – – |
+| 4 | 4 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 4 | 1111– | 5 | 1 2 3 4 – |
+| 5 | 5 | Nạp vào khung trống | Nạp vào khung trống | 1 2 3 4 5 | 11111 | 1 | 1 2 3 4 5 |
+| 6 | 3 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 | 1 2 3 4 5 |
+| 7 | 4 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 | 1 2 3 4 5 |
+| 8 | 1 | Hit | Hit | 1 2 3 4 5 | 11111 | 1 | 1 2 3 4 5 |
+| 9 | 6 | 2 | 1 | 6 2 3 4 5 | 10000 | 2 | 1 6 3 4 5 |
+| 10 | 7 | 5 | 2 | 6 7 3 4 5 | 11000 | 3 | 1 6 3 4 7 |
+| 11 | 8 | 3 | 3 | 6 7 8 4 5 | 11100 | 4 | 1 6 8 4 7 |
+| 12 | 7 | Hit | Hit | 6 7 8 4 5 | 11100 | 4 | 1 6 8 4 7 |
+| 13 | 8 | Hit | Hit | 6 7 8 4 5 | 11100 | 4 | 1 6 8 4 7 |
+| 14 | 9 | 4 | 4 | 6 7 8 9 5 | 11110 | 5 | 1 6 8 9 7 |
+| 15 | 7 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 | 1 6 8 9 7 |
+| 16 | 8 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 | 1 6 8 9 7 |
+| 17 | 9 | Hit | Hit | 6 7 8 9 5 | 11110 | 5 | 1 6 8 9 7 |
+| 18 | 5 | 1 | Hit | 6 7 8 9 5 | 11111 | 5 | 5 6 8 9 7 |
 
 **Kết quả.** LRU nạp 1,2,3,4,5 rồi thay **2→6, 5→7, 3→8, 4→9, 1→5**, tổng **10 lỗi trang**. Đồng hồ nạp 1,2,3,4,5 rồi thay **1→6, 2→7, 3→8, 4→9**, tổng **9 lỗi trang**. Lần truy cập 5 cuối cùng là hit với đồng hồ.
 
 **Minh họa quyết định thay trang.** Ngay trước lần nạp 6, thứ tự cũ đến mới theo LRU là 2, 5, 3, 4, 1, nên loại 2. Đồng hồ lúc đó trỏ khung 1 và cả năm bit sử dụng U đều bằng 1. Nó quét một vòng để xóa bit rồi quay lại khung 1, thay trang 1 bằng 6. Sau lần nạp 9, khung 5 vẫn giữ trang 5 trong đồng hồ. LRU đã loại 5 ở lần nạp 7, nên khi tham chiếu 5 lần cuối phải nạp lại.
 
 #### 4.8 · Buddy
+
+**Yêu cầu của đề.** a) Trình bày Buddy. b) So sánh ưu, nhược, điểm giống và khác với phân chương cố định và động. c) Cấp bộ nhớ 1 MB cho A, B, C, D theo thứ tự.
 
 **Ý trích từ slide.** [Quản lý bộ nhớ, trang 21–25](3.%20Quan%20ly%20bo%20nho%20%281%29.pdf#page=21)
 
@@ -1875,9 +2023,27 @@ Còn trống [192,256) và [768,1024), tổng **320 KB**. Tổng phân mảnh tr
 
 **Diễn giải từng lần cấp.** A cần 120 KB nên tách khối trái 512 thành hai khối 256, rồi tách [0,256) thành hai khối 128 và cấp [0,128). B cần 210 KB nên lấy khối 256 còn trống [256,512). C cần 150 KB nên tách [512,1024) thành hai khối 256 và lấy [512,768). D cần 40 KB nên tách [128,256) thành hai khối 64 và lấy [128,192). Kiểm tra: tổng yêu cầu **520 KB**, tổng đã cấp **704 KB**, tổng trống **320 KB**, nên 520 + 184 + 320 = **1.024 KB**.
 
+**Điểm giống và khác khi so sánh.** Cả ba cách đều cấp cho tiến trình một vùng liên tục. Buddy giống phân chương cố định ở chỗ dùng các kích thước định trước và có thể dư bên trong, nhưng ranh giới các khối Buddy được tạo hoặc bỏ khi tách và gộp. Buddy giống phân chương động ở chỗ bố cục thay đổi theo yêu cầu, nhưng chỉ gộp hai khối cùng cỡ có chung cha. Phân chương động thông thường có thể gộp hai lỗ trống kề nhau mà không cần chúng cùng cỡ hoặc là buddy.
+
+```text
+[0,1024)
+├─ [0,512)
+│  ├─ [0,256)
+│  │  ├─ [0,128)      A
+│  │  └─ [128,256)
+│  │     ├─ [128,192) D
+│  │     └─ [192,256) trống
+│  └─ [256,512)      B
+└─ [512,1024)
+   ├─ [512,768)      C
+   └─ [768,1024)     trống
+```
+
 ### Chương 4
 
 #### 4.9 · Cấp phát liên tiếp và bảng FAT
+
+**Yêu cầu của đề.** a) Trình bày cấp phát liên tiếp và trường hợp nên dùng. b) Mô tả bằng lời cách đọc FAT từ USB. c) Viết C/C++ liệt kê cluster trống và chuỗi cluster của file.
 
 **Ý trích từ slide.** [Hệ thống file, trang 39–41, 81–87](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=39)
 
@@ -1959,7 +2125,43 @@ Ví dụ FAT[5] = 8, FAT[8] = 9, FAT[9] = 0xFFFF thì in **5 8 9**. Hàm trả f
 
 **Giải thích giới hạn duyệt.** N cluster dữ liệu đầu tiên bắt đầu từ số 2, do đó chỉ xét 2 đến N+1 nếu volume còn đủ. Khi lần chuỗi từ n, mỗi vòng in cluster hiện tại rồi tra mục cùng chỉ số để biết cluster kế tiếp. Dừng ở EOC và báo lỗi nếu liên kết không hợp lệ. Ví dụ nếu FAT[2..6] lần lượt là 0, 0xFFFF, 0, 7, 0, thì trong năm cluster dữ liệu đầu phải in **2, 4 và 6**.
 
+**Nếu đề không cho loại FAT.** Phần b dùng BPB để xác định bố cục và số cluster của vùng dữ liệu. Phần c ở trên có thể dùng nguyên cách duyệt cho FAT12 hoặc FAT32 nếu đổi hàm đọc ô và mốc kết thúc. Đây là đoạn C++ đọc ô theo cả ba định dạng, dùng hàm `le16` phía trên.
+
+```cpp
+bool readFatEntry(const void* fat, std::size_t bytes, std::uint32_t cluster,
+                  unsigned bits, std::uint32_t& value) {
+    const auto p = static_cast<const std::uint8_t*>(fat);
+    if (!p) return false;
+    const std::uint64_t c = cluster;
+    if (bits == 12) {
+        const auto i = c + c / 2;
+        if (i + 2 > bytes) return false;
+        const auto pair = le16(p + i);
+        value = (cluster & 1) ? pair >> 4 : pair & 0x0FFF;
+        return true;
+    }
+    if (bits == 16) {
+        const auto i = c * 2;
+        if (i + 2 > bytes) return false;
+        value = le16(p + i);
+        return true;
+    }
+    if (bits == 32) {
+        const auto i = c * 4;
+        if (i + 4 > bytes) return false;
+        value = (std::uint32_t(le16(p + i)) |
+                 (std::uint32_t(le16(p + i + 2)) << 16)) & 0x0FFFFFFF;
+        return true;
+    }
+    return false;
+}
+```
+
+Thay mỗi lần đọc ô trực tiếp bằng `readFatEntry`. Với FAT12, FAT16, FAT32, mốc EOC lần lượt là `0xFF8`, `0xFFF8`, `0x0FFFFFF8`. Giới hạn trên của số cluster dữ liệu phải lấy từ volume và không được đi vào khoảng mã dành riêng tương ứng. Ô trống có giá trị 0 ở cả ba loại.
+
 #### 4.10 · FAT, ROOT và đọc khoản mục FAT16
+
+**Yêu cầu của đề.** a) Trình bày cấp phát theo danh sách trên bảng chỉ số. b) Mô tả bằng lời cách đọc ROOT FAT16 từ USB. c) Viết C/C++ in tên, độ dài file và tìm cluster đầu theo tên.
 
 **Ý trích từ slide.** [Hệ thống file, trang 48–49, 81–83, 88–89](1058153484-Slide-2-He-Thong-File%20%281%29.pdf#page=48)
 
