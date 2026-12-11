@@ -232,11 +232,18 @@ về chương trình.
 
 **Bài làm tự luận.**
 
-**Dòng (luồng) thực hiện** là chuỗi lệnh của tiến trình được cấp CPU để thực hiện. Tiến trình là đơn vị sở hữu tài nguyên. Mỗi luồng có PC, thanh ghi, stack riêng, cùng chia sẻ mã, dữ liệu và file mở của tiến trình.
+**Dòng (luồng) thực hiện: một chuỗi lệnh của tiến trình được cấp phát CPU để thực
+hiện độc lập. Tiến trình vừa là đơn vị sở hữu tài nguyên, vừa là đơn vị thực hiện tính
+toán; HĐH hiện đại tách vai trò thứ hai ra cho dòng, cho phép một tiến trình có nhiều
+dòng (đa luồng).
 
-- **Luồng mức người dùng** do thư viện quản lý. Trong mô hình nhiều–một, nhân nhìn thấy một thực thể lập lịch cho cả nhóm và thư viện tự chuyển giữa các luồng người dùng.
-- **Luồng mức nhân** do HĐH tạo và quản lý. Nhân có thể lập lịch và cấp CPU trực tiếp cho từng luồng. Tạo, xóa hoặc đổi tham số thường dùng dịch vụ hệ thống.
+**Dòng mức người dùng: do ứng dụng tự tạo và quản lý bằng thư viện của ngôn ngữ lập
+trình, HĐH không biết đến chúng và vẫn coi tiến trình là một đơn vị duy nhất với một
+trạng thái.
 
+**Dòng mức nhân: do HĐH tạo và quản lý, thông qua các lời gọi hệ thống để tạo, xóa
+dòng và thay đổi tham số. HĐH cấp CPU trực tiếp cho từng dòng (Windows và Linux
+hỗ trợ).
 <details>
 <summary>Đối chiếu slide</summary>
 
