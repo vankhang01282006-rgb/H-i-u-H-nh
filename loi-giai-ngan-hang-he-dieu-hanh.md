@@ -309,7 +309,9 @@ A lấy CPU ngay nên chờ 0. B đợi A chạy 4 đơn vị. C đợi cả A v
 
 **Bài làm tự luận.**
 
-Địa chỉ logic do CPU tạo theo không gian địa chỉ của tiến trình. Địa chỉ vật lý xác định vị trí thực trong RAM. MMU thực hiện ánh xạ khi chạy.
+Địa chỉ logic là địa chỉ tương đối mà chương trình ứng dụng làm việc với. Mỗi lệnh và dữ liệu được gán một địa chỉ tính từ một vị trí nào đó, không phụ thuộc tiến trình nằm đâu trong bộ nhớ.
+Địa chỉ vật lý là địa chỉ thật, chính xác trong bộ nhớ máy tính, dùng để các mạch nhớ truy cập chương trình và dữ liệu. Địa chỉ này do HĐH quản lý, chương trình ứng dụng không quan tâm.
+Địa chỉ logic được chuyển thành địa chỉ vật lý nhờ khối ánh xạ địa chỉ MMU(Memory Mapping Unit), do phần cứng thực hiện và hoàn toàn trong suốt với chương trình.
 
 Ví dụ, hai tiến trình đều có thể tạo địa chỉ logic 100, nhưng bảng ánh xạ của chúng có thể đưa hai địa chỉ ấy tới hai vị trí khác nhau trong RAM. HĐH thiết lập ánh xạ và MMU áp dụng nó.
 
