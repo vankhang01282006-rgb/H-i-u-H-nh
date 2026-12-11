@@ -16,12 +16,19 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
 
 **Bài làm tự luận.**
 
-**Khái niệm.** HĐH cung cấp giao diện lập trình để chương trình ứng dụng yêu cầu dịch vụ, chẳng hạn tạo file, cấp bộ nhớ, tạo tiến trình hoặc thực hiện vào/ra. Giao diện này gồm các **lời gọi hệ thống** (system call).
-
-**Cách hoạt động.** Chương trình thường gọi một hàm thư viện. Khi cần dịch vụ của nhân, hàm chuẩn bị tham số và thực hiện lời gọi hệ thống tương ứng. CPU chuyển sang chế độ nhân, HĐH kiểm tra yêu cầu rồi thực hiện thao tác. Kết quả hoặc mã lỗi được trả về cho chương trình khi CPU quay lại chế độ người dùng.
-
-**Ví dụ.** Trong C, `printf("Greetings")` định dạng và đưa chuỗi vào luồng xuất chuẩn. Khi luồng được đẩy ra, thư viện có thể gọi `write()` để nhân thực hiện ghi. Nếu xuất chuẩn nối với terminal, dòng chữ xuất hiện trên terminal. Việc ghi có thể diễn ra muộn hơn lời gọi printf do bộ đệm.
-
+Câu 1.1 (Chương 1). Giao diện lập trình của hệ điều hành
+Để chương trình dùng được các dịch vụ của HĐH, HĐH cung cấp giao diện lập trình,
+gồm các lời gọi hệ thống (system call).
+Lời gọi hệ thống là các lệnh đặc biệt mà chương trình ứng dụng gọi khi cần HĐH làm
+một việc: tạo hoặc xóa file, cấp phát bộ nhớ, tạo tiến trình, vào/ra... Khi gọi, CPU
+chuyển từ chế độ người dùng sang chế độ nhân, HĐH thực hiện xong thì quay về chế
+độ người dùng.
+Lời gọi hệ thống được thực hiện qua các hàm của thư viện hệ thống. Các hàm này
+giúp lập trình viên gọi đúng lời gọi hệ thống mà không phải làm việc trực tiếp với phần
+cứng.
+Ví dụ: lệnh printf("Greetings") trong chương trình C gọi thư viện C chuẩn, thư viện gọi
+lời gọi hệ thống write(), nhân thực hiện việc ghi ra màn hình rồi trả quyền điều khiển
+về chương trình.
 <details>
 <summary>Đối chiếu slide</summary>
 
