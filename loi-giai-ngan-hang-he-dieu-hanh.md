@@ -19,14 +19,17 @@ Trong ngân hàng, **Chương 2 là Quản lý tiến trình** và **Chương 4 
 Câu 1.1 (Chương 1). Giao diện lập trình của hệ điều 
 
 **Để chương trình dùng được các dịch vụ của HĐH, HĐH cung cấp giao diện lập trình,
-gồm các lời gọi hệ thống (system call).
+gồm các lời gọi hệ thống (system call
+
 Lời gọi hệ thống là các lệnh đặc biệt mà chương trình ứng dụng gọi khi cần HĐH làm
 một việc: tạo hoặc xóa file, cấp phát bộ nhớ, tạo tiến trình, vào/ra... Khi gọi, CPU
 chuyển từ chế độ người dùng sang chế độ nhân, HĐH thực hiện xong thì quay về chế
-độ người dùng.
+độ người dùng
+
 Lời gọi hệ thống được thực hiện qua các hàm của thư viện hệ thống. Các hàm này
 giúp lập trình viên gọi đúng lời gọi hệ thống mà không phải làm việc trực tiếp với phần
-cứng.
+cứng
+
 Ví dụ: lệnh printf("Greetings") trong chương trình C gọi thư viện C chuẩn, thư viện gọi
 lời gọi hệ thống write(), nhân thực hiện việc ghi ra màn hình rồi trả quyền điều khiển
 về chương trình.
